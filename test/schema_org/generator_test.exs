@@ -191,10 +191,117 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       refute cleaned =~ "[["
     end
 
+    test "turns escaped line breaks into real ones" do
+      assert Generator.comment_text("One.\\n\\n* two") == "One.\n\n* two"
+    end
+
+    test "makes links to schema.org pages absolute" do
+      assert Generator.comment_text(~s(See <a href="/docs/hotels.html">hotels</a>)) ==
+               "See [hotels](https://schema.org/docs/hotels.html)"
+
+      assert Generator.comment_text("See [notes](/docs/datamodel.html#identifierBg)") ==
+               "See [notes](https://schema.org/docs/datamodel.html#identifierBg)"
+    end
+
     test "normalises through the @value and list shapes too" do
       assert Generator.comment_text(%{"@value" => "<p>hi</p>"}) == "hi"
       assert Generator.comment_text([%{"@value" => "<br/>x"}, "ignored"]) == "x"
       assert Generator.comment_text(nil) == ""
+    end
+  end
+
+  describe "enumeration values" do
+    setup do
+      nodes = [
+        class("schema:Enumeration"),
+        class("schema:ItemAvailability", %{
+          "rdfs:subClassOf" => %{"@id" => "schema:Enumeration"}
+        }),
+        class("schema:Thing"),
+        %{
+          "@id" => "schema:InStock",
+          "@type" => "schema:ItemAvailability",
+          "rdfs:comment" => "The item is in stock."
+        },
+        %{
+          "@id" => "schema:Available",
+          "@type" => "schema:ItemAvailability",
+          "rdfs:comment" => "Old name.",
+          "schema:supersededBy" => %{"@id" => "schema:InStock"}
+        },
+        %{"@id" => "schema:NotAnEnumValue", "@type" => "schema:Thing"}
+      ]
+
+      specs = Generator.build_modules(%{"@graph" => nodes})
+      %{specs: Map.new(specs, &{&1.module_name, &1})}
+    end
+
+    test "belong to their enumeration, sorted by name", %{specs: specs} do
+      assert specs["ItemAvailability"].values == [
+               %{
+                 name: "available",
+                 url: "https://schema.org/Available",
+                 doc: "Old name.\n\nSuperseded by `InStock`."
+               },
+               %{
+                 name: "in_stock",
+                 url: "https://schema.org/InStock",
+                 doc: "The item is in stock."
+               }
+             ]
+    end
+
+    test "are only collected for enumerations", %{specs: specs} do
+      assert specs["Thing"].values == []
+    end
+
+    test "become functions returning the URL", %{specs: specs} do
+      template = File.read!("priv/templates/type.ex.eex")
+      source = Generator.render_module(template, specs["ItemAvailability"])
+
+      assert source =~ ~s(def in_stock, do: "https://schema.org/InStock")
+    end
+  end
+
+  describe "moduledoc" do
+    setup do
+      nodes = [
+        class("schema:Thing", %{"rdfs:comment" => "The most generic type."}),
+        class("schema:Text", %{"@type" => ["schema:DataType", "rdfs:Class"]}),
+        class("schema:Season", %{
+          "rdfs:comment" => "Old.",
+          "schema:supersededBy" => %{"@id" => "schema:Thing"}
+        }),
+        "schema:owner"
+        |> property("schema:Thing")
+        |> Map.put("schema:rangeIncludes", [%{"@id" => "schema:Thing"}, %{"@id" => "schema:Text"}]),
+        "schema:owners"
+        |> property("schema:Thing")
+        |> Map.merge(%{
+          "schema:rangeIncludes" => %{"@id" => "schema:Text"},
+          "schema:supersededBy" => %{"@id" => "schema:owner"}
+        }),
+        property("schema:vague", "schema:Thing")
+      ]
+
+      specs = Generator.build_modules(%{"@graph" => nodes})
+      %{docs: Map.new(specs, &{&1.module_name, &1.moduledoc})}
+    end
+
+    test "lists each property with its expected types", %{docs: docs} do
+      assert docs["Thing"] == """
+             The most generic type.
+
+             ## Properties
+
+             * `:owner` - `SchemaOrg.Thing` or text
+             * `:owners` - text. Superseded by `:owner`.
+             * `:vague` - not specified\
+             """
+    end
+
+    test "names the replacement of a superseded type", %{docs: docs} do
+      assert docs["Season"] =~ "Old.\n\n**Superseded** by `SchemaOrg.Thing`."
     end
   end
 

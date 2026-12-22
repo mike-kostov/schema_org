@@ -74,14 +74,15 @@ Tasks separated by commas are independent of each other.
     descriptions.
   - *Files:* graph, `lib/schema_org.ex`, `mix.exs`, `README.md`, `AGENTS.md`
 
-- [ ] **Task 7: Add enumeration values and property docs.** *Scope: M, plus output*
+- [x] **Task 7: Add enumeration values and property docs.** *Scope: M, plus output*
   - *Accept:* `ItemAvailability.in_stock()` returns its URL, and all 544 members in 81
-    modules are present (545 functions, as `Radiography` belongs to two). `Product`'s docs list `offers` with its expected types;
-    superseded terms name their replacement; no relative links remain; `mix docs` has no
-    warnings.
+    modules are present (545 functions, as `Radiography` belongs to two). `Product`'s
+    docs list `offers` with its expected types; superseded terms name their replacement;
+    no relative links remain; `mix docs` has no warnings.
   - *Files:* `generator.ex`, template, tests
 
-**Checkpoint:** regeneration is clean, CI is green, and compiled size is recorded.
+**Checkpoint:** regeneration is clean, CI is green, and compiled size is recorded
+(20,313,164 bytes on Elixir 1.20.5 and OTP 29).
 
 ## Phase 3: Nodes and serialiser
 

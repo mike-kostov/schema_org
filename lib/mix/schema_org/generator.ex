@@ -14,11 +14,19 @@ defmodule Mix.SchemaOrg.Generator do
   # Hand-written modules in the `SchemaOrg` namespace, which no class may replace.
   @hand_written ~w(Checker HTML MultiType)
 
+  # How the docs name data types that `type_name/2` cannot derive from the class name.
+  @data_type_names %{
+    "CssSelectorType" => "CSS selector",
+    "DateTime" => "date and time",
+    "URL" => "URL",
+    "XPathType" => "XPath"
+  }
+
   # ── Graph → list of module specs (pure) ────────────────────────────────────
 
   @doc """
   Turns a decoded JSON-LD graph into a sorted list of module specs, each ready to
-  render: `%{module_name, schema_type, moduledoc, filename, properties}`.
+  render: `%{module_name, schema_type, moduledoc, filename, properties, values}`.
 
   Skips classes of other vocabularies, which the graph lists only as equivalents, and data
   types without properties (`Text`, `Date`, ...), whose values are plain Elixir terms.
@@ -28,33 +36,64 @@ defmodule Mix.SchemaOrg.Generator do
     direct = direct_properties(properties)
     parents = parent_map(classes)
     prop_index = Map.new(properties, &{&1["@id"], &1})
-
     data_types = data_type_ids(classes, parents)
+    values = enumeration_values(graph, parents)
 
-    classes
-    |> Enum.filter(&String.starts_with?(&1["@id"], "schema:"))
-    |> Enum.sort_by(& &1["@id"])
-    |> Enum.map(fn class ->
-      local = local_name(class["@id"])
-      mod = local |> module_name() |> check_available!()
+    kept =
+      for class <- Enum.sort_by(classes, & &1["@id"]),
+          id = class["@id"],
+          String.starts_with?(id, "schema:"),
+          property_ids = property_ids_for_class(id, direct, parents),
+          property_ids != [] or id not in data_types,
+          do: {class, Enum.map(property_ids, &Map.fetch!(prop_index, &1))}
 
-      props =
-        class["@id"]
-        |> property_ids_for_class(direct, parents)
-        |> Enum.map(&Map.fetch!(prop_index, &1))
-        |> Enum.map(&descriptor/1)
-        |> Enum.uniq_by(& &1.field)
-        |> Enum.sort_by(& &1.func)
+    # What the docs need to turn an id into a reference to a module or field.
+    refs = %{
+      modules: MapSet.new(kept, fn {class, _} -> class["@id"] end),
+      properties: MapSet.new(properties, & &1["@id"])
+    }
 
-      %{
-        module_name: mod,
-        schema_type: local,
-        moduledoc: comment_text(class["rdfs:comment"]),
-        filename: Macro.underscore(mod) <> ".ex",
-        properties: props
-      }
-    end)
-    |> Enum.reject(&(&1.properties == [] and "schema:#{&1.schema_type}" in data_types))
+    Enum.map(kept, fn {class, props} -> module_spec(class, props, values, refs) end)
+  end
+
+  defp module_spec(class, props, values, refs) do
+    local = local_name(class["@id"])
+    mod = local |> module_name() |> check_available!()
+
+    props =
+      props
+      |> Enum.map(&{descriptor(&1), &1})
+      |> Enum.uniq_by(fn {descriptor, _} -> descriptor.field end)
+      |> Enum.sort_by(fn {descriptor, _} -> descriptor.func end)
+
+    %{
+      module_name: mod,
+      schema_type: local,
+      moduledoc: module_doc(class, props, refs),
+      filename: Macro.underscore(mod) <> ".ex",
+      properties: Enum.map(props, fn {descriptor, _} -> descriptor end),
+      values: values |> Map.get(class["@id"], []) |> Enum.map(&value_spec(&1, refs))
+    }
+  end
+
+  # `%{class_id => [member_node, ...]}` for every descendant of `schema:Enumeration`.
+  defp enumeration_values(graph, parents) do
+    for node <- Enum.sort_by(Map.get(graph, "@graph", []), & &1["@id"]),
+        type <- normalize_list(node["@type"]),
+        "schema:Enumeration" in ancestors(type, parents),
+        reduce: %{} do
+      acc -> Map.update(acc, type, [node], &(&1 ++ [node]))
+    end
+  end
+
+  defp value_spec(node, refs) do
+    local = local_name(node["@id"])
+
+    %{
+      name: local |> field_name() |> Atom.to_string(),
+      url: "https://schema.org/#{local}",
+      doc: join_paragraphs([comment_text(node["rdfs:comment"]), superseded(node, refs)])
+    }
   end
 
   # A data type is an instance of `schema:DataType`, or a descendant of one.
@@ -187,13 +226,77 @@ defmodule Mix.SchemaOrg.Generator do
     local = local_name(prop["@id"])
     field = field_name(local)
 
-    %{
-      field: field,
-      func: Atom.to_string(field),
-      json_key: local,
-      doc: doc_text(comment_text(prop["rdfs:comment"]), local)
-    }
+    %{field: field, func: Atom.to_string(field), json_key: local}
   end
+
+  # ── Docs (pure) ─────────────────────────────────────────────────────────────
+
+  defp module_doc(class, props, refs) do
+    superseded =
+      with "Superseded" <> rest <- superseded(class, refs), do: "**Superseded**" <> rest
+
+    join_paragraphs([comment_text(class["rdfs:comment"]), superseded, property_docs(props, refs)])
+  end
+
+  defp property_docs([], _refs), do: nil
+
+  defp property_docs(props, refs) do
+    "## Properties\n\n" <>
+      Enum.map_join(props, "\n", fn {descriptor, prop} ->
+        expected = expected_types(prop, refs)
+
+        case superseded(prop, refs) do
+          nil -> "* `:#{descriptor.func}` - #{expected}"
+          note -> "* `:#{descriptor.func}` - #{expected}. #{note}"
+        end
+      end)
+  end
+
+  # "`SchemaOrg.Brand`, `SchemaOrg.Organization` or text": modules first, then data types.
+  defp expected_types(prop, refs) do
+    {modules, data_types} =
+      prop["schema:rangeIncludes"]
+      |> normalize_list()
+      |> Enum.sort()
+      |> Enum.split_with(&(&1 in refs.modules))
+
+    case Enum.map(modules ++ data_types, &type_name(&1, refs)) do
+      [] -> "not specified"
+      [name] -> name
+      names -> Enum.join(Enum.drop(names, -1), ", ") <> " or " <> List.last(names)
+    end
+  end
+
+  defp type_name(id, refs) do
+    local = local_name(id)
+
+    cond do
+      id in refs.modules -> "`SchemaOrg.#{module_name(local)}`"
+      name = @data_type_names[local] -> name
+      true -> local |> Macro.underscore() |> String.replace("_", " ")
+    end
+  end
+
+  # "Superseded by ...", or nil if the term is current.
+  defp superseded(node, refs) do
+    with [id | _] <- normalize_list(node["schema:supersededBy"]) do
+      local = local_name(id)
+
+      replacement =
+        cond do
+          id in refs.modules -> "SchemaOrg.#{module_name(local)}"
+          id in refs.properties -> ":#{field_name(local)}"
+          true -> local
+        end
+
+      "Superseded by `#{replacement}`."
+    else
+      [] -> nil
+    end
+  end
+
+  defp join_paragraphs(paragraphs),
+    do: paragraphs |> Enum.reject(&(&1 in [nil, ""])) |> Enum.join("\n\n")
 
   @doc """
   Normalises an `rdfs:comment` (string, list, or `@value` map) to clean Markdown.
@@ -209,21 +312,23 @@ defmodule Mix.SchemaOrg.Generator do
   def comment_text([first | _]), do: comment_text(first)
   def comment_text(_), do: ""
 
-  # Raw Schema.org HTML/wiki markup -> Markdown. Order matters: convert the tags
+  # Raw Schema.org HTML/wiki markup -> Markdown, with relative links made absolute. Some
+  # comments spell a line break as a backslash and an "n". Order matters: convert the tags
   # we want to keep before the catch-all strip removes everything else.
   defp clean_comment(text) do
     text
+    |> String.replace("\\n", "\n")
     |> String.replace(~r/<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)<\/a>/s, "[\\2](\\1)")
     |> String.replace(~r/<\/?code>/, "`")
     |> String.replace(~r/<br\s*\/?>/, "\n")
     |> String.replace(~r/<[^>]+>/, "")
     |> String.replace(~r/\[\[([^\]]+)\]\]/, "`\\1`")
+    |> String.replace("](/", "](https://schema.org/")
+    |> String.replace("&#x2014;", "—")
+    |> String.replace("&quot;", "\"")
     |> String.replace(~r/\n{3,}/, "\n\n")
     |> String.trim()
   end
-
-  defp doc_text("", local), do: "Sets the Schema.org `#{local}` property."
-  defp doc_text(comment, local), do: "Sets the Schema.org `#{local}` property.\n\n#{comment}"
 
   # ── Rendering (pure) ────────────────────────────────────────────────────────
 
@@ -238,8 +343,9 @@ defmodule Mix.SchemaOrg.Generator do
       EEx.eval_string(template,
         module_name: spec.module_name,
         schema_type: spec.schema_type,
-        moduledoc: spec.moduledoc,
-        properties: spec.properties
+        moduledoc: String.replace(spec.moduledoc, ~r/^(?=.)/m, "  "),
+        properties: spec.properties,
+        values: spec.values
       )
 
     @header <> (rendered |> Code.format_string!() |> IO.iodata_to_binary()) <> "\n"

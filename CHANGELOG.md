@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Schema.org 30.1: 6 new types, including `SchemaOrg.DigitalProductPassport`, and 17 new
   properties.
 - `SchemaOrg.vocabulary_version/0` returns the Schema.org release the types come from.
+- Enumeration values as functions, for example `SchemaOrg.ItemAvailability.in_stock()`
+  returns `"https://schema.org/InStock"`. All 81 enumerations with values have them.
+- The docs of each type list its properties with the types Schema.org expects, and name the
+  replacement of superseded types, properties and values.
 
 ### Changed
 
@@ -23,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `SchemaOrg.Text` and `SchemaOrg.Date`). None had any fields. Use the Schema.org class
   instead of a foreign one, and a plain string, number or date instead of a data type.
 - `:logger` is no longer listed as a required application. The library never used it.
+
+### Fixed
+
+- Relative links in the type docs now point to schema.org, and line breaks and HTML
+  entities show correctly.
 
 ## [0.2.0] - 2026-06-30
 

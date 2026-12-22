@@ -1,5 +1,7 @@
 defmodule SchemaOrg.<%= module_name %> do
-  @moduledoc <%= inspect(moduledoc, printable_limit: :infinity) %>
+  @moduledoc ~S"""
+<%= moduledoc %>
+  """
 
   defstruct [<%= Enum.map_join(properties, ", ", fn p -> inspect(p.field) end) %>]
 
@@ -10,4 +12,7 @@ defmodule SchemaOrg.<%= module_name %> do
 
   @doc "Builds an empty `SchemaOrg.<%= module_name %>` struct."
   def new, do: %__MODULE__{}
-end
+<%= for value <- values do %>
+  @doc <%= inspect(value.doc, printable_limit: :infinity) %>
+  def <%= value.name %>, do: <%= inspect(value.url) %>
+<% end %>end
