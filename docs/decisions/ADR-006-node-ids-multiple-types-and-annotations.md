@@ -29,8 +29,8 @@ these names.
   or a struct. It raises if the struct has no id. We do not check that the target is in
   the document, because it may be on another page.
 - **`:inputs` and `:outputs`** map the type's own field names to a string or a
-  `PropertyValueSpecification`. An unknown name raises when the node is serialised. The
-  fields exist on every type, because Schema.org's own example annotates the `Order` in an
+  `PropertyValueSpecification`. Anything else, such as an unknown name or a bare `:url`,
+  raises when the node is serialised, because nothing else would report it. The fields exist on every type, because Schema.org's own example annotates the `Order` in an
   action's `result`.
 - **`SchemaOrg.multi_type/1`** takes one struct per type and returns a
   `%SchemaOrg.MultiType{}`. Each part keeps its compile-time field check. If two parts set

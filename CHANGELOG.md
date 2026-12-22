@@ -38,8 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Structs inside plain maps are serialised. They used to crash.
-- `URI` and `Duration` values are serialised as strings. They used to crash.
+- Structs inside plain maps, `URI` values and `Duration` values are serialised.
+  `to_json_ld/1` used to crash on them, and `to_map/1` returned them unchanged. If your
+  application defines a `Jason.Encoder` for `URI` or `Duration`, it no longer applies here.
 - Passing a struct that is not a Schema.org type, such as a date, raises an
   `ArgumentError` that says so.
 - Relative links in the type docs now point to schema.org. Line breaks and HTML entities

@@ -1,7 +1,8 @@
 # ADR-003: Multi-Node `@graph` Serialisation
 
 ## Status
-Accepted
+Accepted. [ADR-006](ADR-006-node-ids-multiple-types-and-annotations.md) later added the
+`@id` references that this one left out.
 
 ## Date
 2026-06-30

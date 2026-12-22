@@ -161,7 +161,7 @@ defmodule SchemaOrg do
         do: entry
   end
 
-  defp entries(:id, id, _mod, _json_keys), do: [{"@id", encode_value(id)}]
+  defp entries(:id, id, mod, _json_keys), do: [{"@id", encode_id(id, mod)}]
   defp entries(:inputs, inputs, mod, keys), do: annotations(:inputs, inputs, "-input", mod, keys)
 
   defp entries(:outputs, outputs, mod, keys),
@@ -170,17 +170,36 @@ defmodule SchemaOrg do
   defp entries(field, value, _mod, json_keys),
     do: [{Map.fetch!(json_keys, field), encode_value(value)}]
 
-  defp annotations(field, annotations, suffix, mod, json_keys) do
-    for {property, value} <- annotations, value != nil do
-      case json_keys do
-        %{^property => json_key} ->
-          {json_key <> suffix, encode_value(value)}
+  defp encode_id(id, _mod) when is_binary(id), do: id
+  defp encode_id(%URI{} = uri, _mod), do: URI.to_string(uri)
 
-        _ ->
-          raise ArgumentError,
-                "#{inspect(mod)} has no property #{inspect(property)}, given in :#{field}"
-      end
-    end
+  defp encode_id(id, mod) do
+    raise ArgumentError,
+          "the :id of #{inspect(mod)} must be a string or a URI, got: #{inspect(id)}"
+  end
+
+  # Checks every entry, because a dropped one would go unnoticed.
+  defp annotations(field, annotations, suffix, mod, json_keys) do
+    pairs = if is_non_struct_map(annotations), do: annotations, else: List.wrap(annotations)
+
+    Enum.flat_map(pairs, fn
+      {property, _value} when not is_map_key(json_keys, property) ->
+        raise ArgumentError,
+              "#{inspect(mod)} has no property #{inspect(property)}, given in :#{field}"
+
+      {_property, nil} ->
+        []
+
+      {property, value}
+      when is_binary(value) or is_struct(value, SchemaOrg.PropertyValueSpecification) ->
+        [{json_keys[property] <> suffix, encode_value(value)}]
+
+      other ->
+        raise ArgumentError,
+              "#{inspect(mod)} got #{inspect(other)} in :#{field}, expected a property with " <>
+                "a string or a SchemaOrg.PropertyValueSpecification, " <>
+                ~s(such as [url: "required"])
+    end)
   end
 
   defp encode_value(list) when is_list(list),
@@ -222,8 +241,8 @@ defmodule SchemaOrg do
       iex> SchemaOrg.to_map(room)
       %{"@type" => ["HotelRoom", "Product"], "name" => "Suite", "sku" => "42"}
 
-  Use the result anywhere a type struct is accepted. Raises an `ArgumentError` if two parts
-  set the same property to different values.
+  Use the result anywhere a type struct is accepted, except as a part of another one.
+  Raises an `ArgumentError` if two parts set the same property to different values.
   """
   @spec multi_type([struct(), ...]) :: MultiType.t()
   def multi_type(parts) when is_list(parts) do
@@ -236,7 +255,7 @@ defmodule SchemaOrg do
   @doc """
   Returns a reference to a node: `%{"@id" => id}`.
 
-  Takes the id itself, or a struct whose `:id` is set. Use it to describe an entity once and
+  Takes the id itself, as a string or a `URI`, or a struct whose `:id` is set. Use it to describe an entity once and
   point to it from other nodes. The entity can also be on another page.
 
       iex> org = %SchemaOrg.Organization{id: "https://example.com/#org", name: "Acme"}
@@ -245,8 +264,9 @@ defmodule SchemaOrg do
 
   Raises an `ArgumentError` if the struct has no `:id`.
   """
-  @spec ref(String.t() | struct()) :: %{String.t() => String.t()}
+  @spec ref(String.t() | URI.t() | struct()) :: %{String.t() => String.t()}
   def ref(id) when is_binary(id), do: %{"@id" => id}
+  def ref(%URI{} = uri), do: %{"@id" => URI.to_string(uri)}
 
   def ref(%MultiType{} = multi_type) do
     case to_map(multi_type) do
@@ -260,7 +280,7 @@ defmodule SchemaOrg do
 
     case thing do
       %{id: nil} -> raise ArgumentError, "#{inspect(mod)} has no :id to refer to"
-      %{id: id} -> %{"@id" => encode_value(id)}
+      %{id: id} -> %{"@id" => encode_id(id, mod)}
     end
   end
 

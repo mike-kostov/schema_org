@@ -143,6 +143,18 @@ defmodule SchemaOrgTest do
              }
     end
 
+    test "keeps fractions of a second in a Duration" do
+      duration = Duration.new!(second: 1, microsecond: {500_000, 1})
+      assert SchemaOrg.to_map(%SchemaOrg.VideoObject{duration: duration})["duration"] == "PT1.5S"
+    end
+
+    test "keeps false" do
+      assert SchemaOrg.to_map(%SchemaOrg.Article{is_accessible_for_free: false}) == %{
+               "@type" => "Article",
+               "isAccessibleForFree" => false
+             }
+    end
+
     test "leaves dates to Jason" do
       article = %SchemaOrg.Article{
         date_published: ~D[2026-12-22],
@@ -151,6 +163,21 @@ defmodule SchemaOrgTest do
 
       assert %{"datePublished" => "2026-12-22", "dateModified" => "2026-12-22T10:00:00Z"} =
                article |> SchemaOrg.to_json_ld() |> Jason.decode!()
+    end
+
+    # A catch-all clause that raises would silence this. See ADR-007.
+    test "the compiler warns when nil is serialised" do
+      for name <- ~w(to_map to_json_ld to_script_tag) do
+        code = """
+        defmodule SchemaOrgTest.Nil#{Macro.camelize(name)} do
+          def run, do: SchemaOrg.#{name}(nil)
+        end
+        """
+
+        {_, diagnostics} = Code.with_diagnostics(fn -> Code.compile_string(code) end)
+        assert [%{severity: :warning, message: message}] = diagnostics
+        assert message =~ "incompatible types given to SchemaOrg.#{name}/1"
+      end
     end
 
     test "drops nil from lists but keeps false" do
@@ -201,7 +228,23 @@ defmodule SchemaOrgTest do
     test "ref/1 takes an id string or a struct" do
       assert SchemaOrg.ref("#org") == %{"@id" => "#org"}
       assert SchemaOrg.ref(%Brand{id: "#brand", name: "Acme"}) == %{"@id" => "#brand"}
-      assert SchemaOrg.ref(%Brand{id: URI.parse("#brand")}) == %{"@id" => "#brand"}
+    end
+
+    test "an id can be a URI" do
+      uri = URI.parse("https://example.com/#brand")
+      reference = %{"@id" => "https://example.com/#brand"}
+
+      assert SchemaOrg.to_map(%Brand{id: uri}) == Map.put(reference, "@type", "Brand")
+      assert SchemaOrg.ref(%Brand{id: uri}) == reference
+      assert SchemaOrg.ref(uri) == reference
+    end
+
+    test "any other id raises" do
+      for id <- [42, false, SchemaOrg.ref("#b"), %Brand{id: "#b"}],
+          call <- [&SchemaOrg.to_map/1, &SchemaOrg.ref/1] do
+        message = "the :id of SchemaOrg.Brand must be a string or a URI, got: #{inspect(id)}"
+        assert_raise ArgumentError, message, fn -> call.(%Brand{id: id}) end
+      end
     end
 
     # The compiler already warns about these calls with a literal, so the tests hide the type.
@@ -317,12 +360,33 @@ defmodule SchemaOrgTest do
     end
 
     test "a key that is not a property of the type raises" do
-      for {field, key} <- [inputs: :start_ofset, outputs: :id] do
-        action = struct!(SchemaOrg.SeekToAction, [{field, [{key, "required"}]}])
+      for {field, key} <- [inputs: :start_ofset, outputs: :id], value <- ["required", nil] do
+        action = struct!(SchemaOrg.SeekToAction, [{field, [{key, value}]}])
 
         assert_raise ArgumentError,
                      "SchemaOrg.SeekToAction has no property #{inspect(key)}, given in :#{field}",
                      fn -> SchemaOrg.to_map(action) end
+      end
+    end
+  end
+
+  describe "malformed inputs and outputs" do
+    for {name, outputs, bad} <- [
+          {"a bare name", [:url], :url},
+          {"a bare name among pairs", [:url, order_number: "required"], :url},
+          {"a string", "required", "required"},
+          {"a value that is not a string", [url: true], {:url, true}},
+          {"another struct as a value", [url: ~D[2026-12-22]], {:url, ~D[2026-12-22]}}
+        ] do
+      test "#{name} raises" do
+        message =
+          "SchemaOrg.Order got #{inspect(unquote(Macro.escape(bad)))} in :outputs, expected " <>
+            ~s(a property with a string or a SchemaOrg.PropertyValueSpecification, ) <>
+            ~s(such as [url: "required"])
+
+        assert_raise ArgumentError, message, fn ->
+          SchemaOrg.to_map(%SchemaOrg.Order{outputs: unquote(Macro.escape(outputs))})
+        end
       end
     end
   end
@@ -377,6 +441,15 @@ defmodule SchemaOrgTest do
       assert_raise ArgumentError, "SchemaOrg.MultiType has no :id to refer to", fn ->
         SchemaOrg.ref(SchemaOrg.multi_type([%Car{}, %Product{}]))
       end
+    end
+
+    test "a single part still gives a list of types" do
+      assert SchemaOrg.to_map(SchemaOrg.multi_type([%Car{}])) == %{"@type" => ["Car"]}
+    end
+
+    test "equal numbers do not conflict" do
+      parts = [%Offer{price: 1}, %SchemaOrg.Demand{}, %Offer{price: 1.0}]
+      assert SchemaOrg.to_map(SchemaOrg.multi_type(parts))["price"] == 1
     end
 
     test "parts may repeat a value or a type" do
