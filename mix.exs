@@ -80,6 +80,7 @@ defmodule SchemaOrg.MixProject do
       ],
       # The maintainer-only build task is not in the package.
       filter_modules: ~r/^Elixir\.SchemaOrg/,
+      skip_code_autolink_to: ["mix schema_org.build_types"],
       groups_for_extras: [Guides: ~r"guides/.*"],
       source_ref: "v#{@version}"
     ]
