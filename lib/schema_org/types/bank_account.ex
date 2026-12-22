@@ -52,6 +52,7 @@ defmodule SchemaOrg.BankAccount do
   """
 
   defstruct [
+    :id,
     :account_minimum_inflow,
     :account_overdraft_limit,
     :additional_type,

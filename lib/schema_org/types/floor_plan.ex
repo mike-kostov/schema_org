@@ -33,6 +33,7 @@ defmodule SchemaOrg.FloorPlan do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :amenity_feature,

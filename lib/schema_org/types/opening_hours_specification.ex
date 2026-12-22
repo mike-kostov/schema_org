@@ -30,6 +30,7 @@ defmodule SchemaOrg.OpeningHoursSpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :closes,

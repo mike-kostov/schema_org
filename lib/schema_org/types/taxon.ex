@@ -25,6 +25,7 @@ defmodule SchemaOrg.Taxon do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :child_taxon,

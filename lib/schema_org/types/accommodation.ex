@@ -86,6 +86,7 @@ defmodule SchemaOrg.Accommodation do
   """
 
   defstruct [
+    :id,
     :accommodation_category,
     :accommodation_floor_plan,
     :additional_property,

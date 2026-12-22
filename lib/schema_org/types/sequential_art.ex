@@ -157,6 +157,7 @@ defmodule SchemaOrg.SequentialArt do
   """
 
   defstruct [
+    :id,
     :about,
     :abridged,
     :abstract,

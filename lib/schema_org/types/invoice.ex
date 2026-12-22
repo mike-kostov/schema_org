@@ -37,6 +37,7 @@ defmodule SchemaOrg.Invoice do
   """
 
   defstruct [
+    :id,
     :account_id,
     :additional_type,
     :alternate_name,

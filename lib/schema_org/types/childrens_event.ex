@@ -64,6 +64,7 @@ defmodule SchemaOrg.ChildrensEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -31,6 +31,7 @@ defmodule SchemaOrg.BoatTrip do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :arrival_boat_terminal,

@@ -50,6 +50,7 @@ defmodule SchemaOrg.InvestmentFund do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :aggregate_rating,
     :alternate_name,

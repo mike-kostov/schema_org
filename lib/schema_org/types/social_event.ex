@@ -64,6 +64,7 @@ defmodule SchemaOrg.SocialEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -68,6 +68,7 @@ defmodule SchemaOrg.OceanBodyOfWater do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :address,

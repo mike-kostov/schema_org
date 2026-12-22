@@ -34,6 +34,7 @@ defmodule SchemaOrg.MedicalTest do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :affected_by,
     :alternate_name,

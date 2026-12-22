@@ -55,6 +55,7 @@ defmodule SchemaOrg.Demand do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :additional_type,
     :advance_booking_requirement,

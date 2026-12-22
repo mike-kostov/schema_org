@@ -26,6 +26,7 @@ defmodule SchemaOrg.PerformanceRole do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :character_name,

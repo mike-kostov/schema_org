@@ -29,6 +29,7 @@ defmodule SchemaOrg.Ticket do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :date_issued,

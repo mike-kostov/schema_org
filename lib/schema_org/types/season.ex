@@ -139,6 +139,7 @@ defmodule SchemaOrg.Season do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

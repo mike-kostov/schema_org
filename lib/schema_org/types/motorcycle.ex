@@ -126,6 +126,7 @@ defmodule SchemaOrg.Motorcycle do
   """
 
   defstruct [
+    :id,
     :acceleration_time,
     :additional_property,
     :additional_type,

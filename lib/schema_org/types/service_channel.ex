@@ -29,6 +29,7 @@ defmodule SchemaOrg.ServiceChannel do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :available_language,

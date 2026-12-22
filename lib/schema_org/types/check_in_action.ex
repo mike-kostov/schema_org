@@ -44,6 +44,7 @@ defmodule SchemaOrg.CheckInAction do
   """
 
   defstruct [
+    :id,
     :about,
     :action_process,
     :action_status,

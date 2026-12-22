@@ -27,6 +27,7 @@ defmodule SchemaOrg.DeliveryTimeSettings do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :delivery_time,

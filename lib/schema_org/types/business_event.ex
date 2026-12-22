@@ -64,6 +64,7 @@ defmodule SchemaOrg.BusinessEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -46,6 +46,7 @@ defmodule SchemaOrg.MedicalCondition do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :associated_anatomy,

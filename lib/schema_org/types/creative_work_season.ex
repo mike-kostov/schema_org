@@ -148,6 +148,7 @@ defmodule SchemaOrg.CreativeWorkSeason do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -145,6 +145,7 @@ defmodule SchemaOrg.MedicalScholarlyArticle do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

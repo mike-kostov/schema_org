@@ -64,6 +64,7 @@ defmodule SchemaOrg.VisualArtsEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

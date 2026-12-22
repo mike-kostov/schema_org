@@ -146,6 +146,7 @@ defmodule SchemaOrg.Review do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

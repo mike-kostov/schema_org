@@ -34,6 +34,7 @@ defmodule SchemaOrg.InteractAction do
   """
 
   defstruct [
+    :id,
     :action_process,
     :action_status,
     :additional_type,

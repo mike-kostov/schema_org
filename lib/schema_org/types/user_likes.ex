@@ -66,6 +66,7 @@ defmodule SchemaOrg.UserLikes do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

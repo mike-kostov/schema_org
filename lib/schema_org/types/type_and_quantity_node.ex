@@ -26,6 +26,7 @@ defmodule SchemaOrg.TypeAndQuantityNode do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :amount_of_this_good,

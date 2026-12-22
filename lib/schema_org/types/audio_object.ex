@@ -158,6 +158,7 @@ defmodule SchemaOrg.AudioObject do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -70,6 +70,7 @@ defmodule SchemaOrg.GatedResidenceCommunity do
   """
 
   defstruct [
+    :id,
     :accommodation_floor_plan,
     :additional_property,
     :additional_type,

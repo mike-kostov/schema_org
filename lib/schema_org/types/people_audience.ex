@@ -32,6 +32,7 @@ defmodule SchemaOrg.PeopleAudience do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :audience_type,

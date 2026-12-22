@@ -27,6 +27,7 @@ defmodule SchemaOrg.MonetaryAmount do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :currency,

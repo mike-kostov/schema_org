@@ -137,6 +137,7 @@ defmodule SchemaOrg.Atlas do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

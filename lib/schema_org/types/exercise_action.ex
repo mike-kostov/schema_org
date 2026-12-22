@@ -49,6 +49,7 @@ defmodule SchemaOrg.ExerciseAction do
   """
 
   defstruct [
+    :id,
     :action_process,
     :action_status,
     :additional_type,

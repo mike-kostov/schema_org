@@ -33,6 +33,7 @@ defmodule SchemaOrg.GeoCircle do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :address,
     :address_country,

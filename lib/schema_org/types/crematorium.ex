@@ -69,6 +69,7 @@ defmodule SchemaOrg.Crematorium do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :address,

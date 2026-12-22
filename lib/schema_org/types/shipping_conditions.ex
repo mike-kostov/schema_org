@@ -33,6 +33,7 @@ defmodule SchemaOrg.ShippingConditions do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :depth,

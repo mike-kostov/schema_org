@@ -138,6 +138,7 @@ defmodule SchemaOrg.DefinedTermSet do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

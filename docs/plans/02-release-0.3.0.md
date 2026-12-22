@@ -91,7 +91,7 @@ Tasks separated by commas are independent of each other.
     clear error.
   - *Files:* `lib/schema_org.ex`, `test/schema_org_test.exs`
 
-- [ ] **Task 9: Add `id` and `ref/1`.** *Scope: S, plus output*
+- [x] **Task 9: Add `id` and `ref/1`.** *Scope: S, plus output*
   - Write ADR-006 here, covering Tasks 9 to 11.
   - *Accept:* the spec example gives the expected JSON; `ref/1` on a struct without an
     `id` raises; the generator raises if a property would take a reserved name.

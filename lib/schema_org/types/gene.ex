@@ -38,6 +38,7 @@ defmodule SchemaOrg.Gene do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :alternative_of,

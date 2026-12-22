@@ -148,6 +148,7 @@ defmodule SchemaOrg.Episode do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

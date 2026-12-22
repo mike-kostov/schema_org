@@ -142,6 +142,7 @@ defmodule SchemaOrg.Answer do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

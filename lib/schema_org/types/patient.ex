@@ -102,6 +102,7 @@ defmodule SchemaOrg.Patient do
   """
 
   defstruct [
+    :id,
     :additional_name,
     :additional_type,
     :address,

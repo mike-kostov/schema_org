@@ -135,6 +135,13 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       assert_raise RuntimeError, ~r/SchemaOrg.Thing.gtin/, fn -> module_names(nodes) end
     end
 
+    test "raises when a property would take the name of a hand-written field" do
+      for name <- ~w(id inputs outputs) do
+        nodes = [class("schema:Thing"), property("schema:#{name}", "schema:Thing")]
+        assert_raise RuntimeError, ~r/SchemaOrg.Thing.*:#{name}/, fn -> module_names(nodes) end
+      end
+    end
+
     test "raises when two classes would share a file" do
       assert_raise RuntimeError, ~r/web_api\.ex/, fn ->
         module_names([class("schema:WebAPI"), class("schema:WebApi")])

@@ -36,6 +36,7 @@ defmodule SchemaOrg.ListenAction do
   """
 
   defstruct [
+    :id,
     :action_accessibility_requirement,
     :action_process,
     :action_status,

@@ -128,6 +128,7 @@ defmodule SchemaOrg.BusOrCoach do
   """
 
   defstruct [
+    :id,
     :acceleration_time,
     :acriss_code,
     :additional_property,

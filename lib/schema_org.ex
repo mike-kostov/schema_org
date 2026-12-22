@@ -33,6 +33,16 @@ defmodule SchemaOrg do
       |> SchemaOrg.to_json_ld()
       #=> {"@context":"https://schema.org","@graph":[{...},{...}]}
 
+  ## Identifying and referring to nodes
+
+  Every type has an `:id` field, which becomes the JSON-LD `@id`. Describe an entity once and
+  point to it with `ref/1`:
+
+      org = %SchemaOrg.Organization{id: "https://example.com/#org", name: "Acme"}
+      site = %SchemaOrg.WebSite{name: "Acme", publisher: SchemaOrg.ref(org)}
+
+      SchemaOrg.to_json_ld([org, site])
+
   ## Embedding in a page
 
   `to_script_tag/1` returns an HTML-safe `<script type="application/ld+json">`
@@ -109,18 +119,17 @@ defmodule SchemaOrg do
   # No clause for other values: without one, the compiler warns about calls such as
   # `to_map(nil)`.
   def to_map(%mod{} = thing) do
-    if not schema_struct?(mod) do
-      raise ArgumentError,
-            "expected a SchemaOrg type such as %SchemaOrg.Product{}, got: #{inspect(thing)}"
-    end
-
+    check_schema_struct!(thing)
     %{type: type, json_keys: json_keys} = mod.__schema_org__()
 
     for {field, value} <- Map.from_struct(thing),
         value != nil,
         into: %{"@type" => type},
-        do: {Map.fetch!(json_keys, field), encode_value(value)}
+        do: {json_key(field, json_keys), encode_value(value)}
   end
+
+  defp json_key(:id, _json_keys), do: "@id"
+  defp json_key(field, json_keys), do: Map.fetch!(json_keys, field)
 
   defp encode_value(list) when is_list(list),
     do: for(value <- list, value != nil, do: encode_value(value))
@@ -135,6 +144,37 @@ defmodule SchemaOrg do
     do: Map.new(map, fn {key, value} -> {key, encode_value(value)} end)
 
   defp encode_value(value), do: value
+
+  @doc """
+  Returns a reference to a node: `%{"@id" => id}`.
+
+  Takes the id itself, or a struct whose `:id` is set. Use it to describe an entity once and
+  point to it from other nodes. The entity can also be on another page.
+
+      iex> org = %SchemaOrg.Organization{id: "https://example.com/#org", name: "Acme"}
+      iex> SchemaOrg.ref(org)
+      %{"@id" => "https://example.com/#org"}
+
+  Raises an `ArgumentError` if the struct has no `:id`.
+  """
+  @spec ref(String.t() | struct()) :: %{String.t() => String.t()}
+  def ref(id) when is_binary(id), do: %{"@id" => id}
+
+  def ref(%mod{} = thing) do
+    check_schema_struct!(thing)
+
+    case thing do
+      %{id: nil} -> raise ArgumentError, "#{inspect(mod)} has no :id to refer to"
+      %{id: id} -> %{"@id" => encode_value(id)}
+    end
+  end
+
+  defp check_schema_struct!(%mod{} = thing) do
+    if not schema_struct?(mod) do
+      raise ArgumentError,
+            "expected a SchemaOrg type such as %SchemaOrg.Product{}, got: #{inspect(thing)}"
+    end
+  end
 
   @doc """
   Returns `true` if `module` is a generated SchemaOrg type module.

@@ -35,6 +35,7 @@ defmodule SchemaOrg.MedicalCode do
   """
 
   defstruct [
+    :id,
     :about,
     :additional_type,
     :alternate_name,

@@ -138,6 +138,7 @@ defmodule SchemaOrg.Collection do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

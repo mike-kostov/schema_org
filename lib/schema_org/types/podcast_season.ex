@@ -148,6 +148,7 @@ defmodule SchemaOrg.PodcastSeason do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

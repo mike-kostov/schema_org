@@ -165,6 +165,7 @@ defmodule SchemaOrg.Audiobook do
   """
 
   defstruct [
+    :id,
     :about,
     :abridged,
     :abstract,

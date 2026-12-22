@@ -3,7 +3,7 @@ defmodule SchemaOrg.<%= module_name %> do
 <%= moduledoc %>
   """
 
-  defstruct [<%= Enum.map_join(properties, ", ", fn p -> inspect(p.field) end) %>]
+  defstruct <%= inspect([:id | Enum.map(properties, & &1.field)], limit: :infinity) %>
 
   @json_keys %{<%= Enum.map_join(properties, ", ", fn p -> "#{p.func}: #{inspect(p.json_key)}" end) %>}
 

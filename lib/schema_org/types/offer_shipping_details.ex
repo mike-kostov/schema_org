@@ -47,6 +47,7 @@ defmodule SchemaOrg.OfferShippingDetails do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :delivery_time,

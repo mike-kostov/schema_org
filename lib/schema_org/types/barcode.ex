@@ -159,6 +159,7 @@ defmodule SchemaOrg.Barcode do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

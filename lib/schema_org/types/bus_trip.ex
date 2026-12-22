@@ -33,6 +33,7 @@ defmodule SchemaOrg.BusTrip do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :arrival_bus_stop,

@@ -140,6 +140,7 @@ defmodule SchemaOrg.HowToTip do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

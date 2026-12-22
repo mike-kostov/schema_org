@@ -64,6 +64,7 @@ defmodule SchemaOrg.DanceEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -30,6 +30,7 @@ defmodule SchemaOrg.HealthInsurancePlan do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :benefits_summary_url,

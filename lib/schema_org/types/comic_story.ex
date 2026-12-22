@@ -144,6 +144,7 @@ defmodule SchemaOrg.ComicStory do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

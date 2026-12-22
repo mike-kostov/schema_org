@@ -90,6 +90,7 @@ defmodule SchemaOrg.SomeProducts do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :aggregate_rating,

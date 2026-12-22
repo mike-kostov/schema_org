@@ -105,6 +105,7 @@ defmodule SchemaOrg.DietarySupplement do
   """
 
   defstruct [
+    :id,
     :active_ingredient,
     :additional_property,
     :additional_type,

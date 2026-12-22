@@ -142,6 +142,7 @@ defmodule SchemaOrg.EducationalOccupationalCredential do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

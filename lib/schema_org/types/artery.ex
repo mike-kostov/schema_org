@@ -39,6 +39,7 @@ defmodule SchemaOrg.Artery do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :arterial_branch,

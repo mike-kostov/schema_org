@@ -156,6 +156,7 @@ defmodule SchemaOrg.ReportageNewsArticle do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

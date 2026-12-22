@@ -142,6 +142,7 @@ defmodule SchemaOrg.IceCreamShop do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :accepts_reservations,
     :actionable_feedback_policy,

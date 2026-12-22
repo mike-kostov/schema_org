@@ -140,6 +140,7 @@ defmodule SchemaOrg.Blog do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

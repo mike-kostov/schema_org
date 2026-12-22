@@ -139,6 +139,7 @@ defmodule SchemaOrg.Menu do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

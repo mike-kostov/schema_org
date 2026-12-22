@@ -64,6 +64,7 @@ defmodule SchemaOrg.FoodEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

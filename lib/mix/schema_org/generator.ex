@@ -14,6 +14,9 @@ defmodule Mix.SchemaOrg.Generator do
   # Hand-written modules in the `SchemaOrg` namespace, which no class may replace.
   @hand_written ~w(Checker HTML MultiType)
 
+  # Struct fields that are not Schema.org properties, which no property may replace.
+  @node_fields [:id, :inputs, :outputs]
+
   # How the docs name data types that `type_name/2` cannot derive from the class name.
   @data_type_names %{
     "CssSelectorType" => "CSS selector",
@@ -77,7 +80,12 @@ defmodule Mix.SchemaOrg.Generator do
       |> Enum.map(&{descriptor(&1), &1})
       |> Enum.sort_by(fn {descriptor, _} -> descriptor.func end)
 
-    check_unique!(Enum.map(props, fn {descriptor, _} -> descriptor.func end), "SchemaOrg.#{mod}.")
+    fields = Enum.map(props, fn {descriptor, _} -> descriptor.field end)
+    check_unique!(fields, "SchemaOrg.#{mod}.")
+
+    for field <- fields, field in @node_fields do
+      raise "a property of SchemaOrg.#{mod} would replace its hand-written field :#{field}"
+    end
 
     values = values |> Map.get(class["@id"], []) |> Enum.map(&value_spec(&1, refs))
     check_unique!(["new" | Enum.map(values, & &1.name)], "SchemaOrg.#{mod}.")

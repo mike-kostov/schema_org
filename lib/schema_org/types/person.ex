@@ -89,6 +89,7 @@ defmodule SchemaOrg.Person do
   """
 
   defstruct [
+    :id,
     :additional_name,
     :additional_type,
     :address,

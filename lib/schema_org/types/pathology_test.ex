@@ -35,6 +35,7 @@ defmodule SchemaOrg.PathologyTest do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :affected_by,
     :alternate_name,

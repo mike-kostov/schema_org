@@ -34,6 +34,7 @@ defmodule SchemaOrg.MedicalStudy do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :code,

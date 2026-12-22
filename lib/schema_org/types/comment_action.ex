@@ -39,6 +39,7 @@ defmodule SchemaOrg.CommentAction do
   """
 
   defstruct [
+    :id,
     :about,
     :action_process,
     :action_status,

@@ -147,6 +147,7 @@ defmodule SchemaOrg.DataFeed do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -69,6 +69,7 @@ defmodule SchemaOrg.Zoo do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :address,

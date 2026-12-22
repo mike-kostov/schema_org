@@ -151,6 +151,7 @@ defmodule SchemaOrg.ComicCoverArt do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

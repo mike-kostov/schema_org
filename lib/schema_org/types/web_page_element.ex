@@ -139,6 +139,7 @@ defmodule SchemaOrg.WebPageElement do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

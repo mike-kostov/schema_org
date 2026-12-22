@@ -138,6 +138,7 @@ defmodule SchemaOrg.Map do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

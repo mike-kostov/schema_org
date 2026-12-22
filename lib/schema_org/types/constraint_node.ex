@@ -24,6 +24,7 @@ defmodule SchemaOrg.ConstraintNode do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :constraint_property,

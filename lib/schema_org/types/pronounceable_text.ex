@@ -11,7 +11,7 @@ defmodule SchemaOrg.PronounceableText do
   * `:text_value` - text
   """
 
-  defstruct [:in_language, :phonetic_text, :speech_to_text_markup, :text_value]
+  defstruct [:id, :in_language, :phonetic_text, :speech_to_text_markup, :text_value]
 
   @json_keys %{
     in_language: "inLanguage",

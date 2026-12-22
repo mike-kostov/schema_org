@@ -29,6 +29,7 @@ defmodule SchemaOrg.Trip do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :arrival_time,

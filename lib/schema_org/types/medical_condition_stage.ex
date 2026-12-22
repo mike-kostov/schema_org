@@ -31,6 +31,7 @@ defmodule SchemaOrg.MedicalConditionStage do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :code,

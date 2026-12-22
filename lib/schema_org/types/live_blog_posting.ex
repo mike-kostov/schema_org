@@ -148,6 +148,7 @@ defmodule SchemaOrg.LiveBlogPosting do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

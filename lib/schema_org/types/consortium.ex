@@ -99,6 +99,7 @@ defmodule SchemaOrg.Consortium do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_type,

@@ -145,6 +145,7 @@ defmodule SchemaOrg.DiscussionForumPosting do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

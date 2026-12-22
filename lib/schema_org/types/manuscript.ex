@@ -137,6 +137,7 @@ defmodule SchemaOrg.Manuscript do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

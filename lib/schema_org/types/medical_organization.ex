@@ -102,6 +102,7 @@ defmodule SchemaOrg.MedicalOrganization do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_type,

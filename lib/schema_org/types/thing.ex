@@ -21,6 +21,7 @@ defmodule SchemaOrg.Thing do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

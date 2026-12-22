@@ -53,6 +53,7 @@ defmodule SchemaOrg.DepositAccount do
   """
 
   defstruct [
+    :id,
     :account_minimum_inflow,
     :account_overdraft_limit,
     :additional_type,

@@ -147,6 +147,7 @@ defmodule SchemaOrg.WebPage do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

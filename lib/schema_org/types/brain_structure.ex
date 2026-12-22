@@ -37,6 +37,7 @@ defmodule SchemaOrg.BrainStructure do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :associated_pathophysiology,

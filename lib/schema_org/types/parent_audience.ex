@@ -34,6 +34,7 @@ defmodule SchemaOrg.ParentAudience do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :audience_type,

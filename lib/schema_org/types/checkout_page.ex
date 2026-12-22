@@ -147,6 +147,7 @@ defmodule SchemaOrg.CheckoutPage do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -150,6 +150,7 @@ defmodule SchemaOrg.TVSeason do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -138,6 +138,7 @@ defmodule SchemaOrg.Syllabus do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

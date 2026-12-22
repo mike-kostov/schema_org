@@ -146,6 +146,7 @@ defmodule SchemaOrg.DigitalProductPassport do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

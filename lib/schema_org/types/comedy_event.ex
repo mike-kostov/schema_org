@@ -64,6 +64,7 @@ defmodule SchemaOrg.ComedyEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

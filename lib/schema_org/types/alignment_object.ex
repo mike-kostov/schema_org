@@ -27,6 +27,7 @@ defmodule SchemaOrg.AlignmentObject do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alignment_type,
     :alternate_name,

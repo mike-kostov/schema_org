@@ -43,6 +43,7 @@ defmodule SchemaOrg.AskAction do
   """
 
   defstruct [
+    :id,
     :about,
     :action_process,
     :action_status,

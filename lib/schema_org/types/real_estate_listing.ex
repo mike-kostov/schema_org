@@ -150,6 +150,7 @@ defmodule SchemaOrg.RealEstateListing do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

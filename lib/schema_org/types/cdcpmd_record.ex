@@ -40,6 +40,7 @@ defmodule SchemaOrg.CDCPMDRecord do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :cvd_collection_date,

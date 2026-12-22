@@ -68,6 +68,7 @@ defmodule SchemaOrg.DeliveryEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :access_code,
     :actor,

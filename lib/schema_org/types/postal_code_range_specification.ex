@@ -23,6 +23,7 @@ defmodule SchemaOrg.PostalCodeRangeSpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

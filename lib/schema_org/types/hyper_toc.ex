@@ -138,6 +138,7 @@ defmodule SchemaOrg.HyperToc do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -140,6 +140,7 @@ defmodule SchemaOrg.DataCatalog do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

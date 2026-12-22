@@ -29,6 +29,7 @@ defmodule SchemaOrg.ApprovedIndication do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :code,

@@ -30,6 +30,7 @@ defmodule SchemaOrg.BedType do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :alternate_name,

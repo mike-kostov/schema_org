@@ -156,6 +156,7 @@ defmodule SchemaOrg.ExercisePlan do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

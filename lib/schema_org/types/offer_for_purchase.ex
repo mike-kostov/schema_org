@@ -79,6 +79,7 @@ defmodule SchemaOrg.OfferForPurchase do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :add_on,
     :additional_property,

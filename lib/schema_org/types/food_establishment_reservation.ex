@@ -39,6 +39,7 @@ defmodule SchemaOrg.FoodEstablishmentReservation do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :booking_agent,

@@ -28,6 +28,7 @@ defmodule SchemaOrg.Permit do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

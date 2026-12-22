@@ -148,6 +148,7 @@ defmodule SchemaOrg.RadioEpisode do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -42,6 +42,7 @@ defmodule SchemaOrg.Muscle do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :antagonist,

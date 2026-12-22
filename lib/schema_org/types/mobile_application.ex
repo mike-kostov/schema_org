@@ -163,6 +163,7 @@ defmodule SchemaOrg.MobileApplication do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

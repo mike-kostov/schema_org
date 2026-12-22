@@ -67,6 +67,7 @@ defmodule SchemaOrg.PublicationEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

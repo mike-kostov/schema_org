@@ -142,6 +142,7 @@ defmodule SchemaOrg.ComicSeries do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

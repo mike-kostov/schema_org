@@ -28,6 +28,7 @@ defmodule SchemaOrg.EmployeeRole do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :base_salary,

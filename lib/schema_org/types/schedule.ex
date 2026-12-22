@@ -36,6 +36,7 @@ defmodule SchemaOrg.Schedule do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :by_day,

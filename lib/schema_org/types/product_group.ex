@@ -94,6 +94,7 @@ defmodule SchemaOrg.ProductGroup do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :aggregate_rating,

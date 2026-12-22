@@ -64,6 +64,7 @@ defmodule SchemaOrg.Festival do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -144,6 +144,7 @@ defmodule SchemaOrg.SoftwareSourceCode do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

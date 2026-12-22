@@ -149,6 +149,7 @@ defmodule SchemaOrg.CompleteDataFeed do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

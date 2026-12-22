@@ -38,6 +38,7 @@ defmodule SchemaOrg.PayAction do
   """
 
   defstruct [
+    :id,
     :action_process,
     :action_status,
     :additional_type,

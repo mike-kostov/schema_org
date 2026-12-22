@@ -22,6 +22,12 @@ defmodule SchemaOrg.TypesTest do
     assert Enum.all?(@modules, &SchemaOrg.schema_struct?/1)
   end
 
+  test "every type has the fields that are not Schema.org properties" do
+    for module <- @modules do
+      assert %{id: nil} = struct(module), "#{inspect(module)} lacks a field"
+    end
+  end
+
   test "an enumeration value is its URL" do
     assert SchemaOrg.ItemAvailability.in_stock() == "https://schema.org/InStock"
   end

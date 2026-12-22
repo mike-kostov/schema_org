@@ -140,6 +140,7 @@ defmodule SchemaOrg.Chapter do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -137,6 +137,7 @@ defmodule SchemaOrg.Statement do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

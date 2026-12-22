@@ -38,6 +38,7 @@ defmodule SchemaOrg.TherapeuticProcedure do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :adverse_outcome,
     :alternate_name,

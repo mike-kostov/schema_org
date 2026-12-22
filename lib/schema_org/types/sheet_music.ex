@@ -137,6 +137,7 @@ defmodule SchemaOrg.SheetMusic do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

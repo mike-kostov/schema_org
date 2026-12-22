@@ -138,6 +138,7 @@ defmodule SchemaOrg.PresentationDigitalDocument do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

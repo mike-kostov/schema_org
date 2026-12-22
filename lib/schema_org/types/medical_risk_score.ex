@@ -32,6 +32,7 @@ defmodule SchemaOrg.MedicalRiskScore do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :algorithm,
     :alternate_name,

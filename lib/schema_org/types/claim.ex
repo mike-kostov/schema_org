@@ -144,6 +144,7 @@ defmodule SchemaOrg.Claim do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

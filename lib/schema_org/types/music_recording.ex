@@ -143,6 +143,7 @@ defmodule SchemaOrg.MusicRecording do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

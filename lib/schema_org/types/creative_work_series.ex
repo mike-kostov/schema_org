@@ -144,6 +144,7 @@ defmodule SchemaOrg.CreativeWorkSeries do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

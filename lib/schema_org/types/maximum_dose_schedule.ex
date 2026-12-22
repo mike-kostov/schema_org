@@ -33,6 +33,7 @@ defmodule SchemaOrg.MaximumDoseSchedule do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :code,

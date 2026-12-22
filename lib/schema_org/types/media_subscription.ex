@@ -23,6 +23,7 @@ defmodule SchemaOrg.MediaSubscription do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :authenticator,

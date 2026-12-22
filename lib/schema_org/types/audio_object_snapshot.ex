@@ -158,6 +158,7 @@ defmodule SchemaOrg.AudioObjectSnapshot do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

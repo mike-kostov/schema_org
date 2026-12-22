@@ -144,6 +144,7 @@ defmodule SchemaOrg.SatiricalArticle do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

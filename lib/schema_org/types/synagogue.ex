@@ -69,6 +69,7 @@ defmodule SchemaOrg.Synagogue do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :address,

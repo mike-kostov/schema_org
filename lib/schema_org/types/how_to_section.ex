@@ -145,6 +145,7 @@ defmodule SchemaOrg.HowToSection do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

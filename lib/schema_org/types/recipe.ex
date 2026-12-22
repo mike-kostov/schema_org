@@ -156,6 +156,7 @@ defmodule SchemaOrg.Recipe do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

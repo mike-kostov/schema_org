@@ -168,4 +168,53 @@ defmodule SchemaOrgTest do
       end
     end
   end
+
+  describe "id and ref/1" do
+    test "id becomes @id, and a reference points to it" do
+      org = %SchemaOrg.Organization{id: "https://example.com/#org", name: "Acme"}
+
+      site = %SchemaOrg.WebSite{
+        name: "Acme",
+        url: "https://example.com",
+        publisher: SchemaOrg.ref(org)
+      }
+
+      assert SchemaOrg.to_map([org, site]) == %{
+               "@graph" => [
+                 %{
+                   "@type" => "Organization",
+                   "@id" => "https://example.com/#org",
+                   "name" => "Acme"
+                 },
+                 %{
+                   "@type" => "WebSite",
+                   "name" => "Acme",
+                   "url" => "https://example.com",
+                   "publisher" => %{"@id" => "https://example.com/#org"}
+                 }
+               ]
+             }
+    end
+
+    test "ref/1 takes an id string or a struct" do
+      assert SchemaOrg.ref("#org") == %{"@id" => "#org"}
+      assert SchemaOrg.ref(%Brand{id: "#brand", name: "Acme"}) == %{"@id" => "#brand"}
+      assert SchemaOrg.ref(%Brand{id: URI.parse("#brand")}) == %{"@id" => "#brand"}
+    end
+
+    # The compiler already warns about these calls with a literal, so the tests hide the type.
+    defp untyped(value), do: :erlang.binary_to_term(:erlang.term_to_binary(value))
+
+    test "ref/1 raises for a struct without an id" do
+      assert_raise ArgumentError, "SchemaOrg.Brand has no :id to refer to", fn ->
+        SchemaOrg.ref(untyped(%Brand{name: "Acme"}))
+      end
+    end
+
+    test "ref/1 raises for a struct that is not a SchemaOrg type" do
+      assert_raise ArgumentError, ~r/expected a SchemaOrg type .* got: ~D/, fn ->
+        SchemaOrg.ref(untyped(~D[2026-12-22]))
+      end
+    end
+  end
 end

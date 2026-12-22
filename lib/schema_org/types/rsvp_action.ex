@@ -42,6 +42,7 @@ defmodule SchemaOrg.RsvpAction do
   """
 
   defstruct [
+    :id,
     :about,
     :action_process,
     :action_status,

@@ -151,6 +151,7 @@ defmodule SchemaOrg.CoverArt do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

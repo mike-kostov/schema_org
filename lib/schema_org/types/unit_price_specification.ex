@@ -40,6 +40,7 @@ defmodule SchemaOrg.UnitPriceSpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :billing_duration,

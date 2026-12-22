@@ -145,6 +145,7 @@ defmodule SchemaOrg.Question do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :accepted_answer,

@@ -157,6 +157,7 @@ defmodule SchemaOrg.DataDownload do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

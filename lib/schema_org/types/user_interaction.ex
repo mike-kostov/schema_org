@@ -66,6 +66,7 @@ defmodule SchemaOrg.UserInteraction do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

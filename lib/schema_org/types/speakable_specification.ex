@@ -23,6 +23,7 @@ defmodule SchemaOrg.SpeakableSpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :css_selector,

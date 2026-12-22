@@ -149,6 +149,7 @@ defmodule SchemaOrg.TVClip do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

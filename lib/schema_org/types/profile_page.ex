@@ -147,6 +147,7 @@ defmodule SchemaOrg.ProfilePage do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

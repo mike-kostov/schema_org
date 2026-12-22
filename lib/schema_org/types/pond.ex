@@ -68,6 +68,7 @@ defmodule SchemaOrg.Pond do
   """
 
   defstruct [
+    :id,
     :additional_property,
     :additional_type,
     :address,

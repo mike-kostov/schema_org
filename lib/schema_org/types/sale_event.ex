@@ -64,6 +64,7 @@ defmodule SchemaOrg.SaleEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

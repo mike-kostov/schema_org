@@ -147,6 +147,7 @@ defmodule SchemaOrg.MusicComposition do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

@@ -140,6 +140,7 @@ defmodule SchemaOrg.BookSeries do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

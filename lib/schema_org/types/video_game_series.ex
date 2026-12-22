@@ -162,6 +162,7 @@ defmodule SchemaOrg.VideoGameSeries do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

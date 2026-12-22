@@ -162,6 +162,7 @@ defmodule SchemaOrg.OperatingSystem do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

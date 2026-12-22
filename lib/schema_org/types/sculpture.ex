@@ -137,6 +137,7 @@ defmodule SchemaOrg.Sculpture do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

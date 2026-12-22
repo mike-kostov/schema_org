@@ -30,6 +30,7 @@ defmodule SchemaOrg.MedicalCause do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :cause_of,

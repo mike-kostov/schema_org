@@ -140,6 +140,7 @@ defmodule SchemaOrg.Newspaper do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

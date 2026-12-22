@@ -24,6 +24,7 @@ defmodule SchemaOrg.BroadcastFrequencySpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :broadcast_frequency_value,

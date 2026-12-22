@@ -28,6 +28,7 @@ defmodule SchemaOrg.EntryPoint do
   """
 
   defstruct [
+    :id,
     :action_application,
     :action_platform,
     :additional_type,

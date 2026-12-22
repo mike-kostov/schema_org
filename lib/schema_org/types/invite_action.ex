@@ -39,6 +39,7 @@ defmodule SchemaOrg.InviteAction do
   """
 
   defstruct [
+    :id,
     :about,
     :action_process,
     :action_status,

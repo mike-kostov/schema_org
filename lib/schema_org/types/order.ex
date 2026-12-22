@@ -43,6 +43,7 @@ defmodule SchemaOrg.Order do
   """
 
   defstruct [
+    :id,
     :accepted_offer,
     :additional_type,
     :alternate_name,

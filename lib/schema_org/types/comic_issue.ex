@@ -152,6 +152,7 @@ defmodule SchemaOrg.ComicIssue do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

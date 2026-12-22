@@ -58,6 +58,7 @@ defmodule SchemaOrg.LoanOrCredit do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :aggregate_rating,
     :alternate_name,

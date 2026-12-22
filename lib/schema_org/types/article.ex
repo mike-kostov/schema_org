@@ -146,6 +146,7 @@ defmodule SchemaOrg.Article do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

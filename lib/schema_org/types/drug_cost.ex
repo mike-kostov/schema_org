@@ -35,6 +35,7 @@ defmodule SchemaOrg.DrugCost do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :applicable_location,

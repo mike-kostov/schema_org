@@ -143,6 +143,7 @@ defmodule SchemaOrg.Book do
   """
 
   defstruct [
+    :id,
     :about,
     :abridged,
     :abstract,

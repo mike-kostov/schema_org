@@ -146,6 +146,7 @@ defmodule SchemaOrg.HowTo do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

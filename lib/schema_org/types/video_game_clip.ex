@@ -148,6 +148,7 @@ defmodule SchemaOrg.VideoGameClip do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

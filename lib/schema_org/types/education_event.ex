@@ -67,6 +67,7 @@ defmodule SchemaOrg.EducationEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

@@ -64,6 +64,7 @@ defmodule SchemaOrg.LiteraryEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

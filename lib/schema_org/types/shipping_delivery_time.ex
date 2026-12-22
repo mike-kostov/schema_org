@@ -25,6 +25,7 @@ defmodule SchemaOrg.ShippingDeliveryTime do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :business_days,

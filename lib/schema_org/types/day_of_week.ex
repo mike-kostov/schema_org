@@ -26,6 +26,7 @@ defmodule SchemaOrg.DayOfWeek do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

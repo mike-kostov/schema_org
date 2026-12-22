@@ -24,6 +24,7 @@ defmodule SchemaOrg.EUEnergyEfficiencyEnumeration do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

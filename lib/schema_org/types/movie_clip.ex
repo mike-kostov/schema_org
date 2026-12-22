@@ -148,6 +148,7 @@ defmodule SchemaOrg.MovieClip do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

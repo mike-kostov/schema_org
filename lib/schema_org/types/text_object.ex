@@ -155,6 +155,7 @@ defmodule SchemaOrg.TextObject do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

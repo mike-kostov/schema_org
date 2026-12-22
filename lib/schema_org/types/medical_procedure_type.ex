@@ -24,6 +24,7 @@ defmodule SchemaOrg.MedicalProcedureType do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :description,

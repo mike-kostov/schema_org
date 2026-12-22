@@ -44,6 +44,7 @@ defmodule SchemaOrg.Flight do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :aircraft,
     :alternate_name,

@@ -37,6 +37,7 @@ defmodule SchemaOrg.VoteAction do
   """
 
   defstruct [
+    :id,
     :action_option,
     :action_process,
     :action_status,

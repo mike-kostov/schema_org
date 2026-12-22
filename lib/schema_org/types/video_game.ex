@@ -179,6 +179,7 @@ defmodule SchemaOrg.VideoGame do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

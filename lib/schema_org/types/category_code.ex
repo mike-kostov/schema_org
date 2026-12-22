@@ -26,6 +26,7 @@ defmodule SchemaOrg.CategoryCode do
   """
 
   defstruct [
+    :id,
     :about,
     :additional_type,
     :alternate_name,

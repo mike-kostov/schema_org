@@ -39,6 +39,7 @@ defmodule SchemaOrg.FinancialIncentive do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :area_served,

@@ -151,6 +151,7 @@ defmodule SchemaOrg.NewsArticle do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

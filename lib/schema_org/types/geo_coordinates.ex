@@ -27,6 +27,7 @@ defmodule SchemaOrg.GeoCoordinates do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :address,
     :address_country,

@@ -148,6 +148,7 @@ defmodule SchemaOrg.Course do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

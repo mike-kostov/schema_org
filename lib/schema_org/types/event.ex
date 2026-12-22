@@ -64,6 +64,7 @@ defmodule SchemaOrg.Event do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

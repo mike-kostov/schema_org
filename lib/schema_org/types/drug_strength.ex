@@ -34,6 +34,7 @@ defmodule SchemaOrg.DrugStrength do
   """
 
   defstruct [
+    :id,
     :active_ingredient,
     :additional_type,
     :alternate_name,

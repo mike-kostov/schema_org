@@ -30,6 +30,7 @@ defmodule SchemaOrg.EmployerAggregateRating do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :author,

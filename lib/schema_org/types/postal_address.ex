@@ -38,6 +38,7 @@ defmodule SchemaOrg.PostalAddress do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :address_country,
     :address_locality,

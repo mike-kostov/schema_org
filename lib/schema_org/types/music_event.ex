@@ -64,6 +64,7 @@ defmodule SchemaOrg.MusicEvent do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

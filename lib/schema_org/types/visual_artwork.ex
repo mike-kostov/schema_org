@@ -151,6 +151,7 @@ defmodule SchemaOrg.VisualArtwork do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

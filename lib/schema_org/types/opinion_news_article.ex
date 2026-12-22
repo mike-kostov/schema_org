@@ -149,6 +149,7 @@ defmodule SchemaOrg.OpinionNewsArticle do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

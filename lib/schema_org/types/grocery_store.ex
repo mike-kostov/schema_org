@@ -137,6 +137,7 @@ defmodule SchemaOrg.GroceryStore do
   """
 
   defstruct [
+    :id,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_property,

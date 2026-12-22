@@ -66,6 +66,7 @@ defmodule SchemaOrg.UserBlocks do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

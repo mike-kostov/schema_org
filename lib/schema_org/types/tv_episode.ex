@@ -151,6 +151,7 @@ defmodule SchemaOrg.TVEpisode do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

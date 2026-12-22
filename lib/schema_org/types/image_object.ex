@@ -159,6 +159,7 @@ defmodule SchemaOrg.ImageObject do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

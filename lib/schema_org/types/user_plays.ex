@@ -66,6 +66,7 @@ defmodule SchemaOrg.UserPlays do
   """
 
   defstruct [
+    :id,
     :about,
     :actor,
     :additional_type,

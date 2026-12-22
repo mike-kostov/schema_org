@@ -162,6 +162,7 @@ defmodule SchemaOrg.SoftwareApplication do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,

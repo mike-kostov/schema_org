@@ -25,6 +25,7 @@ defmodule SchemaOrg.OwnershipInfo do
   """
 
   defstruct [
+    :id,
     :acquired_from,
     :additional_type,
     :alternate_name,

@@ -28,6 +28,7 @@ defmodule SchemaOrg.ActionAccessSpecification do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :alternate_name,
     :availability_ends,

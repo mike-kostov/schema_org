@@ -25,6 +25,7 @@ defmodule SchemaOrg.ItemList do
   """
 
   defstruct [
+    :id,
     :additional_type,
     :aggregate_element,
     :alternate_name,

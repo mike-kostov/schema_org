@@ -138,6 +138,7 @@ defmodule SchemaOrg.SpreadsheetDigitalDocument do
   """
 
   defstruct [
+    :id,
     :about,
     :abstract,
     :access_mode,
