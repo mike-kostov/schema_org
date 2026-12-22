@@ -38,7 +38,7 @@ defmodule SchemaOrg.ExamplesTest do
 
     for path <- @guides do
       assert path in extras
-      assert readme =~ "/blob/main/#{path})"
+      assert readme =~ "](#{path})"
     end
   end
 

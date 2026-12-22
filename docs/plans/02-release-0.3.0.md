@@ -1,7 +1,7 @@
 # Implementation Plan: Release 0.3.0
 
 **Spec:** [`docs/specs/02-release-0.3.0.md`](../specs/02-release-0.3.0.md)
-**Status:** Approved, in progress
+**Status:** Implemented
 **Last updated:** 2026-12-22
 
 ## How to work through this
@@ -169,7 +169,8 @@ Rich Results Test. This is a manual step, best done by you.
     version, and complete the changelog with a replacement for each breaking change.
   - *Accept:* every success criterion in the spec is ticked. `mix hex.build` contains no
     graph, build task or benchmark. A small test app installs the package and renders a page.
-  - Publishing to Hex waits for your go-ahead.
+  - Publishing to Hex waits for your go-ahead. Push the tag `v0.3.0` first, because the
+    source links on HexDocs and the changelog link need it. Then run `mix hex.publish`.
 
 ---
 

@@ -78,6 +78,8 @@ defmodule SchemaOrg.MixProject do
         "guides/profile-page.md",
         "guides/landing-page.md"
       ],
+      # The maintainer-only build task is not in the package.
+      filter_modules: ~r/^Elixir\.SchemaOrg/,
       groups_for_extras: [Guides: ~r"guides/.*"],
       source_ref: "v#{@version}"
     ]

@@ -77,6 +77,7 @@ Structured engineering workflows live in `.agents/skills/`. Reference the releva
 
 - Read the docs and options before using tasks (`mix help task_name`).
 - To debug test failures, run a specific file with `mix test test/my_test.exs`, or re-run failures with `mix test --failed`.
+- To release: set the version and the date in the changelog, land on `main`, push the tag `vX.Y.Z`, then run `mix hex.publish`. HexDocs links to the source at that tag. Publish only when the user asks.
 - `mix deps.clean --all` is almost never needed — avoid it without good reason.
 
 ## Test guidelines

@@ -75,18 +75,18 @@ both.
 Examples to copy, with Google's current rules. `test/examples_test.exs` checks the JSON
 of each one:
 
-- [SEO checklist](https://github.com/mike-kostov/schema_org/blob/main/guides/seo-checklist.md)
-- [Organization and site name](https://github.com/mike-kostov/schema_org/blob/main/guides/organization-and-site-name.md)
-- [E-commerce product page](https://github.com/mike-kostov/schema_org/blob/main/guides/ecommerce-product.md)
-- [Product variants](https://github.com/mike-kostov/schema_org/blob/main/guides/product-variants.md)
-- [Local business](https://github.com/mike-kostov/schema_org/blob/main/guides/local-business.md)
-- [Software app](https://github.com/mike-kostov/schema_org/blob/main/guides/software-app.md)
-- [Blog main page](https://github.com/mike-kostov/schema_org/blob/main/guides/blog-home.md)
-- [Single article](https://github.com/mike-kostov/schema_org/blob/main/guides/blog-article.md)
-- [Article with a video clip](https://github.com/mike-kostov/schema_org/blob/main/guides/article-with-video.md)
-- [Article with an audio clip](https://github.com/mike-kostov/schema_org/blob/main/guides/article-with-audio.md)
-- [Profile page](https://github.com/mike-kostov/schema_org/blob/main/guides/profile-page.md)
-- [Complex landing page (`@graph`)](https://github.com/mike-kostov/schema_org/blob/main/guides/landing-page.md)
+- [SEO checklist](guides/seo-checklist.md)
+- [Organization and site name](guides/organization-and-site-name.md)
+- [E-commerce product page](guides/ecommerce-product.md)
+- [Product variants](guides/product-variants.md)
+- [Local business](guides/local-business.md)
+- [Software app](guides/software-app.md)
+- [Blog main page](guides/blog-home.md)
+- [Single article](guides/blog-article.md)
+- [Article with a video clip](guides/article-with-video.md)
+- [Article with an audio clip](guides/article-with-audio.md)
+- [Profile page](guides/profile-page.md)
+- [Complex landing page (`@graph`)](guides/landing-page.md)
 
 ## Embedding in a page
 
@@ -102,14 +102,15 @@ deps, so non-Phoenix apps never pull it in:
 
 ## Roadmap
 
-- `SchemaOrg.Role` and its subtypes have no field for the property they qualify, such as
-  `member` in an `OrganizationRole`. Until then, use a plain map for the role.
+- `SchemaOrg.Role` and its subtypes have no field for the property they qualify. In 0.3.0,
+  use a plain map with the JSON names for the role:
+  `member: %{"@type" => "OrganizationRole", "member" => %SchemaOrg.Person{name: "Jane Doe"}}`.
 
 ## Development
 
 ```bash
 mix deps.get          # fetch the dependencies
-mix precommit         # check the formatting, compile and run the tests
+mix precommit         # audit the dependencies, check the formatting, compile, test
 ```
 
 ## Commands
@@ -134,8 +135,9 @@ Two layers, one hand-written and one generated:
   - `lib/schema_org/html.ex` is the optional Phoenix component.
 - **Generated types** (`lib/schema_org/types/`) — 900+ files, one per Schema.org
   Class. Each is a plain struct (every valid property, direct and inherited, is a
-  field) plus a `new/1` constructor that checks nested types. A field is untyped, so it accepts Schema.org's loose value model directly (a scalar or
-  a nested struct; a single value or a list). **Never edit these by hand** — they
+  field) plus a `new/1` constructor that checks nested types. A field is untyped, so
+  it accepts Schema.org's loose value model directly (a scalar or a nested struct; a
+  single value or a list). **Never edit these by hand** — they
   are produced by the code-generation task and overwritten on every run. (See
   [ADR-002](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md) for
   why building is struct-literal rather than pipe-setter based.)
@@ -158,7 +160,6 @@ priv/schemaorg-current-https.jsonld ──▶ mix schema_org.build_types ──�
 | `docs/specs/` | Feature specs — one file per capability, updated in place as scope evolves |
 | `docs/plans/` | Implementation plans — one file per spec, task-by-task breakdown with acceptance criteria |
 | `docs/decisions/` | Architecture Decision Records (ADRs) — immutable; record the *why* behind significant choices |
-| `docs/ideas/` | Early problem framing, refined before a spec is written |
 
 Current docs:
 
@@ -203,7 +204,7 @@ editor catch mistakes before a crawler ever sees them.
 | Abbreviation | Full name | What it means in this project |
 |---|---|---|
 | **JSON-LD** | JSON for Linking Data | The JSON-based serialisation of Schema.org that search engines read. The output format this library produces |
-| **SEO** | Search Engine Optimisation | The reason structured data exists — richer, higher-ranking search results |
+| **SEO** | Search Engine Optimisation | The reason structured data exists — richer search results |
 | **DX** | Developer Experience | The guiding goal of this package: typed, autocompletable struct APIs |
 | **Class** | Schema.org Class | A describable type (`Product`, `Offer`). Becomes one generated Elixir module |
 | **Property** | Schema.org Property | An attribute (`name`, `price`). Becomes one struct field |

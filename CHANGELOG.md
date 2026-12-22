@@ -39,9 +39,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   vocabularies (such as `SchemaOrg.TypeuneceOffer`), and 17 for data types (such as
   `SchemaOrg.Text` and `SchemaOrg.Date`). None had any fields. Use the Schema.org class
   instead of a foreign one, and a plain string, number or date instead of a data type.
-- **Breaking:** `to_map/1` and `to_json_ld/1` drop `nil` items from lists. They used to
-  become `null` in the JSON. Schema.org has no meaning for a `null` item, so there is no
-  replacement.
+- **Breaking:** `to_map/1`, `to_json_ld/1` and `to_script_tag/1` drop `nil` items from lists.
+  In a property they used to become `null` in the JSON, and in a list of nodes they raised an
+  error. Schema.org has no meaning for a `null` item, so there is no replacement.
 - The existing guides follow Google's current rules. They now say that Google no longer shows
   FAQ results and the sitelinks search box.
 - `:logger` is no longer listed as a required application. The library never used it.

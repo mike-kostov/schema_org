@@ -275,8 +275,9 @@ defmodule SchemaOrg do
   @doc """
   Returns a reference to a node: `%{"@id" => id}`.
 
-  Takes the id itself, as a string or a `URI`, or a struct whose `:id` is set. Use it to describe an entity once and
-  point to it from other nodes. The entity can also be on another page.
+  Takes the id itself, as a string or a `URI`, or a struct whose `:id` is set. Use it to
+  describe an entity once and point to it from other nodes. The entity can also be on another
+  page.
 
       iex> org = %SchemaOrg.Organization{id: "https://example.com/#org", name: "Acme"}
       iex> SchemaOrg.ref(org)
