@@ -8,7 +8,8 @@ defmodule SchemaOrg.MixProject do
     [
       app: :schema_org,
       version: @version,
-      elixir: "~> 1.19",
+      # The latest patched release, not just the latest minor. See ADR-007.
+      elixir: "~> 1.20 and >= 1.20.5",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       name: "SchemaOrg",
@@ -17,13 +18,6 @@ defmodule SchemaOrg.MixProject do
       docs: docs(),
       source_url: @source_url,
       aliases: aliases()
-    ]
-  end
-
-  # Run "mix help compile.app" to learn about applications.
-  def application do
-    [
-      extra_applications: [:logger]
     ]
   end
 

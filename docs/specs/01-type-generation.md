@@ -42,7 +42,7 @@ helpers. These are candidate follow-up specs.
 
 ## Tech Stack
 
-- Elixir ~> 1.19, OTP 28
+- Elixir 1.20.5 or later ([ADR-007](../decisions/ADR-007-elixir-version-policy.md)), OTP 28 or later
 - `jason` ~> 1.4 for JSON decode (build task) and encode (runtime)
 - EEx (standard library) for rendering generated modules
 - `ex_doc` (dev only) for documentation

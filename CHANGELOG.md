@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** only Elixir 1.20.5 or later is supported. On older versions Mix prints a
+  warning and the library is untested. See
+  [ADR-007](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-007-elixir-version-policy.md).
+- `:logger` is no longer listed as a required application. The library never used it.
+
 ## [0.2.0] - 2026-06-30
 
 ### Added
