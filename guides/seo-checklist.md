@@ -29,7 +29,9 @@ Even correct markup doesn't guarantee a rich result: Google decides for each sea
 | Home page | [Organization and site name](organization-and-site-name.md) |
 | Product you sell | [E-commerce product page](ecommerce-product.md) |
 | Product in several sizes or colours | [Product variants](product-variants.md) |
+| Category or collection of products | [Collection page](collection-page.md) |
 | Shop, restaurant or office | [Local business](local-business.md) |
+| Concert, workshop or other event | [Event](event.md) |
 | Web, desktop or mobile app | [Software app](software-app.md) |
 | Blog | [Blog main page](blog-home.md) |
 | Post or news article | [Single article](blog-article.md), with [video](article-with-video.md) or [audio](article-with-audio.md) |

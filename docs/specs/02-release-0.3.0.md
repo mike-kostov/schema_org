@@ -29,7 +29,7 @@ This is a breaking release (see [Breaking changes](#breaking-changes)).
 | FAQ and sitelinks examples | Keep, with a disclaimer that Google no longer shows them |
 | `@id`, multiple types, action annotations | In scope |
 | Constructor checks | At run time only; no compile-time guards, to avoid bloat |
-| New guides | The five topics and the checklist in [section 7](#7-guides) |
+| New guides | The seven topics and the checklist in [section 7](#7-guides) |
 
 ---
 
@@ -209,7 +209,7 @@ if Elixir adds them.
 
 ## 7. Guides
 
-The topics follow Google's structured data gallery. Discussion forum, event, job posting
+The topics follow Google's structured data gallery. Discussion forum, job posting
 and recipe are left for later. Every example stays covered by `test/examples_test.exs`. Google facts carry a link and
 the date they were checked.
 
@@ -217,7 +217,7 @@ the date they were checked.
 
 | Guide | Change |
 |---|---|
-| `ecommerce-product` | Add several images, `gtin`, `item_condition`, `price_valid_until`, shipping details and return policy. Explain product snippets versus merchant listings (merchant listings need a price above zero). |
+| `ecommerce-product` | Add several images, `gtin`, `item_condition`, `price_valid_until`, shipping details and return policy. Explain product snippets versus merchant listings (merchant listings need a price above zero). Add sale prices and unit prices. |
 | `blog-article` | Several authors as separate nodes with `url` or `same_as`; dates with a timezone; images in 16:9, 4:3 and 1:1. Drop the claim that articles are "the most common rich result". |
 | `blog-home` | Use `inputs:` for the search action, and add the sitelinks disclaimer. This also fixes the example, which today produces JSON without `@context`. |
 | `article-with-video` | Correct the required list: `description` is recommended, not required. Add a timezone to `upload_date`, and key moments with `Clip` or `SeekToAction`. |
@@ -231,7 +231,9 @@ the date they were checked.
 |---|---|
 | `organization-and-site-name` | Home-page markup: `WebSite` for the site name, `Organization` or `OnlineStore` with shop-wide return and shipping policies |
 | `product-variants` | `ProductGroup` with shared policies linked by `id` |
+| `collection-page` | Category pages: `ItemList` of products, for Google's carousel beta in the EEA |
 | `local-business` | Address, opening hours, most specific subtype |
+| `event` | Tickets, time zones, cancelled and moved events |
 | `software-app` | Common for Phoenix products; needs a price and a rating or review |
 | `profile-page` | Author and creator pages |
 | `seo-checklist` | See below |

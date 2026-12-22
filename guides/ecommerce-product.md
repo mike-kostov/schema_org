@@ -141,6 +141,101 @@ The example above has everything a merchant listing needs. Also:
 
 If a product comes in several sizes or colours, see [Product variants](product-variants.md).
 
+## Sale prices
+
+During a sale, put the price that people pay in `price`, and the higher regular price in a
+`UnitPriceSpecification` marked as the strikethrough price:
+
+```elixir
+sale = %SchemaOrg.Offer{
+  price: 199.99,
+  price_currency: "USD",
+  valid_from: "2027-11-26T00:00:00-05:00",
+  price_valid_until: "2027-11-29T23:59:59-05:00",
+  price_specification: %SchemaOrg.UnitPriceSpecification{
+    price_type: SchemaOrg.PriceTypeEnumeration.strikethrough_price(),
+    price: 249.99,
+    price_currency: "USD"
+  }
+}
+
+SchemaOrg.to_json_ld(sale)
+```
+
+produces:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  "price": 199.99,
+  "priceCurrency": "USD",
+  "validFrom": "2027-11-26T00:00:00-05:00",
+  "priceValidUntil": "2027-11-29T23:59:59-05:00",
+  "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "priceType": "https://schema.org/StrikethroughPrice",
+    "price": 249.99,
+    "priceCurrency": "USD"
+  }
+}
+```
+
+[Google's rules for sale prices](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#pricing-examples)
+(checked on 2026-12-22):
+
+- Don't give the sale price a `price_type`, not even `sale_price()`. Google takes the price
+  without a type as the current one.
+- Give both the start and the end of the sale, with the time and time zone.
+- When the sale ends, remove the `price_specification` and put the regular price back in
+  `price`.
+
+## Unit prices
+
+For products sold by volume, length or weight, you can also give the price per unit. Google
+calls this particularly important in the EU, Australia and New Zealand. Here a 200 ml bottle
+costs €18, which is €9 per 100 ml:
+
+```elixir
+bottle = %SchemaOrg.Offer{
+  price_specification: %SchemaOrg.UnitPriceSpecification{
+    price: 18.00,
+    price_currency: "EUR",
+    reference_quantity: %SchemaOrg.QuantitativeValue{
+      value: 200,
+      unit_code: "ML",
+      value_reference: %SchemaOrg.QuantitativeValue{value: 100, unit_code: "ML"}
+    }
+  }
+}
+
+SchemaOrg.to_json_ld(bottle)
+```
+
+produces:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": 18.0,
+    "priceCurrency": "EUR",
+    "referenceQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 200,
+      "unitCode": "ML",
+      "valueReference": { "@type": "QuantitativeValue", "value": 100, "unitCode": "ML" }
+    }
+  }
+}
+```
+
+- `price` is what the customer pays for the whole bottle, not the price per 100 ml.
+- `value` is the amount in the bottle, and `value_reference` the amount to compare by.
+- Put the price only in the `price_specification`, not in the offer.
+
 ## Policies for the whole shop
 
 If all products ship and return the same way, Google recommends that you describe the policies

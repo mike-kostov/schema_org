@@ -34,7 +34,7 @@ defmodule SchemaOrg.ExamplesTest do
     extras = Mix.Project.config()[:docs][:extras]
     readme = File.read!("README.md")
 
-    assert length(@guides) == 12
+    assert length(@guides) == 14
 
     for path <- @guides do
       assert path in extras

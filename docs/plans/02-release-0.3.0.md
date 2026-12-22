@@ -20,7 +20,7 @@ Phase 2  Generator          3 → 4 → 5 → 6 → 7
 Phase 3  Nodes, serialiser  8 → 9, 10, 11
 Phase 4  Constructors       12 → 13
 Phase 5  Helpers            14, 15
-Phase 6  Guides             16, 17, 18, 19
+Phase 6  Guides             16, 17, 18, 19, 21
 Phase 7  Release            20
 ```
 
@@ -158,6 +158,12 @@ while writing, and add the link and date.
 - [x] **Task 19: Write the software-app, profile-page and SEO-checklist guides.** *Scope: M*
   - *Accept:* the checklist has the retired-features table and the AI search note. All six
     new guides are in `mix.exs` and the README.
+
+- [x] **Task 21: Write the collection-page and event guides, and add sale and unit prices.** *Scope: M*
+  - Added on 2026-12-22, after the release candidate was tested.
+  - *Accept:* the collection guide follows Google's carousel beta; the event guide lists the
+    countries Google supports and shows a rescheduled event; both are in `mix.exs` and the
+    README.
 
 **Checkpoint:** paste the product, video, organization and software-app output into Google's
 Rich Results Test. This is a manual step, best done by you.

@@ -25,8 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"@type": ["Car", "Product"]`.
 - Enumeration values as functions, for example `SchemaOrg.ItemAvailability.in_stock()`
   returns `"https://schema.org/InStock"`. All 81 enumerations with values have them.
-- Six new guides: SEO checklist, organization and site name, product variants, local business,
-  software app and profile page.
+- Eight new guides: SEO checklist, organization and site name, product variants, collection
+  page, local business, event, software app and profile page. The product guide also covers
+  sale prices and unit prices.
 - The docs of each type list its properties with the types Schema.org expects, and name the
   replacement of superseded types, properties and values.
 
