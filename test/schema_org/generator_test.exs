@@ -1,7 +1,7 @@
-defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
+defmodule Mix.SchemaOrg.GeneratorTest do
   use ExUnit.Case, async: true
 
-  alias Mix.Tasks.SchemaOrg.BuildTypes, as: Build
+  alias Mix.SchemaOrg.Generator
 
   # A minimal hand-built graph exercising every shape the parser must handle:
   # single-object domain (name on Thing), list domain (offers on Product+Service),
@@ -43,26 +43,29 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
 
   describe "normalize_list/1 — polymorphic domainIncludes/subClassOf/@type" do
     test "absent field becomes empty list" do
-      assert Build.normalize_list(nil) == []
+      assert Generator.normalize_list(nil) == []
     end
 
     test "a bare string (e.g. an @type value) becomes a one-element list" do
-      assert Build.normalize_list("rdfs:Class") == ["rdfs:Class"]
+      assert Generator.normalize_list("rdfs:Class") == ["rdfs:Class"]
     end
 
     test "a single @id object becomes a one-element list" do
-      assert Build.normalize_list(%{"@id" => "schema:Thing"}) == ["schema:Thing"]
+      assert Generator.normalize_list(%{"@id" => "schema:Thing"}) == ["schema:Thing"]
     end
 
     test "a list of @id objects becomes a flat list of ids" do
-      assert Build.normalize_list([%{"@id" => "schema:Product"}, %{"@id" => "schema:Service"}]) ==
+      assert Generator.normalize_list([
+               %{"@id" => "schema:Product"},
+               %{"@id" => "schema:Service"}
+             ]) ==
                ["schema:Product", "schema:Service"]
     end
   end
 
   describe "partition_graph/1" do
     test "separates Classes from Properties" do
-      {classes, properties} = Build.partition_graph(@graph)
+      {classes, properties} = Generator.partition_graph(@graph)
 
       assert Enum.map(classes, & &1["@id"]) |> Enum.sort() ==
                ["schema:Offer", "schema:Product", "schema:Thing"]
@@ -74,8 +77,8 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
 
   describe "property → class mapping" do
     setup do
-      {classes, properties} = Build.partition_graph(@graph)
-      %{direct: Build.direct_properties(properties), parents: Build.parent_map(classes)}
+      {classes, properties} = Generator.partition_graph(@graph)
+      %{direct: Generator.direct_properties(properties), parents: Generator.parent_map(classes)}
     end
 
     test "a property attaches to every class in its domainIncludes list", %{direct: direct} do
@@ -86,35 +89,38 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
 
     test "a class gets its direct properties plus inherited ones via subClassOf",
          %{direct: direct, parents: parents} do
-      product = Build.property_ids_for_class("schema:Product", direct, parents)
+      product = Generator.property_ids_for_class("schema:Product", direct, parents)
 
       assert "schema:offers" in product, "expected the direct property"
       assert "schema:name" in product, "expected the property inherited from Thing"
     end
 
     test "ancestors are walked transitively and are cycle-safe", %{parents: parents} do
-      assert Build.ancestors("schema:Product", parents) |> MapSet.to_list() == ["schema:Thing"]
-      assert Build.ancestors("schema:Thing", parents) |> MapSet.to_list() == []
+      assert Generator.ancestors("schema:Product", parents) |> MapSet.to_list() == [
+               "schema:Thing"
+             ]
+
+      assert Generator.ancestors("schema:Thing", parents) |> MapSet.to_list() == []
     end
   end
 
   describe "name sanitising" do
     test "module names: PascalCase passes through, digit-leading names are made valid" do
-      assert Build.module_name("Product") == "Product"
-      assert Build.module_name("Offer") == "Offer"
-      assert Build.module_name("3DModel") == "Type3DModel"
+      assert Generator.module_name("Product") == "Product"
+      assert Generator.module_name("Offer") == "Offer"
+      assert Generator.module_name("3DModel") == "Type3DModel"
     end
 
     test "field names: camelCase → snake_case, keywords suffixed with _" do
-      assert Build.field_name("name") == :name
-      assert Build.field_name("dateModified") == :date_modified
-      assert Build.field_name("priceCurrency") == :price_currency
+      assert Generator.field_name("name") == :name
+      assert Generator.field_name("dateModified") == :date_modified
+      assert Generator.field_name("priceCurrency") == :price_currency
       # "end" is a reserved word and cannot be a bare function/field name
-      assert Build.field_name("end") == :end_
+      assert Generator.field_name("end") == :end_
     end
 
     test "the JSON-LD wire key keeps the original Schema.org camelCase" do
-      descriptor = Build.descriptor(%{"@id" => "schema:dateModified", "rdfs:comment" => "x"})
+      descriptor = Generator.descriptor(%{"@id" => "schema:dateModified", "rdfs:comment" => "x"})
       assert descriptor.field == :date_modified
       assert descriptor.func == "date_modified"
       assert descriptor.json_key == "dateModified"
@@ -126,7 +132,7 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
       raw =
         ~s(<p>See <a href="https://x.com">the site</a> and <code>Foo</code>.</p>\n\n<p>Uses [[name]].)
 
-      cleaned = Build.comment_text(raw)
+      cleaned = Generator.comment_text(raw)
 
       assert cleaned =~ "[the site](https://x.com)"
       assert cleaned =~ "`Foo`"
@@ -137,22 +143,22 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
     end
 
     test "normalises through the @value and list shapes too" do
-      assert Build.comment_text(%{"@value" => "<p>hi</p>"}) == "hi"
-      assert Build.comment_text([%{"@value" => "<br/>x"}, "ignored"]) == "x"
-      assert Build.comment_text(nil) == ""
+      assert Generator.comment_text(%{"@value" => "<p>hi</p>"}) == "hi"
+      assert Generator.comment_text([%{"@value" => "<br/>x"}, "ignored"]) == "x"
+      assert Generator.comment_text(nil) == ""
     end
   end
 
   describe "render_module/2 — EEx generation" do
     setup do
       template = File.read!("priv/templates/type.ex.eex")
-      specs = Build.build_modules(@graph)
+      specs = Generator.build_modules(@graph)
       %{template: template, product: Enum.find(specs, &(&1.module_name == "Product"))}
     end
 
     test "emits a plain struct (no setters), constructor and the runtime metadata",
          %{template: template, product: product} do
-      source = Build.render_module(template, product)
+      source = Generator.render_module(template, product)
 
       assert source =~ "defmodule SchemaOrg.Product do"
       assert source =~ "def new, do: %__MODULE__{}"
@@ -169,7 +175,7 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
       template: template,
       product: product
     } do
-      source = Build.render_module(template, product)
+      source = Generator.render_module(template, product)
       assert {:ok, _ast} = Code.string_to_quoted(source)
     end
   end

@@ -98,7 +98,8 @@ Two layers, one hand-written and one generated:
   are produced by the code-generation task and overwritten on every run. (See
   [ADR-002](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md) for
   why building is struct-literal rather than pipe-setter based.)
-- **Code generation** (`lib/mix/tasks/schema_org.build_types.ex`) — a
+- **Code generation** (`lib/mix/tasks/schema_org.build_types.ex` and
+  `lib/mix/schema_org/generator.ex`) — a
   maintainer-only Mix task that ingests the official Schema.org JSON-LD graph
   (`priv/schemaorg-current-https.jsonld`), maps Properties onto Classes via
   `domainIncludes` and `subClassOf` inheritance, and renders each module through

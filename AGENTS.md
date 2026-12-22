@@ -45,7 +45,7 @@ Structured engineering workflows live in `.agents/skills/`. Reference the releva
 ## Project guidelines
 
 - Use the `mix precommit` alias when you are done with all changes and fix any pending issues.
-- **The files in `lib/schema_org/types/` are generated.** Never hand-edit them. To change their shape, edit the EEx template (`priv/templates/type.ex.eex`) or the build task (`lib/mix/tasks/schema_org.build_types.ex`) and re-run `mix schema_org.build_types`.
+- **The files in `lib/schema_org/types/` are generated.** Never hand-edit them. To change their shape, edit the EEx template (`priv/templates/type.ex.eex`) or the generator (`lib/mix/schema_org/generator.ex`) and re-run `mix schema_org.build_types`.
 - **No compile-time parsing of the source graph.** The ~5MB `priv/schemaorg-current-https.jsonld` is read only by the maintainer-only build task — never inside a macro, `@external_resource`, or module attribute that executes at the library's compile time.
 - Use the already-included `:jason` library for all JSON encoding/decoding. Do not add another JSON library.
 - **Never write a date or timestamp into any file without first checking the real current time** using the available tool. Do not assume or guess the date — clocks are cheap, wrong dates in committed files are permanent.

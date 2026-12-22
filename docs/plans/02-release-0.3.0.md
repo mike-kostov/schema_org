@@ -49,7 +49,7 @@ Tasks separated by commas are independent of each other.
 
 ## Phase 2: Generator
 
-- [ ] **Task 3: Extract the generator module.** *Scope: M*
+- [x] **Task 3: Extract the generator module.** *Scope: M*
   - Move the pure functions to `lib/mix/schema_org/generator.ex`; the task keeps
     arguments and file I/O. No behaviour change.
   - *Accept:* regenerating produces no diff; the existing tests pass against the new module.
