@@ -17,7 +17,9 @@ defmodule SchemaOrg.MixProject do
       package: package(),
       docs: docs(),
       source_url: @source_url,
-      aliases: aliases()
+      aliases: aliases(),
+      # Scripts run by CI, not tests.
+      test_ignore_filters: [&String.starts_with?(&1, "test/support/")]
     ]
   end
 
