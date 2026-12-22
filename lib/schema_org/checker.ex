@@ -7,7 +7,16 @@ defmodule SchemaOrg.Checker do
   alias SchemaOrg.{ExpectedTypes, MultiType}
 
   @doc "Builds a `module` struct from `attrs` and checks it."
-  def build!(module, attrs), do: module |> struct!(attrs) |> check!()
+  def build!(module, attrs), do: module |> build_struct!(attrs) |> check!()
+
+  # Names the type in the error, which matters when constructors are nested.
+  defp build_struct!(module, attrs) do
+    struct!(module, attrs)
+  rescue
+    error in KeyError ->
+      message = "#{inspect(module)} has no field #{inspect(error.key)}"
+      reraise %{error | message: message}, __STACKTRACE__
+  end
 
   defp check!(%module{} = thing) do
     json_keys = module.__schema_org__().json_keys
@@ -40,9 +49,6 @@ defmodule SchemaOrg.Checker do
   # The type structs in a value: none in a date or another foreign struct.
   defp nodes(%MultiType{parts: parts}), do: parts
   defp nodes(%module{} = value), do: if(SchemaOrg.schema_struct?(module), do: [value], else: [])
-
-  # Schema.org names no expected type for a few properties.
-  defp fits?(_node, []), do: true
 
   defp fits?(%module{}, expected) do
     ancestors = module.__schema_org__().ancestors

@@ -79,7 +79,8 @@ defmodule SchemaOrg.MedicalSpecialty do
   end
 
   @doc "Builds a `SchemaOrg.MedicalSpecialty` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A specific branch of medical science that pertains to study of anesthetics and their application."
   def anesthesia, do: "https://schema.org/Anesthesia"

@@ -77,7 +77,8 @@ defmodule SchemaOrg.RestrictedDiet do
   end
 
   @doc "Builds a `SchemaOrg.RestrictedDiet` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A diet appropriate for people with diabetes."
   def diabetic_diet, do: "https://schema.org/DiabeticDiet"

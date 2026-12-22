@@ -78,7 +78,8 @@ defmodule SchemaOrg.MedicalAudienceType do
   end
 
   @doc "Builds a `SchemaOrg.MedicalAudienceType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Medical clinicians, including practicing physicians and other medical professionals involved in clinical practice."
   def clinician, do: "https://schema.org/Clinician"

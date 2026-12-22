@@ -78,7 +78,8 @@ defmodule SchemaOrg.DrugCostCategory do
   end
 
   @doc "Builds a `SchemaOrg.DrugCostCategory` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "The drug's cost represents the maximum reimbursement paid by an insurer for the drug."
   def reimbursement_cap, do: "https://schema.org/ReimbursementCap"

@@ -78,7 +78,8 @@ defmodule SchemaOrg.ITNonprofitType do
   end
 
   @doc "Builds a `SchemaOrg.ITNonprofitType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "ITAmateurSportsClubCharity: Non-profit type referring to Italian amateur sports clubs organized in corporate form (Ital. società sportiva dilettantistica or SSD), as distinct from amateur sports associations (Ital. associazione sportiva dilettantistica or ASD), governed primarily by Legislative Decree No. 36 of 28 February 2021, as amended, and registered in the national register of amateur sports activities established by Legislative Decree No. 39 of 28 February 2021. These entities are generally outside the Italian Third Sector unless also registered in the RUNTS."
   def it_amateur_sports_club_charity, do: "https://schema.org/ITAmateurSportsClubCharity"

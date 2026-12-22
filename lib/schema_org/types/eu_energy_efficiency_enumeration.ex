@@ -78,7 +78,8 @@ defmodule SchemaOrg.EUEnergyEfficiencyEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.EUEnergyEfficiencyEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Represents EU Energy Efficiency Class A as defined in EU energy labeling regulations."
   def eu_energy_efficiency_category_a, do: "https://schema.org/EUEnergyEfficiencyCategoryA"

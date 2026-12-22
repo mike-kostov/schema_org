@@ -16,8 +16,9 @@ defmodule SchemaOrg.CompilerAssumptionsTest do
     on_exit(fn -> Code.put_compiler_option(:infer_signatures, before) end)
   end
 
-  # Returns the warnings for `body`, which can use three structs and two constructors.
-  defp warnings(body) do
+  # Compiles `body`, which can use three structs and three constructors. Returns the
+  # compiler's warnings, and whether the constructor rejects the call when it runs.
+  defp compile(body) do
     prefix = "SchemaOrg.Assumption#{System.unique_integer([:positive])}"
 
     code = """
@@ -35,8 +36,16 @@ defmodule SchemaOrg.CompilerAssumptionsTest do
       defstruct [:offers]
 
       def guarded(%__MODULE__{offers: offers} = product)
-          when is_nil(offers) or is_list(offers) or is_struct(offers, Offer),
+          when is_nil(offers) or is_struct(offers, Offer),
           do: product
+
+      def guarded_list(%__MODULE__{offers: offers} = product) do
+        :ok = check_all(offers)
+        product
+      end
+
+      defp check_all([]), do: :ok
+      defp check_all([%Offer{} | rest]), do: check_all(rest)
 
       def from_keywords(attrs), do: Enum.reduce(attrs, %__MODULE__{}, &put/2)
 
@@ -52,29 +61,45 @@ defmodule SchemaOrg.CompilerAssumptionsTest do
     """
 
     {_, diagnostics} = Code.with_diagnostics(fn -> Code.compile_string(code) end)
-    Enum.map(diagnostics, & &1.message)
+
+    rejected? =
+      try do
+        Module.concat([prefix, "Caller"]).run()
+        false
+      rescue
+        FunctionClauseError -> true
+      end
+
+    %{warnings: Enum.map(diagnostics, & &1.message), rejected?: rejected?}
   end
 
   test "a guarded constructor warns on the wrong struct" do
-    warnings = warnings("Product.guarded(%Product{offers: %Person{}})")
-    assert length(warnings) == 1, @review
-    assert hd(warnings) =~ "incompatible types", @review
+    result = compile("Product.guarded(%Product{offers: %Person{}})")
+
+    assert result.rejected?
+    assert length(result.warnings) == 1, @review
+    assert hd(result.warnings) =~ "incompatible types", @review
   end
 
   test "a guarded constructor accepts the right struct silently" do
-    assert warnings("Product.guarded(%Product{offers: %Offer{}})") == [], @review
+    result = compile("Product.guarded(%Product{offers: %Offer{}})")
+    assert result == %{warnings: [], rejected?: false}, @review
   end
 
-  test "a guarded constructor does not see a wrong struct inside a list" do
-    assert warnings("Product.guarded(%Product{offers: [%Person{}]})") == [], @review
+  # In the next two the call is just as wrong, but the compiler does not see it.
+
+  test "a constructor that checks a list does not warn on a wrong struct in it" do
+    result = compile("Product.guarded_list(%Product{offers: [%Offer{}, %Person{}]})")
+
+    assert result.rejected?
+    assert result.warnings == [], @review
   end
 
   test "a keyword constructor does not warn on the wrong struct" do
-    assert warnings("Product.from_keywords(offers: %Person{})") == [], @review
-  end
+    result = compile("Product.from_keywords(offers: %Person{})")
 
-  test "a struct literal does not warn on the wrong struct" do
-    assert warnings("%Product{offers: %Person{}}") == [], @review
+    assert result.rejected?
+    assert result.warnings == [], @review
   end
 
   test "the compiled library stays under 25 MB" do

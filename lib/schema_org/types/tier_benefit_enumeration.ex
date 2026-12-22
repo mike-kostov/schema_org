@@ -77,7 +77,8 @@ defmodule SchemaOrg.TierBenefitEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.TierBenefitEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Benefit of the tier is earning of loyalty points."
   def tier_benefit_loyalty_points, do: "https://schema.org/TierBenefitLoyaltyPoints"

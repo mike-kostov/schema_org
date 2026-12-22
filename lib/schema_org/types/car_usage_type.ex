@@ -77,7 +77,8 @@ defmodule SchemaOrg.CarUsageType do
   end
 
   @doc "Builds a `SchemaOrg.CarUsageType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates the usage of the vehicle for driving school."
   def driving_school_vehicle_usage, do: "https://schema.org/DrivingSchoolVehicleUsage"

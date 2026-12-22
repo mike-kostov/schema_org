@@ -77,7 +77,8 @@ defmodule SchemaOrg.LegalValueLevel do
   end
 
   @doc "Builds a `SchemaOrg.LegalValueLevel` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates that the publisher gives some special status to the publication of the document. (\"The Queens Printer\" version of a UK Act of Parliament, or the PDF version of a Directive published by the EU Office of Publications). Something \"Authoritative\" is considered to be also `OfficialLegalValue`\"."
   def authoritative_legal_value, do: "https://schema.org/AuthoritativeLegalValue"

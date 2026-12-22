@@ -3,7 +3,10 @@
 #
 # Reduced from the 462 JSON-LD documents in
 # https://github.com/schemaorg/schemaorg/blob/main/data/releases/30.1/schemaorg-all-examples.txt
-# Left out: children of a Role that repeat the property the role describes, because the
+# A parent with several types is listed under the first one that has the property.
+#
+# Left out: parents without a type, properties that Schema.org does not define for the
+# parent, and children of a Role that repeat the property the role describes, because the
 # generated Role types do not have those fields.
 AcceptAction agent Person
 AcceptAction object ExercisePlan

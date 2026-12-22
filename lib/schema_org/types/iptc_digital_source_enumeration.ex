@@ -80,7 +80,8 @@ defmodule SchemaOrg.IPTCDigitalSourceEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.IPTCDigitalSourceEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Content coded as '[algorithmic media](https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia)' using the IPTC [digital source type](https://cv.iptc.org/newscodes/digitalsourcetype/) vocabulary."
   def algorithmic_media_digital_source, do: "https://schema.org/AlgorithmicMediaDigitalSource"

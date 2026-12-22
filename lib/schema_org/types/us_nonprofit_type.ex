@@ -78,7 +78,8 @@ defmodule SchemaOrg.USNonprofitType do
   end
 
   @doc "Builds a `SchemaOrg.USNonprofitType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Nonprofit501a: Non-profit type referring to Farmers’ Cooperative Associations."
   def nonprofit501a, do: "https://schema.org/Nonprofit501a"

@@ -77,7 +77,8 @@ defmodule SchemaOrg.HealthAspectEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.HealthAspectEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Content about the allergy-related aspects of a health topic."
   def allergies_health_aspect, do: "https://schema.org/AllergiesHealthAspect"

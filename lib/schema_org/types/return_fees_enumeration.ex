@@ -77,7 +77,8 @@ defmodule SchemaOrg.ReturnFeesEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.ReturnFeesEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Specifies that product returns are free of charge for the customer."
   def free_return, do: "https://schema.org/FreeReturn"

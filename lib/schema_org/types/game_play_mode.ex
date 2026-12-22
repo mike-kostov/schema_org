@@ -77,7 +77,8 @@ defmodule SchemaOrg.GamePlayMode do
   end
 
   @doc "Builds a `SchemaOrg.GamePlayMode` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Play mode: CoOp. Co-operative games, where you play on the same team with friends."
   def co_op, do: "https://schema.org/CoOp"

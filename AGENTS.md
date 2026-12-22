@@ -5,9 +5,10 @@ Elixir and Phoenix applications. Two layers:
 
 - **Generated types** (`lib/schema_org/types/`) — 900+ struct modules, one per
   Schema.org Class. Each is a plain struct (one field per valid property, direct
-  and inherited) plus `new/1`, which checks nested types; build with struct literals. Produced by a
-  code-generation Mix task; **never hand-edited**. Per ADR-002 there are no
-  per-property setter functions — see `docs/decisions/`.
+  and inherited). Build with struct literals, or with `new/1` to also check the types
+  of nested structs at run time (ADR-005). Produced by a code-generation Mix task;
+  **never hand-edited**. Per ADR-002 there are no per-property setter functions — see
+  `docs/decisions/`.
 - **Runtime API** (`lib/schema_org.ex`) — hand-written serialisation
   (`to_json_ld/1`) and shared helpers.
 

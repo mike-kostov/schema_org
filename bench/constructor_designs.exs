@@ -17,7 +17,7 @@ defmodule ConstructorDesigns do
   # many, such as `brand`, are left out.
   @most_subclasses 10
 
-  @constructor ~r/^  @doc "Builds.*?^  def new\(.*?$/ms
+  @constructor ~r/^  @doc "Builds.*?^  def new\(.*?(?=\n\n|\nend)/ms
 
   def run do
     modules = Enum.filter(Application.spec(:schema_org, :modules), &SchemaOrg.schema_struct?/1)

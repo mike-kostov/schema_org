@@ -77,7 +77,8 @@ defmodule SchemaOrg.RefundTypeEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.RefundTypeEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Specifies that a refund can be done as an exchange for the same product."
   def exchange_refund, do: "https://schema.org/ExchangeRefund"

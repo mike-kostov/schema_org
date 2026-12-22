@@ -77,7 +77,8 @@ defmodule SchemaOrg.PaymentMethodType do
   end
 
   @doc "Builds a `SchemaOrg.PaymentMethodType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Payment in advance by bank transfer, equivalent to `http://purl.org/goodrelations/v1#ByBankTransferInAdvance`."
   def by_bank_transfer_in_advance, do: "https://schema.org/ByBankTransferInAdvance"

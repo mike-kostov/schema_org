@@ -77,7 +77,8 @@ defmodule SchemaOrg.IncentiveType do
   end
 
   @doc "Builds a `SchemaOrg.IncentiveType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "An incentive where the recipient can receive additional funding for the purchase/lease of the good/service, which must be paid back."
   def incentive_type_loan, do: "https://schema.org/IncentiveTypeLoan"

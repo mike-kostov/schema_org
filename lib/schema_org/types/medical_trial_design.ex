@@ -78,7 +78,8 @@ defmodule SchemaOrg.MedicalTrialDesign do
   end
 
   @doc "Builds a `SchemaOrg.MedicalTrialDesign` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A trial design in which neither the researcher nor the patient knows the details of the treatment the patient was randomly assigned to."
   def double_blinded_trial, do: "https://schema.org/DoubleBlindedTrial"

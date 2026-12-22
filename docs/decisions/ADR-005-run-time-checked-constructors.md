@@ -21,9 +21,9 @@ Measured with `mix run bench/constructor_designs.exs` on Elixir 1.20.5, OTP 29 a
 | Design | CPU time | Compiled size | What it checks |
 |---|---|---|---|
 | Struct only, no check | 14 s | 21.3 MB | nothing |
-| Run-time check, all types | 14 s | 21.5 MB | every property and list |
+| Run-time check, all types | 14 s | 21.5 MB | every property, also in lists |
 | Guards, all types | 225 s | 101.5 MB | not `brand`, not lists |
-| Guards, 26 types Google documents | 13 s, not 1 s | 4.8 MB, not 1.1 MB | not `brand`, not lists |
+| Guards, 26 types Google documents | 13 s (1 s without) | 4.8 MB (1.1 MB without) | not `brand`, not lists |
 
 Guards are expensive because of inheritance. `brand` accepts an `Organization`, so its
 guard must name about 170 modules, and every type with the field repeats them. The guards
@@ -32,7 +32,8 @@ problem that [ADR-002](ADR-002-struct-literal-api-over-pipe-setters.md) solved f
 
 Guards also have gaps:
 
-- They do not see a wrong struct inside a list, and lists are common (`offers: [...]`).
+- The compiler does not see a wrong struct inside a list, even if the constructor checks
+  every item. Lists are common (`offers: [...]`).
 - They do not work through a keyword list, the usual way to call a constructor.
 - The warnings print whole structs and can be hundreds of lines long.
 
@@ -48,7 +49,8 @@ the type it got.
   A `Role` always passes, and a `MultiType` passes if one of its types does. Lists and
   nested structs are checked too.
 - **Not checked:** strings, numbers, booleans, dates and plain maps. Schema.org documents
-  that text may appear where a type is expected.
+  that text may appear where a type is expected. `:id`, `:inputs` and `:outputs` are
+  checked when the node is serialised.
 - **Opt-in:** struct literals stay supported and unchecked.
 
 The way types are nested in Schema.org's own examples, 935 distinct combinations, raises no

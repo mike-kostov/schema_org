@@ -85,9 +85,10 @@ defmodule SchemaOrg.ConstructorTest do
     end
 
     test "a wrong type in a list" do
-      assert_rejected(~r/^SchemaOrg.Product.offers expects .* got SchemaOrg.Person$/, fn ->
-        Product.new(offers: [%Offer{}, [%Person{}]])
-      end)
+      assert_rejected(
+        "SchemaOrg.Product.offers expects SchemaOrg.Demand or SchemaOrg.Offer, got SchemaOrg.Person",
+        fn -> Product.new(offers: [%Offer{}, [%Person{}]]) end
+      )
     end
 
     test "a wrong type in a nested literal" do
@@ -107,16 +108,30 @@ defmodule SchemaOrg.ConstructorTest do
         fn -> Product.new(offers: SchemaOrg.multi_type([%Person{}, %Brand{}])) end
       )
 
-      assert_rejected(~r/^SchemaOrg.Product.offers expects/, fn ->
-        Offer.new(
-          item_offered: SchemaOrg.multi_type([%SchemaOrg.Car{}, %Product{offers: %Person{}}])
-        )
-      end)
+      car = SchemaOrg.multi_type([%SchemaOrg.Car{}, %Product{offers: %Person{}}])
+
+      assert_rejected(
+        "SchemaOrg.Product.offers expects SchemaOrg.Demand or SchemaOrg.Offer, got SchemaOrg.Person",
+        fn -> Offer.new(item_offered: car) end
+      )
     end
 
     test "a field that the type does not have" do
-      error = assert_raise KeyError, fn -> Product.new(nme: "Chair") end
-      assert %{key: :nme} = error
+      message = "SchemaOrg.Product has no field :nme"
+      error = assert_raise KeyError, message, fn -> Product.new(nme: "Chair") end
+      assert error.key == :nme
+
+      assert_raise KeyError, ~s(SchemaOrg.Product has no field "name"), fn ->
+        Product.new(%{"name" => "Chair"})
+      end
+    end
+
+    # The compiler already warns about these calls with a literal, so the test hides the type.
+    test "anything but a keyword list or a map" do
+      for attrs <- [nil, "Chair", %Product{name: "Chair"}] do
+        attrs = attrs |> :erlang.term_to_binary() |> :erlang.binary_to_term()
+        assert_raise FunctionClauseError, fn -> Product.new(attrs) end
+      end
     end
   end
 
@@ -148,13 +163,14 @@ defmodule SchemaOrg.ConstructorTest do
           reduce: %{accepted: 0, rejected: 0, open: 0} do
         counts ->
           expected = Map.fetch!(expected_types, json_key)
+          assert expected != [], "#{json_key} has no expected types, so new/1 rejects any struct"
           types = Enum.filter(expected, &is_atom/1)
           for type <- types, do: module.new([{field, struct(type)}])
 
           wrong = Enum.find(candidates, &(ancestors[&1] -- expected == ancestors[&1]))
 
           cond do
-            expected == [] or SchemaOrg.Thing in expected ->
+            SchemaOrg.Thing in expected ->
               Map.update!(counts, :open, &(&1 + 1))
 
             true ->

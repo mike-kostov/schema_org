@@ -157,6 +157,7 @@ SchemaOrg.Product.new(name: "Chair", offers: %SchemaOrg.Person{})
 - A generated struct must be of an expected type or one of its subclasses.
 - `Role` types are accepted everywhere; a `MultiType` passes if any of its types fits.
 - Lists are checked per element, and nested structs are checked recursively.
+- `id`, `inputs` and `outputs` are checked when the node is serialised, not here.
 - Strings, numbers, booleans, dates and plain maps always pass. Schema.org documents
   that text may appear where a type is expected.
 - An unknown field raises `KeyError`.
@@ -169,7 +170,8 @@ documents, 1539 typed nested nodes), they raise no false alarms.
 **Why at run time**
 
 Elixir 1.20 does infer types from patterns and guards, so guarded constructors give
-compile-time warnings. Measured on Elixir 1.20.5 with 14 cores:
+compile-time warnings. Measured with the prototype on Elixir 1.20.5 with 14 cores
+(ADR-005 has the final numbers):
 
 | Design | CPU time | Compiled size | Coverage |
 |---|---|---|---|
@@ -316,9 +318,11 @@ Each test compiles a small module and inspects the compiler's warnings:
 |---|---|
 | A guarded constructor warns on the wrong struct | Inference changed; review ADR-005 |
 | A guarded constructor accepts the right struct silently | Same |
-| A guarded constructor does not see a wrong struct inside a list | Elixir got better; compile-time checks may now be worth it |
+| A constructor that checks a list does not warn on a wrong struct in it | Elixir got better; compile-time checks may now be worth it |
 | A keyword constructor does not warn on the wrong struct | Same |
-| A plain struct literal does not warn on the wrong struct | Same |
+
+A struct literal is not on the list: any value is valid in an untyped field, so the
+compiler can never warn about it and such a test could not fail.
 
 Every failure message names ADR-005 and says it is a prompt to review the decision, not a
 bug in the library.

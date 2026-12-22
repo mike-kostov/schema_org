@@ -77,7 +77,8 @@ defmodule SchemaOrg.DigitalDocumentPermissionType do
   end
 
   @doc "Builds a `SchemaOrg.DigitalDocumentPermissionType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Permission to add comments to the document."
   def comment_permission, do: "https://schema.org/CommentPermission"

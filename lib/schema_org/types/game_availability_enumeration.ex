@@ -77,7 +77,8 @@ defmodule SchemaOrg.GameAvailabilityEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.GameAvailabilityEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates demo game availability, i.e. a somehow limited demonstration of the full game."
   def demo_game_availability, do: "https://schema.org/DemoGameAvailability"

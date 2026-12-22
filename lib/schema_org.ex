@@ -32,10 +32,13 @@ defmodule SchemaOrg do
       ** (ArgumentError) SchemaOrg.Product.offers expects SchemaOrg.Demand or
          SchemaOrg.Offer, got SchemaOrg.Person
 
-  Subclasses of an expected type are accepted, and so is any `SchemaOrg.Role`. Lists and
-  structs nested deeper are checked too. Strings, numbers, booleans, dates and plain maps
-  always pass, because Schema.org allows text where it expects a type. A field that the
-  type does not have raises a `KeyError`.
+  Subclasses of an expected type are accepted, and so is any `SchemaOrg.Role`. A node from
+  `multi_type/1` passes if one of its types does. Lists and structs nested deeper are
+  checked too. Strings, numbers, booleans, dates and plain maps always pass, because
+  Schema.org allows text where it expects a type. A field that the type does not have
+  raises a `KeyError`.
+
+  `:id`, `:inputs` and `:outputs` are checked later, when the node is serialised.
 
   ## Multiple top-level nodes (`@graph`)
 

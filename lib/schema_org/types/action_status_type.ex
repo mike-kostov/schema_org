@@ -78,7 +78,8 @@ defmodule SchemaOrg.ActionStatusType do
   end
 
   @doc "Builds a `SchemaOrg.ActionStatusType` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "An in-progress action (e.g., while watching the movie, or driving to a location)."
   def active_action_status, do: "https://schema.org/ActiveActionStatus"

@@ -77,7 +77,8 @@ defmodule SchemaOrg.PhysicalActivityCategory do
   end
 
   @doc "Builds a `SchemaOrg.PhysicalActivityCategory` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Physical activity of relatively low intensity that depends primarily on the aerobic energy-generating process; during activity, the aerobic metabolism uses oxygen to adequately meet energy demands during exercise."
   def aerobic_activity, do: "https://schema.org/AerobicActivity"

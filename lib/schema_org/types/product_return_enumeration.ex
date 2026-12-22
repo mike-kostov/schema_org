@@ -77,7 +77,8 @@ defmodule SchemaOrg.ProductReturnEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.ProductReturnEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "ProductReturnFiniteReturnWindow: there is a finite window for product returns.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_finite_return_window/0`."
   def product_return_finite_return_window,

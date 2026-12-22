@@ -77,7 +77,8 @@ defmodule SchemaOrg.ReturnMethodEnumeration do
   end
 
   @doc "Builds a `SchemaOrg.ReturnMethodEnumeration` from a keyword list or map and checks the types of nested structs."
-  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
+  def new(attrs \\ []) when is_list(attrs) or is_non_struct_map(attrs),
+    do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Specifies that the consumer can keep the product, even when receiving a refund or store credit."
   def keep_product, do: "https://schema.org/KeepProduct"
