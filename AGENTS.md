@@ -9,8 +9,9 @@ Elixir and Phoenix applications. Two layers:
   of nested structs at run time (ADR-005). Produced by a code-generation Mix task;
   **never hand-edited**. Per ADR-002 there are no per-property setter functions — see
   `docs/decisions/`.
-- **Runtime API** (`lib/schema_org.ex`) — hand-written serialisation
-  (`to_json_ld/1`) and shared helpers.
+- **Runtime API** — hand-written. `lib/schema_org.ex` holds the public functions and the
+  serialiser. `lib/schema_org/` holds the constructor checks (`checker.ex`), the struct
+  behind `multi_type/1` (`multi_type.ex`) and the optional Phoenix component (`html.ex`).
 
 ---
 
@@ -50,7 +51,10 @@ Structured engineering workflows live in `.agents/skills/`. Reference the releva
 - **No compile-time parsing of the source graph.** The 1.5 MB `priv/schemaorg-current-https.jsonld` is read only by the maintainer-only build task — never inside a macro, `@external_resource`, or module attribute that executes at the library's compile time.
 - Use the already-included `:jason` library for all JSON encoding/decoding. Do not add another JSON library.
 - **Never write a date or timestamp into any file without first checking the real current time** using the available tool. Do not assume or guess the date — clocks are cheap, wrong dates in committed files are permanent.
-- Keep the runtime layer dependency-light: the only runtime dependency is `:jason`. `:ex_doc` is dev-only.
+- Keep the runtime layer dependency-light: the only runtime dependency is `:jason`. `:ex_doc` is dev-only, and `:phoenix_live_view` is optional.
+- Don't use generated struct literals (`%SchemaOrg.Product{}`) in the hand-written modules: CI compiles them while `lib/schema_org/types/` is empty. Call `SchemaOrg.Product.new/1` instead.
+- `new/1` checks types at run time on purpose. Read ADR-005 before you move the checks to compile time; `compiler_assumptions_test.exs` fails when its reasons no longer hold.
+- A claim about Google in a guide needs a link to Google's page and the date you checked it.
 
 ## Code generation guidelines
 
@@ -80,5 +84,6 @@ Structured engineering workflows live in `.agents/skills/`. Reference the releva
 - Test the **pure functions** of the build task (graph normalisation, property→class mapping, name sanitising) directly against small hand-built fixtures — no file I/O.
 - Test the **EEx render** produces the expected source text and that it compiles.
 - Test the **runtime DX**: the canonical `Product`/`Offer` pipe example must round-trip to the expected JSON-LD map.
+- `test/examples_test.exs` runs the code in `guides/*.md`. Every example is followed by a `json` block with its exact output.
 - **Avoid** `Process.sleep/1` in tests. Prefer deterministic assertions on return values.
 - Use `start_supervised!/1` for any process started in a test, to guarantee cleanup.

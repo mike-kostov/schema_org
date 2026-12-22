@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
 ### Added
 
 - Schema.org 30.1: 6 new types, including `SchemaOrg.DigitalProductPassport`, and 17 new
@@ -31,14 +33,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** only Elixir 1.20.5 or later is supported. On older versions Mix prints a
-  warning and the library is untested. See
+  warning and the library is untested. If you can't upgrade Elixir, stay on 0.2.0. See
   [ADR-007](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-007-elixir-version-policy.md).
 - **Breaking:** 94 empty modules are gone. 77 of them stood for classes of other
   vocabularies (such as `SchemaOrg.TypeuneceOffer`), and 17 for data types (such as
   `SchemaOrg.Text` and `SchemaOrg.Date`). None had any fields. Use the Schema.org class
   instead of a foreign one, and a plain string, number or date instead of a data type.
 - **Breaking:** `to_map/1` and `to_json_ld/1` drop `nil` items from lists. They used to
-  become `null` in the JSON.
+  become `null` in the JSON. Schema.org has no meaning for a `null` item, so there is no
+  replacement.
 - The existing guides follow Google's current rules. They now say that Google no longer shows
   FAQ results and the sitelinks search box.
 - `:logger` is no longer listed as a required application. The library never used it.
@@ -119,6 +122,7 @@ Initial release.
 - Out of scope for this release: `rangeIncludes` value-type validation, `@id`
   node linking, multi-language `@value` literals, and Phoenix view helpers.
 
-[Unreleased]: https://github.com/mike-kostov/schema_org/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mike-kostov/schema_org/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mike-kostov/schema_org/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mike-kostov/schema_org/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mike-kostov/schema_org/releases/tag/v0.1.0

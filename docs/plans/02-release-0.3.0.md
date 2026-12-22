@@ -164,7 +164,7 @@ Rich Results Test. This is a manual step, best done by you.
 
 ## Phase 7: Release
 
-- [ ] **Task 20: Prepare 0.3.0.** *Scope: S*
+- [x] **Task 20: Prepare 0.3.0.** *Scope: S*
   - Finish the README (installation, module list, roadmap) and `AGENTS.md`, set the
     version, and complete the changelog with a replacement for each breaking change.
   - *Accept:* every success criterion in the spec is ticked. `mix hex.build` contains no

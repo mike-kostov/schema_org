@@ -9,6 +9,20 @@ one per Schema.org Class. Build a graph with ordinary struct literals — your
 editor auto-completes the valid fields and the compiler rejects the rest — then
 serialise it with `to_json_ld/1`.
 
+## Installation
+
+Add the package to `mix.exs`. It needs Elixir 1.20.5 or later:
+
+```elixir
+def deps do
+  [
+    {:schema_org, "~> 0.3.0"}
+  ]
+end
+```
+
+## Usage
+
 ```elixir
 %SchemaOrg.Product{
   name: "MacBook Pro",
@@ -88,14 +102,14 @@ deps, so non-Phoenix apps never pull it in:
 
 ## Roadmap
 
-- Checks for the fields that Google requires.
+- `SchemaOrg.Role` and its subtypes have no field for the property they qualify, such as
+  `member` in an `OrganizationRole`. Until then, use a plain map for the role.
 
-## Quick Start
+## Development
 
 ```bash
-mix deps.get          # fetch jason + ex_doc
-mix compile           # compile the library and its generated types
-mix test              # run the suite
+mix deps.get          # fetch the dependencies
+mix precommit         # check the formatting, compile and run the tests
 ```
 
 ## Commands
@@ -105,7 +119,7 @@ mix test              # run the suite
 | `mix compile` | Compile the library and the generated type modules |
 | `mix test` | Run the test suite |
 | `mix test --failed` | Re-run only previously failing tests |
-| `mix precommit` | Format check + compile (warnings as errors) + full test suite |
+| `mix precommit` | Security audit of the dependencies + format check + compile (warnings as errors) + full test suite |
 | `mix schema_org.build_types` | **Maintainer only** — regenerate `lib/schema_org/types/` from the vendored Schema.org graph |
 | `mix docs` | Generate HTML documentation with ExDoc |
 
@@ -113,13 +127,14 @@ mix test              # run the suite
 
 Two layers, one hand-written and one generated:
 
-- **Runtime API** (`lib/schema_org.ex`, `lib/schema_org/thing.ex`) — hand-written.
-  `SchemaOrg.to_json_ld/1` serialises any generated struct (recursively) into a
-  `@context`/`@type`-annotated JSON-LD map and encodes it with Jason.
+- **Runtime API**, hand-written:
+  - `lib/schema_org.ex` holds the public functions and turns structs into JSON-LD.
+  - `lib/schema_org/checker.ex` checks nested types for `new/1`.
+  - `lib/schema_org/multi_type.ex` is the struct behind `multi_type/1`.
+  - `lib/schema_org/html.ex` is the optional Phoenix component.
 - **Generated types** (`lib/schema_org/types/`) — 900+ files, one per Schema.org
   Class. Each is a plain struct (every valid property, direct and inherited, is a
-  field) plus a `new/1` constructor. Build values with struct literals; a field
-  is untyped, so it accepts Schema.org's loose value model directly (a scalar or
+  field) plus a `new/1` constructor that checks nested types. A field is untyped, so it accepts Schema.org's loose value model directly (a scalar or
   a nested struct; a single value or a list). **Never edit these by hand** — they
   are produced by the code-generation task and overwritten on every run. (See
   [ADR-002](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md) for
@@ -149,6 +164,8 @@ Current docs:
 
 - [`docs/specs/01-type-generation.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/specs/01-type-generation.md) — Code-generation pipeline: JSON-LD parsing, EEx template, type module layout — **Implemented**
 - [`docs/plans/01-type-generation.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/plans/01-type-generation.md) — Task-by-task breakdown for the above
+- [`docs/specs/02-release-0.3.0.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/specs/02-release-0.3.0.md) — Release 0.3.0: checked constructors, node ids, enumerations, guides — **Implemented**
+- [`docs/plans/02-release-0.3.0.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/plans/02-release-0.3.0.md) — Task-by-task breakdown for the above
 - [`docs/decisions/ADR-001-build-time-codegen-committed-artifacts.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-001-build-time-codegen-committed-artifacts.md) — Build-time generation, committed as artifacts
 - [`docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md) — Struct-literal building API (performance)
 - [`docs/decisions/ADR-003-multi-node-graph-serialisation.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-003-multi-node-graph-serialisation.md) — Multi-node `@graph` output
@@ -163,7 +180,7 @@ Schema.org is a shared vocabulary that search engines (Google, Bing, Yandex)
 understand. When you embed it as JSON-LD in a page, you are telling the crawler
 "this page is about a *Product* called *MacBook Pro* that has an *Offer* of
 *$1999*". That structured data is what powers rich results — star ratings,
-price snippets, breadcrumbs, FAQ accordions.
+price snippets, breadcrumbs.
 
 The vocabulary is a **graph of Types (Classes) and Properties**:
 

@@ -1,6 +1,6 @@
 # Spec: Release 0.3.0
 
-**Status:** Approved, in progress
+**Status:** Implemented
 **Last updated:** 2026-12-22
 **Plan:** [`docs/plans/02-release-0.3.0.md`](../plans/02-release-0.3.0.md)
 **Related ADRs:** builds on [ADR-001](../decisions/ADR-001-build-time-codegen-committed-artifacts.md),
@@ -346,10 +346,10 @@ detect: Elixir releasing typed struct definitions, which we would have to opt in
 
 ## Success criteria
 
-- [ ] `mix precommit` passes on Elixir 1.20.5 or later, and CI is green.
-- [ ] Regenerating produces no diff; there are 922 type modules, none with a foreign `@type`.
-- [ ] `Product.new(offers: %Person{})` raises the message above; the official examples pass.
-- [ ] `id`, `ref/1`, `multi_type/1`, `inputs` and `outputs` produce the JSON shown here.
-- [ ] Every guide example is tested, and both disclaimers are in place.
-- [ ] The constructor, compiler-assumption and size-budget tests pass.
-- [ ] `CHANGELOG.md` lists every breaking change with its replacement.
+- [x] `mix precommit` passes on Elixir 1.20.5 or later, and CI is green.
+- [x] Regenerating produces no diff; there are 922 type modules, none with a foreign `@type`.
+- [x] `Product.new(offers: %Person{})` raises the message above; the official examples pass.
+- [x] `id`, `ref/1`, `multi_type/1`, `inputs` and `outputs` produce the JSON shown here.
+- [x] Every guide example is tested, and both disclaimers are in place.
+- [x] The constructor, compiler-assumption and size-budget tests pass.
+- [x] `CHANGELOG.md` lists every breaking change with its replacement.
