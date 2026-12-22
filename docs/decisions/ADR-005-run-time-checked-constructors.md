@@ -21,7 +21,7 @@ Measured with `mix run bench/constructor_designs.exs` on Elixir 1.20.5, OTP 29 a
 | Design | CPU time | Compiled size | What it checks |
 |---|---|---|---|
 | Struct only, no check | 14 s | 21.3 MB | nothing |
-| Run-time check, all types | 14 s | 21.5 MB | every property, also in lists |
+| Run-time check, all types | 14 s | 21.9 MB | every property, also in lists |
 | Guards, all types | 225 s | 101.5 MB | not `brand`, not lists |
 | Guards, 26 types Google documents | 13 s (1 s without) | 4.8 MB (1.1 MB without) | not `brand`, not lists |
 
@@ -60,7 +60,7 @@ errors. A call costs about 3 µs for a product with two offers.
 
 ### Guards on every type
 - Pros: feedback at compile time.
-- Cons: 16 times the CPU time and almost five times the size, for every application that
+- Cons: 16 times the CPU time and more than four times the size, for every application that
   uses the library. Gaps for `brand` and lists.
 - Rejected.
 

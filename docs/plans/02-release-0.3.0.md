@@ -125,7 +125,7 @@ Tasks separated by commas are independent of each other.
     Lowering the budget temporarily makes the size test fail.
   - *Files:* `compiler_assumptions_test.exs`, ADR-005, `bench/`
 
-**Checkpoint:** compiled size is under 25 MB (21.5 MB on Elixir 1.20.5 and OTP 29).
+**Checkpoint:** compiled size is under 25 MB (21.9 MB on Elixir 1.20.5 and OTP 29).
 
 ## Phase 5: Helpers
 
