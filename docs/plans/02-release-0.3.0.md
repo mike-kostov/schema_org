@@ -118,14 +118,14 @@ Tasks separated by commas are independent of each other.
   - *Files:* template, `generator.ex`, `lib/schema_org/checker.ex`, `constructor_test.exs`,
     fixture
 
-- [ ] **Task 13: Lock in the reasons.** *Scope: S*
+- [x] **Task 13: Lock in the reasons.** *Scope: S*
   - The compiler-assumption tests, the size budget and ADR-005, with the benchmark script
     saved as `bench/constructor_designs.exs`.
   - *Accept:* the tests pass on every CI version, and each failure message names ADR-005.
     Lowering the budget temporarily makes the size test fail.
   - *Files:* `compiler_assumptions_test.exs`, ADR-005, `bench/`
 
-**Checkpoint:** compiled size is under 25 MB.
+**Checkpoint:** compiled size is under 25 MB (21.5 MB on Elixir 1.20.5 and OTP 29).
 
 ## Phase 5: Helpers
 

@@ -146,6 +146,7 @@ Current docs:
 - [`docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-002-struct-literal-api-over-pipe-setters.md) — Struct-literal building API (performance)
 - [`docs/decisions/ADR-003-multi-node-graph-serialisation.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-003-multi-node-graph-serialisation.md) — Multi-node `@graph` output
 - [`docs/decisions/ADR-004-html-embedding-optional-phoenix.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-004-html-embedding-optional-phoenix.md) — `to_script_tag/1` + optional Phoenix component
+- [`docs/decisions/ADR-005-run-time-checked-constructors.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-005-run-time-checked-constructors.md) — Why `new/1` checks nested types at run time
 - [`docs/decisions/ADR-006-node-ids-multiple-types-and-annotations.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-006-node-ids-multiple-types-and-annotations.md) — `@id`, several types per node, action annotations
 - [`docs/decisions/ADR-007-elixir-version-policy.md`](https://github.com/mike-kostov/schema_org/blob/main/docs/decisions/ADR-007-elixir-version-policy.md) — Require the latest patched Elixir release
 

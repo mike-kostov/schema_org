@@ -454,7 +454,7 @@ defmodule Mix.SchemaOrg.Generator do
   end
 
   @doc """
-  Renders `SchemaOrg.ExpectedTypes`, which holds the result of `expected_types/2`.
+  Renders the module that holds the result of `expected_types/2`.
 
   The map is stored once, because a copy of the relevant part in every type module would
   make the library several megabytes larger.
