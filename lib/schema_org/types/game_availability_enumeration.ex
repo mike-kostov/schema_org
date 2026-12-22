@@ -63,10 +63,21 @@ defmodule SchemaOrg.GameAvailabilityEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "GameAvailabilityEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "GameAvailabilityEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.GameAvailabilityEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.GameAvailabilityEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.GameAvailabilityEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates demo game availability, i.e. a somehow limited demonstration of the full game."
   def demo_game_availability, do: "https://schema.org/DemoGameAvailability"

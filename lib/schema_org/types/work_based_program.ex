@@ -130,8 +130,19 @@ defmodule SchemaOrg.WorkBasedProgram do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "WorkBasedProgram", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "WorkBasedProgram",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.WorkBasedProgram,
+        SchemaOrg.EducationalOccupationalProgram,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.WorkBasedProgram` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.WorkBasedProgram` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

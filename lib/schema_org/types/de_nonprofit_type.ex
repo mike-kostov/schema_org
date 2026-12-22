@@ -63,10 +63,22 @@ defmodule SchemaOrg.DENonprofitType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DENonprofitType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DENonprofitType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DENonprofitType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.NonprofitType,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DENonprofitType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DENonprofitType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "DECooperativeCharity: Non-profit type referring to a charitable Cooperative (German Genossenschaft) that has been recognized by the tax authorities as a charitable non-profit."
   def de_cooperative_charity, do: "https://schema.org/DECooperativeCharity"

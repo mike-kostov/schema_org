@@ -23,6 +23,20 @@ defmodule SchemaOrg do
   `brand: %SchemaOrg.Brand{}`), and a single value or a list
   (`offers: %SchemaOrg.Offer{}` or `offers: [%SchemaOrg.Offer{}, ...]`).
 
+  ## Checked constructors
+
+  A struct literal accepts any value. `new/1` of each type also checks that nested structs
+  are of a type that Schema.org expects:
+
+      SchemaOrg.Product.new(name: "Chair", offers: %SchemaOrg.Person{})
+      ** (ArgumentError) SchemaOrg.Product.offers expects SchemaOrg.Demand or
+         SchemaOrg.Offer, got SchemaOrg.Person
+
+  Subclasses of an expected type are accepted, and so is any `SchemaOrg.Role`. Lists and
+  structs nested deeper are checked too. Strings, numbers, booleans, dates and plain maps
+  always pass, because Schema.org allows text where it expects a type. A field that the
+  type does not have raises a `KeyError`.
+
   ## Multiple top-level nodes (`@graph`)
 
   Pass a **list** of structs to describe several independent nodes in one

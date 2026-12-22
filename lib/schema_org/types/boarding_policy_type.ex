@@ -63,10 +63,21 @@ defmodule SchemaOrg.BoardingPolicyType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BoardingPolicyType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BoardingPolicyType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.BoardingPolicyType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BoardingPolicyType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BoardingPolicyType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "The airline boards by groups based on check-in time, priority, etc."
   def group_boarding_policy, do: "https://schema.org/GroupBoardingPolicy"

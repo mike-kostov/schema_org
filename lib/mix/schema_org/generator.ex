@@ -11,13 +11,13 @@ defmodule Mix.SchemaOrg.Generator do
   # Elixir keywords that cannot be used as bare function/field names.
   @reserved ~w(after and catch cond do else end false fn import in nil not or rescue true when with)
 
-  # Hand-written modules in the `SchemaOrg` namespace, which no class may replace.
-  @hand_written ~w(Checker HTML MultiType)
+  # Modules in the `SchemaOrg` namespace that do not stand for a class, which no class may replace.
+  @hand_written ~w(Checker ExpectedTypes HTML MultiType)
 
   # Struct fields that are not Schema.org properties, which no property may replace.
   @node_fields [:id, :inputs, :outputs]
 
-  # How the docs name data types that `type_name/2` cannot derive from the class name.
+  # Names of data types that `data_type_name/1` cannot derive from the class name.
   @data_type_names %{
     "CssSelectorType" => "CSS selector",
     "DateTime" => "date and time",
@@ -29,7 +29,7 @@ defmodule Mix.SchemaOrg.Generator do
 
   @doc """
   Turns a decoded JSON-LD graph into a sorted list of module specs, each ready to
-  render: `%{module_name, schema_type, moduledoc, filename, properties, values}`.
+  render: `%{module_name, schema_type, ancestors, moduledoc, filename, properties, values}`.
 
   Skips classes of other vocabularies, which the graph lists only as equivalents, and data
   types without properties (`Text`, `Date`, ...), whose values are plain Elixir terms.
@@ -65,10 +65,52 @@ defmodule Mix.SchemaOrg.Generator do
         for({class, nodes} <- values, node <- nodes, into: %{}, do: {node["@id"], class})
     }
 
-    specs = Enum.map(kept, fn {class, props} -> module_spec(class, props, values, refs) end)
+    specs =
+      for {class, props} <- kept do
+        class
+        |> module_spec(props, values, refs)
+        |> Map.put(:ancestors, ancestor_refs(class["@id"], parents, refs.modules))
+      end
 
     check_unique!(Enum.map(specs, & &1.filename), "lib/schema_org/types/")
     specs
+  end
+
+  @doc """
+  Returns the expected types of each property: `%{json_key => [module | data_type_name]}`.
+
+  `specs` is the result of `build_modules/1` for the same graph.
+  """
+  def expected_types(graph, specs) do
+    {_classes, properties} = partition_graph(graph)
+    modules = MapSet.new(specs, &"schema:#{&1.schema_type}")
+
+    for %{"@id" => "schema:" <> json_key} = prop <- properties, into: %{} do
+      {json_key, prop["schema:rangeIncludes"] |> normalize_list() |> type_refs(modules)}
+    end
+  end
+
+  # The type itself first. The data types matter for `PronounceableText`, which is a `Text`.
+  defp ancestor_refs(class_id, parents, modules) do
+    ancestors =
+      class_id
+      |> ancestors(parents)
+      |> Enum.filter(&String.starts_with?(&1, "schema:"))
+      |> List.delete(class_id)
+
+    type_refs([class_id], modules) ++ type_refs(ancestors, modules)
+  end
+
+  # Classes as modules, then data types without a module by name, such as "text".
+  defp type_refs(ids, modules) do
+    {classes, data_types} = ids |> Enum.sort() |> Enum.split_with(&(&1 in modules))
+
+    Enum.map(classes, &Module.concat("SchemaOrg", &1 |> local_name() |> module_name())) ++
+      Enum.map(data_types, &(&1 |> local_name() |> data_type_name()))
+  end
+
+  defp data_type_name(local) do
+    @data_type_names[local] || local |> Macro.underscore() |> String.replace("_", " ")
   end
 
   defp module_spec(class, props, values, refs) do
@@ -292,7 +334,7 @@ defmodule Mix.SchemaOrg.Generator do
 
     "## Properties\n\n" <>
       Enum.map_join(props, "\n", fn {descriptor, prop} ->
-        expected = expected_types(prop, refs)
+        expected = prop["schema:rangeIncludes"] |> normalize_list() |> type_names(refs)
 
         case superseded(prop, refs, own) do
           nil -> "* `:#{descriptor.func}` - #{expected}"
@@ -301,27 +343,16 @@ defmodule Mix.SchemaOrg.Generator do
       end)
   end
 
-  # "`SchemaOrg.Brand`, `SchemaOrg.Organization` or text": modules first, then data types.
-  defp expected_types(prop, refs),
-    do: prop["schema:rangeIncludes"] |> normalize_list() |> type_names(refs)
-
+  # "`SchemaOrg.Brand`, `SchemaOrg.Organization` or text"
   defp type_names(ids, refs) do
-    {modules, data_types} = ids |> Enum.sort() |> Enum.split_with(&(&1 in refs.modules))
+    names =
+      for type <- type_refs(ids, refs.modules),
+          do: if(is_atom(type), do: "`#{inspect(type)}`", else: type)
 
-    case Enum.map(modules ++ data_types, &type_name(&1, refs)) do
+    case names do
       [] -> "not specified"
       [name] -> name
       names -> Enum.join(Enum.drop(names, -1), ", ") <> " or " <> List.last(names)
-    end
-  end
-
-  defp type_name(id, refs) do
-    local = local_name(id)
-
-    cond do
-      id in refs.modules -> "`SchemaOrg.#{module_name(local)}`"
-      name = @data_type_names[local] -> name
-      true -> local |> Macro.underscore() |> String.replace("_", " ")
     end
   end
 
@@ -356,7 +387,7 @@ defmodule Mix.SchemaOrg.Generator do
           else: "`:#{field_name(local)}` of #{type_names(domain, refs)}"
 
       _ ->
-        if id in refs.modules, do: type_name(id, refs), else: "`#{local}`"
+        if id in refs.modules, do: type_names([id], refs), else: "`#{local}`"
     end
   end
 
@@ -413,13 +444,38 @@ defmodule Mix.SchemaOrg.Generator do
       EEx.eval_string(template,
         module_name: spec.module_name,
         schema_type: spec.schema_type,
+        ancestors: spec.ancestors,
         moduledoc: String.replace(spec.moduledoc, ~r/^(?=.)/m, "  "),
         properties: spec.properties,
         values: spec.values
       )
 
-    @header <> (rendered |> Code.format_string!() |> IO.iodata_to_binary()) <> "\n"
+    format(rendered)
   end
+
+  @doc """
+  Renders `SchemaOrg.ExpectedTypes`, which holds the result of `expected_types/2`.
+
+  The map is stored once, because a copy of the relevant part in every type module would
+  make the library several megabytes larger.
+  """
+  def render_expected_types(expected_types) do
+    entries =
+      for {json_key, types} <- Enum.sort(expected_types),
+          do: "#{inspect(json_key)} => #{inspect(types, limit: :infinity)}"
+
+    format("""
+    defmodule SchemaOrg.ExpectedTypes do
+      @moduledoc false
+
+      # The types each property expects: modules, and names of data types without a module.
+      def all, do: %{#{Enum.join(entries, ", ")}}
+    end
+    """)
+  end
+
+  defp format(source),
+    do: @header <> (source |> Code.format_string!() |> IO.iodata_to_binary()) <> "\n"
 
   @doc "Whether `source` was written by this generator."
   def generated?(source), do: String.starts_with?(source, @header)

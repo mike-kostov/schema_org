@@ -63,10 +63,21 @@ defmodule SchemaOrg.FulfillmentTypeEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "FulfillmentTypeEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "FulfillmentTypeEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.FulfillmentTypeEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.FulfillmentTypeEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.FulfillmentTypeEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Fulfillment to a collection point location."
   def fulfillment_type_collection_point, do: "https://schema.org/FulfillmentTypeCollectionPoint"

@@ -189,8 +189,19 @@ defmodule SchemaOrg.UserLikes do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "UserLikes", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "UserLikes",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.UserLikes,
+        SchemaOrg.Event,
+        SchemaOrg.Thing,
+        SchemaOrg.UserInteraction
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.UserLikes` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.UserLikes` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

@@ -63,10 +63,21 @@ defmodule SchemaOrg.ItemListOrderType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ItemListOrderType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ItemListOrderType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ItemListOrderType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ItemListOrderType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ItemListOrderType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "An ItemList ordered with lower values listed first."
   def item_list_order_ascending, do: "https://schema.org/ItemListOrderAscending"

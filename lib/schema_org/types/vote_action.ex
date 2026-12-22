@@ -106,8 +106,20 @@ defmodule SchemaOrg.VoteAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "VoteAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "VoteAction",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.VoteAction,
+        SchemaOrg.Action,
+        SchemaOrg.AssessAction,
+        SchemaOrg.ChooseAction,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.VoteAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.VoteAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

@@ -427,8 +427,22 @@ defmodule SchemaOrg.Physician do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "Physician", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "Physician",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.Physician,
+        SchemaOrg.LocalBusiness,
+        SchemaOrg.MedicalBusiness,
+        SchemaOrg.MedicalOrganization,
+        SchemaOrg.Organization,
+        SchemaOrg.Place,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.Physician` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.Physician` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

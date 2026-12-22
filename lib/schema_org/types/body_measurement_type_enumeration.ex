@@ -63,10 +63,22 @@ defmodule SchemaOrg.BodyMeasurementTypeEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BodyMeasurementTypeEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BodyMeasurementTypeEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.BodyMeasurementTypeEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MeasurementTypeEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BodyMeasurementTypeEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BodyMeasurementTypeEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Arm length (measured between arms/shoulder line intersection and the prominent wrist bone). Used, for example, to fit shirts."
   def body_measurement_arm, do: "https://schema.org/BodyMeasurementArm"

@@ -65,10 +65,22 @@ defmodule SchemaOrg.IPTCDigitalSourceEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "IPTCDigitalSourceEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "IPTCDigitalSourceEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.IPTCDigitalSourceEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MediaEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.IPTCDigitalSourceEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.IPTCDigitalSourceEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Content coded as '[algorithmic media](https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia)' using the IPTC [digital source type](https://cv.iptc.org/newscodes/digitalsourcetype/) vocabulary."
   def algorithmic_media_digital_source, do: "https://schema.org/AlgorithmicMediaDigitalSource"

@@ -111,7 +111,7 @@ Tasks separated by commas are independent of each other.
 
 ## Phase 4: Constructors
 
-- [ ] **Task 12: Add the checked `new/1`.** *Scope: M, plus output*
+- [x] **Task 12: Add the checked `new/1`.** *Scope: M, plus output*
   - Add ancestors and expected types to the generated metadata, and the checker module.
   - *Accept:* every rule in spec section 4 has a test with its exact message; the check of
     every property on every type passes; the official-examples fixture passes.

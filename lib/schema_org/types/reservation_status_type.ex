@@ -63,10 +63,22 @@ defmodule SchemaOrg.ReservationStatusType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ReservationStatusType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ReservationStatusType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ReservationStatusType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.StatusEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ReservationStatusType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ReservationStatusType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "The status for a previously confirmed reservation that is now cancelled."
   def reservation_cancelled, do: "https://schema.org/ReservationCancelled"

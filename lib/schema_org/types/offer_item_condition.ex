@@ -63,10 +63,21 @@ defmodule SchemaOrg.OfferItemCondition do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "OfferItemCondition", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "OfferItemCondition",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.OfferItemCondition,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.OfferItemCondition` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.OfferItemCondition` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates that the item is damaged."
   def damaged_condition, do: "https://schema.org/DamagedCondition"

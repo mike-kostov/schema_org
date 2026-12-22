@@ -63,10 +63,22 @@ defmodule SchemaOrg.EventStatusType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "EventStatusType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "EventStatusType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.EventStatusType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.StatusEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.EventStatusType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.EventStatusType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "The event has been cancelled. If the event has multiple startDate values, all are assumed to be cancelled. Either startDate or previousStartDate may be used to specify the event's cancelled date(s)."
   def event_cancelled, do: "https://schema.org/EventCancelled"

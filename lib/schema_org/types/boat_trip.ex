@@ -88,8 +88,14 @@ defmodule SchemaOrg.BoatTrip do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BoatTrip", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BoatTrip",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.BoatTrip, SchemaOrg.Intangible, SchemaOrg.Thing, SchemaOrg.Trip]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BoatTrip` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BoatTrip` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

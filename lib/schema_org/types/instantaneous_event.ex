@@ -67,8 +67,19 @@ defmodule SchemaOrg.InstantaneousEvent do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "InstantaneousEvent", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "InstantaneousEvent",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.InstantaneousEvent,
+        SchemaOrg.Intangible,
+        SchemaOrg.StructuredValue,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.InstantaneousEvent` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.InstantaneousEvent` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

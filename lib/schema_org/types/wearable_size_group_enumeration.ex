@@ -63,10 +63,22 @@ defmodule SchemaOrg.WearableSizeGroupEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "WearableSizeGroupEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "WearableSizeGroupEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.WearableSizeGroupEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.SizeGroupEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.WearableSizeGroupEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.WearableSizeGroupEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Size group \"Big\" for wearables."
   def wearable_size_group_big, do: "https://schema.org/WearableSizeGroupBig"

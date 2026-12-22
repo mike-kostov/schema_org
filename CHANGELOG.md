@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Schema.org 30.1: 6 new types, including `SchemaOrg.DigitalProductPassport`, and 17 new
   properties.
 - `SchemaOrg.vocabulary_version/0` returns the Schema.org release the types come from.
+- Checked constructors: `SchemaOrg.Product.new(offers: ...)` takes a keyword list or map and
+  raises if a nested struct is not of a type that Schema.org expects. `new/0` still works.
 - An `:id` field on every type, serialised as `@id`, and `SchemaOrg.ref/1` to point to a
   node from another one.
 - `:inputs` and `:outputs` fields on every type, for Schema.org's action annotations such

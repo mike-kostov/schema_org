@@ -87,10 +87,22 @@ defmodule SchemaOrg.SteeringPositionValue do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "SteeringPositionValue", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "SteeringPositionValue",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.SteeringPositionValue,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.QualitativeValue,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.SteeringPositionValue` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.SteeringPositionValue` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "The steering position is on the left side of the vehicle (viewed from the main direction of driving)."
   def left_hand_driving, do: "https://schema.org/LeftHandDriving"

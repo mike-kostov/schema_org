@@ -63,10 +63,21 @@ defmodule SchemaOrg.ReturnLabelSourceEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ReturnLabelSourceEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ReturnLabelSourceEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ReturnLabelSourceEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ReturnLabelSourceEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ReturnLabelSourceEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicated that creating a return label is the responsibility of the customer."
   def return_label_customer_responsibility,

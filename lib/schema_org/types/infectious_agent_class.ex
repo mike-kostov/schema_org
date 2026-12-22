@@ -63,10 +63,22 @@ defmodule SchemaOrg.InfectiousAgentClass do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "InfectiousAgentClass", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "InfectiousAgentClass",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.InfectiousAgentClass,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.InfectiousAgentClass` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.InfectiousAgentClass` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Pathogenic bacteria that cause bacterial infection."
   def bacteria, do: "https://schema.org/Bacteria"

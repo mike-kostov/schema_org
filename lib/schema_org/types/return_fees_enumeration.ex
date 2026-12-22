@@ -63,10 +63,21 @@ defmodule SchemaOrg.ReturnFeesEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ReturnFeesEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ReturnFeesEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ReturnFeesEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ReturnFeesEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ReturnFeesEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Specifies that product returns are free of charge for the customer."
   def free_return, do: "https://schema.org/FreeReturn"

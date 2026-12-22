@@ -409,8 +409,14 @@ defmodule SchemaOrg.MediaReviewItem do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MediaReviewItem", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MediaReviewItem",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.MediaReviewItem, SchemaOrg.CreativeWork, SchemaOrg.Thing]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MediaReviewItem` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MediaReviewItem` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

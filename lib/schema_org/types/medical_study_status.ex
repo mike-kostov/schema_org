@@ -63,10 +63,22 @@ defmodule SchemaOrg.MedicalStudyStatus do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicalStudyStatus", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicalStudyStatus",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicalStudyStatus,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicalStudyStatus` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicalStudyStatus` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Active, but not recruiting new participants."
   def active_not_recruiting, do: "https://schema.org/ActiveNotRecruiting"

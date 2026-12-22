@@ -463,8 +463,21 @@ defmodule SchemaOrg.ExercisePlan do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ExercisePlan", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ExercisePlan",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ExercisePlan,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.LifestyleModification,
+        SchemaOrg.MedicalEntity,
+        SchemaOrg.PhysicalActivity,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ExercisePlan` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ExercisePlan` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

@@ -63,10 +63,21 @@ defmodule SchemaOrg.PaymentMethodType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "PaymentMethodType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "PaymentMethodType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.PaymentMethodType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.PaymentMethodType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.PaymentMethodType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Payment in advance by bank transfer, equivalent to `http://purl.org/goodrelations/v1#ByBankTransferInAdvance`."
   def by_bank_transfer_in_advance, do: "https://schema.org/ByBankTransferInAdvance"

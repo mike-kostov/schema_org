@@ -412,8 +412,14 @@ defmodule SchemaOrg.MenuSection do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MenuSection", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MenuSection",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.MenuSection, SchemaOrg.CreativeWork, SchemaOrg.Thing]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MenuSection` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MenuSection` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

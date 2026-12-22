@@ -63,10 +63,21 @@ defmodule SchemaOrg.SizeSystemEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "SizeSystemEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "SizeSystemEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.SizeSystemEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.SizeSystemEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.SizeSystemEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Imperial size system."
   def size_system_imperial, do: "https://schema.org/SizeSystemImperial"

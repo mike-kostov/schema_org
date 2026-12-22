@@ -427,8 +427,19 @@ defmodule SchemaOrg.MusicAlbum do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MusicAlbum", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MusicAlbum",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MusicAlbum,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.MusicPlaylist,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MusicAlbum` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MusicAlbum` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

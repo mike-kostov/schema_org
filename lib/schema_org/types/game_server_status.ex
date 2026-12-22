@@ -63,10 +63,22 @@ defmodule SchemaOrg.GameServerStatus do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "GameServerStatus", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "GameServerStatus",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.GameServerStatus,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.StatusEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.GameServerStatus` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.GameServerStatus` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Game server status: OfflinePermanently. Server is offline and not available."
   def offline_permanently, do: "https://schema.org/OfflinePermanently"

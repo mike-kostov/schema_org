@@ -61,8 +61,19 @@ defmodule SchemaOrg.MeasurementTypeEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MeasurementTypeEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MeasurementTypeEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MeasurementTypeEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MeasurementTypeEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MeasurementTypeEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

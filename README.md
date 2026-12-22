@@ -26,6 +26,14 @@ serialise it with `to_json_ld/1`.
 }
 ```
 
+A struct literal accepts any value. To check that nested structs are of a type that
+Schema.org expects, use `new/1` instead:
+
+```elixir
+SchemaOrg.Product.new(name: "Chair", offers: %SchemaOrg.Person{})
+** (ArgumentError) SchemaOrg.Product.offers expects SchemaOrg.Demand or SchemaOrg.Offer, got SchemaOrg.Person
+```
+
 For a page that describes several independent things at once, pass a **list** of
 structs — they are wrapped in a single top-level `@graph`:
 
@@ -73,7 +81,7 @@ deps, so non-Phoenix apps never pull it in:
 
 ## Roadmap
 
-- **`rangeIncludes` validation** / Google required-field checks.
+- Checks for the fields that Google requires.
 
 ## Quick Start
 
@@ -103,7 +111,7 @@ Two layers, one hand-written and one generated:
   `@context`/`@type`-annotated JSON-LD map and encodes it with Jason.
 - **Generated types** (`lib/schema_org/types/`) — 900+ files, one per Schema.org
   Class. Each is a plain struct (every valid property, direct and inherited, is a
-  field) plus a `new/0` constructor. Build values with struct literals; a field
+  field) plus a `new/1` constructor. Build values with struct literals; a field
   is untyped, so it accepts Schema.org's loose value model directly (a scalar or
   a nested struct; a single value or a list). **Never edit these by hand** — they
   are produced by the code-generation task and overwritten on every run. (See

@@ -406,8 +406,21 @@ defmodule SchemaOrg.ComputerStore do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ComputerStore", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ComputerStore",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ComputerStore,
+        SchemaOrg.LocalBusiness,
+        SchemaOrg.Organization,
+        SchemaOrg.Place,
+        SchemaOrg.Store,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ComputerStore` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ComputerStore` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

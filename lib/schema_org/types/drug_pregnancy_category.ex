@@ -63,10 +63,22 @@ defmodule SchemaOrg.DrugPregnancyCategory do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DrugPregnancyCategory", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DrugPregnancyCategory",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DrugPregnancyCategory,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DrugPregnancyCategory` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DrugPregnancyCategory` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A designation by the US FDA signifying that adequate and well-controlled studies have failed to demonstrate a risk to the fetus in the first trimester of pregnancy (and there is no evidence of risk in later trimesters)."
   def fda_category_a, do: "https://schema.org/FDAcategoryA"

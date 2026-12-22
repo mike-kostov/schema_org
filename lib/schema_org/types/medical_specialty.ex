@@ -63,10 +63,23 @@ defmodule SchemaOrg.MedicalSpecialty do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicalSpecialty", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicalSpecialty",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicalSpecialty,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Specialty,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicalSpecialty` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicalSpecialty` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A specific branch of medical science that pertains to study of anesthetics and their application."
   def anesthesia, do: "https://schema.org/Anesthesia"

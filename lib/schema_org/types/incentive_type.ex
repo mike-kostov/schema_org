@@ -63,10 +63,21 @@ defmodule SchemaOrg.IncentiveType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "IncentiveType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "IncentiveType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.IncentiveType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.IncentiveType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.IncentiveType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "An incentive where the recipient can receive additional funding for the purchase/lease of the good/service, which must be paid back."
   def incentive_type_loan, do: "https://schema.org/IncentiveTypeLoan"

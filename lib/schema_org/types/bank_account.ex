@@ -151,8 +151,20 @@ defmodule SchemaOrg.BankAccount do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BankAccount", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BankAccount",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.BankAccount,
+        SchemaOrg.FinancialProduct,
+        SchemaOrg.Intangible,
+        SchemaOrg.Service,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BankAccount` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BankAccount` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

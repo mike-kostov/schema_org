@@ -427,8 +427,23 @@ defmodule SchemaOrg.SkiResort do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "SkiResort", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "SkiResort",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.SkiResort,
+        SchemaOrg.LocalBusiness,
+        SchemaOrg.LodgingBusiness,
+        SchemaOrg.Organization,
+        SchemaOrg.Place,
+        SchemaOrg.Resort,
+        SchemaOrg.SportsActivityLocation,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.SkiResort` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.SkiResort` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

@@ -63,10 +63,22 @@ defmodule SchemaOrg.MedicalProcedureType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicalProcedureType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicalProcedureType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicalProcedureType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicalProcedureType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicalProcedureType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A type of medical procedure that involves noninvasive techniques."
   def noninvasive_procedure, do: "https://schema.org/NoninvasiveProcedure"

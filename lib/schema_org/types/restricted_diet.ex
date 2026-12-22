@@ -63,10 +63,21 @@ defmodule SchemaOrg.RestrictedDiet do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "RestrictedDiet", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "RestrictedDiet",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.RestrictedDiet,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.RestrictedDiet` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.RestrictedDiet` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A diet appropriate for people with diabetes."
   def diabetic_diet, do: "https://schema.org/DiabeticDiet"

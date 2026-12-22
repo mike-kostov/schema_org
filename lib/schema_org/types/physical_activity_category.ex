@@ -63,10 +63,21 @@ defmodule SchemaOrg.PhysicalActivityCategory do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "PhysicalActivityCategory", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "PhysicalActivityCategory",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.PhysicalActivityCategory,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.PhysicalActivityCategory` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.PhysicalActivityCategory` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Physical activity of relatively low intensity that depends primarily on the aerobic energy-generating process; during activity, the aerobic metabolism uses oxygen to adequately meet energy demands during exercise."
   def aerobic_activity, do: "https://schema.org/AerobicActivity"

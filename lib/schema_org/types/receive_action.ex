@@ -114,8 +114,19 @@ defmodule SchemaOrg.ReceiveAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ReceiveAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ReceiveAction",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ReceiveAction,
+        SchemaOrg.Action,
+        SchemaOrg.Thing,
+        SchemaOrg.TransferAction
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ReceiveAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ReceiveAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

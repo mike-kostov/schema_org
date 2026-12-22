@@ -63,15 +63,19 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypes do
     if modules == [], do: Mix.raise("#{file} contains no Schema.org classes.")
 
     # Everything that can fail runs before the first file changes.
-    sources =
-      Enum.map(modules, &{Path.join(out, &1.filename), Generator.render_module(template, &1)})
+    expected_types = Generator.expected_types(graph, modules)
 
-    Enum.each(sources, fn {path, _} -> check_overwrite!(path) end)
+    sources = [
+      {"expected_types.ex", Generator.render_expected_types(expected_types)}
+      | Enum.map(modules, &{&1.filename, Generator.render_module(template, &1)})
+    ]
+
+    Enum.each(sources, fn {filename, _} -> check_overwrite!(Path.join(out, filename)) end)
 
     File.mkdir_p!(out)
-    Enum.each(sources, fn {path, source} -> File.write!(path, source) end)
+    Enum.each(sources, fn {filename, source} -> File.write!(Path.join(out, filename), source) end)
 
-    delete_stale(out, MapSet.new(modules, & &1.filename))
+    delete_stale(out, MapSet.new(sources, fn {filename, _} -> filename end))
 
     Mix.shell().info("Generated #{length(modules)} type modules into #{out}/")
   end

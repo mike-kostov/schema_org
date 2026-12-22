@@ -303,7 +303,7 @@ investigated again.
   type in a list, wrong type in a nested literal, `brand`, `Role`, `MultiType`, string,
   plain map, unknown field.
 - Every property of every type accepts each expected type and rejects one that does not
-  fit. In the prototype this was about 158,000 checks in under a second. It reads the
+  fit. These are about 119,000 checks in under a second. The test reads the
   same metadata as the constructor, so it proves the check is applied everywhere, not
   that the metadata is right. The hand-written cases and the examples below cover that.
 - Official Schema.org examples, kept as a reduced fixture, raise no errors.

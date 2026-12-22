@@ -4,7 +4,8 @@ defmodule SchemaOrg.TypesTest do
   # Checks the committed modules in lib/schema_org/types/. The totals belong to the vendored
   # vocabulary, so update them when it changes, after checking the new numbers.
 
-  @modules (for path <- Path.wildcard("lib/schema_org/types/*.ex") do
+  @modules (for path <- Path.wildcard("lib/schema_org/types/*.ex"),
+                Path.basename(path) != "expected_types.ex" do
               [name] =
                 Regex.run(~r/^defmodule (\S+) do$/m, File.read!(path), capture: :all_but_first)
 

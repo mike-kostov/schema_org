@@ -373,8 +373,14 @@ defmodule SchemaOrg.Vehicle do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "Vehicle", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "Vehicle",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.Vehicle, SchemaOrg.Product, SchemaOrg.Thing]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.Vehicle` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.Vehicle` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

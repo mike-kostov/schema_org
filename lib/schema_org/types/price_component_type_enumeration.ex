@@ -63,10 +63,21 @@ defmodule SchemaOrg.PriceComponentTypeEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "PriceComponentTypeEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "PriceComponentTypeEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.PriceComponentTypeEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.PriceComponentTypeEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.PriceComponentTypeEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Represents the activation fee part of the total price for an offered product, for example a cellphone contract."
   def activation_fee, do: "https://schema.org/ActivationFee"

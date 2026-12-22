@@ -115,8 +115,14 @@ defmodule SchemaOrg.BuyAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BuyAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BuyAction",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.BuyAction, SchemaOrg.Action, SchemaOrg.Thing, SchemaOrg.TradeAction]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BuyAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BuyAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

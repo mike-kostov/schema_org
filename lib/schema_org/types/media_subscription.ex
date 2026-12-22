@@ -64,8 +64,14 @@ defmodule SchemaOrg.MediaSubscription do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MediaSubscription", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MediaSubscription",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.MediaSubscription, SchemaOrg.Intangible, SchemaOrg.Thing]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MediaSubscription` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MediaSubscription` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

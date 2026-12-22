@@ -63,10 +63,21 @@ defmodule SchemaOrg.BookFormatType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "BookFormatType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "BookFormatType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.BookFormatType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.BookFormatType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.BookFormatType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Book format: Audiobook. This is an enumerated value for use with the bookFormat property. There is also a type 'Audiobook' in the bib extension which includes Audiobook specific properties."
   def audiobook_format, do: "https://schema.org/AudiobookFormat"

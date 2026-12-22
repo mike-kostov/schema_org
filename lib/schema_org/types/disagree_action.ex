@@ -97,8 +97,20 @@ defmodule SchemaOrg.DisagreeAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DisagreeAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DisagreeAction",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DisagreeAction,
+        SchemaOrg.Action,
+        SchemaOrg.AssessAction,
+        SchemaOrg.ReactAction,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DisagreeAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DisagreeAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

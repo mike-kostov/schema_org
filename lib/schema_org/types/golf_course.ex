@@ -406,8 +406,21 @@ defmodule SchemaOrg.GolfCourse do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "GolfCourse", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "GolfCourse",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.GolfCourse,
+        SchemaOrg.LocalBusiness,
+        SchemaOrg.Organization,
+        SchemaOrg.Place,
+        SchemaOrg.SportsActivityLocation,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.GolfCourse` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.GolfCourse` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

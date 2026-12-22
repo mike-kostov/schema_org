@@ -108,8 +108,19 @@ defmodule SchemaOrg.TaxiReservation do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "TaxiReservation", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "TaxiReservation",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.TaxiReservation,
+        SchemaOrg.Intangible,
+        SchemaOrg.Reservation,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.TaxiReservation` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.TaxiReservation` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

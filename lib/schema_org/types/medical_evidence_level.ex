@@ -63,10 +63,22 @@ defmodule SchemaOrg.MedicalEvidenceLevel do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicalEvidenceLevel", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicalEvidenceLevel",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicalEvidenceLevel,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicalEvidenceLevel` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicalEvidenceLevel` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Data derived from multiple randomized clinical trials or meta-analyses."
   def evidence_level_a, do: "https://schema.org/EvidenceLevelA"

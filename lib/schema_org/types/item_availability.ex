@@ -63,10 +63,21 @@ defmodule SchemaOrg.ItemAvailability do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ItemAvailability", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ItemAvailability",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ItemAvailability,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ItemAvailability` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ItemAvailability` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Indicates that the item is available on back order."
   def back_order, do: "https://schema.org/BackOrder"

@@ -106,8 +106,14 @@ defmodule SchemaOrg.TradeAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "TradeAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "TradeAction",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.TradeAction, SchemaOrg.Action, SchemaOrg.Thing]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.TradeAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.TradeAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

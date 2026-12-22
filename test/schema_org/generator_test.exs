@@ -118,7 +118,7 @@ defmodule Mix.SchemaOrg.GeneratorTest do
     end
 
     test "raises when a class would replace a hand-written module" do
-      for name <- ~w(Checker HTML MultiType) do
+      for name <- ~w(Checker ExpectedTypes HTML MultiType) do
         assert_raise RuntimeError, ~r/SchemaOrg.#{name}/, fn ->
           module_names([class("schema:#{name}")])
         end
@@ -348,6 +348,62 @@ defmodule Mix.SchemaOrg.GeneratorTest do
     end
   end
 
+  describe "metadata for the checked constructors" do
+    setup do
+      nodes = [
+        class("schema:Thing"),
+        class("schema:Intangible", %{"rdfs:subClassOf" => %{"@id" => "schema:Thing"}}),
+        class("schema:3DOffer", %{
+          "rdfs:subClassOf" => [%{"@id" => "schema:Intangible"}, %{"@id" => "bibo:Offer"}]
+        }),
+        class("schema:Text", %{"@type" => ["schema:DataType", "rdfs:Class"]}),
+        class("schema:Spoken", %{"rdfs:subClassOf" => %{"@id" => "schema:Text"}}),
+        property("schema:phoneticText", "schema:Spoken"),
+        "schema:mainOffer"
+        |> property("schema:Thing")
+        |> Map.put("schema:rangeIncludes", [
+          %{"@id" => "schema:Text"},
+          %{"@id" => "schema:Thing"},
+          %{"@id" => "schema:3DOffer"}
+        ]),
+        property("bibo:isbn", "schema:Thing")
+      ]
+
+      graph = %{"@graph" => nodes}
+      %{graph: graph, specs: Generator.build_modules(graph)}
+    end
+
+    test "ancestors are the type itself, then its superclasses", %{specs: specs} do
+      ancestors = Map.new(specs, &{&1.module_name, &1.ancestors})
+
+      assert ancestors["Thing"] == [SchemaOrg.Thing]
+
+      assert ancestors["Type3DOffer"] ==
+               [SchemaOrg.Type3DOffer, SchemaOrg.Intangible, SchemaOrg.Thing]
+    end
+
+    test "a data type without a module is an ancestor by its name", %{specs: specs} do
+      assert Enum.find(specs, &(&1.module_name == "Spoken")).ancestors ==
+               [SchemaOrg.Spoken, "text"]
+    end
+
+    test "expected types list modules first, then data types", %{graph: graph, specs: specs} do
+      assert Generator.expected_types(graph, specs) == %{
+               "mainOffer" => [SchemaOrg.Type3DOffer, SchemaOrg.Thing, "text"],
+               "phoneticText" => []
+             }
+    end
+
+    test "the expected types become a generated module", %{graph: graph, specs: specs} do
+      source = graph |> Generator.expected_types(specs) |> Generator.render_expected_types()
+
+      assert Generator.generated?(source)
+      assert source =~ "defmodule SchemaOrg.ExpectedTypes do"
+      assert source =~ ~s("mainOffer" => [SchemaOrg.Type3DOffer, SchemaOrg.Thing, "text"])
+      assert {:ok, _} = Code.string_to_quoted(source)
+    end
+  end
+
   describe "moduledoc" do
     setup do
       nodes = [
@@ -434,11 +490,12 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       source = Generator.render_module(template, product)
 
       assert source =~ "defmodule SchemaOrg.Product do"
-      assert source =~ "def new, do: %__MODULE__{}"
+      assert source =~ "def new(attrs \\\\ [])"
+      assert source =~ "ancestors: [SchemaOrg.Product, SchemaOrg.Thing]"
       assert source =~ "Every type also has the fields `:id`, `:inputs` and `:outputs`"
       assert source =~ ":name"
       assert source =~ ":offers"
-      assert source =~ ~s(def __schema_org__, do: %{type: "Product")
+      assert source =~ ~s(type: "Product")
       # camelCase JSON key is preserved in the field→key map
       assert source =~ ~s(name: "name")
       # ADR-002: per-property setter functions are no longer generated

@@ -79,8 +79,20 @@ defmodule SchemaOrg.EmployeeRole do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "EmployeeRole", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "EmployeeRole",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.EmployeeRole,
+        SchemaOrg.Intangible,
+        SchemaOrg.OrganizationRole,
+        SchemaOrg.Role,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.EmployeeRole` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.EmployeeRole` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

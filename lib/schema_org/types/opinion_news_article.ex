@@ -442,8 +442,20 @@ defmodule SchemaOrg.OpinionNewsArticle do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "OpinionNewsArticle", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "OpinionNewsArticle",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.OpinionNewsArticle,
+        SchemaOrg.Article,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.NewsArticle,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.OpinionNewsArticle` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.OpinionNewsArticle` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

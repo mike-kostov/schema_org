@@ -61,8 +61,19 @@ defmodule SchemaOrg.MediaEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MediaEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MediaEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MediaEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MediaEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MediaEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

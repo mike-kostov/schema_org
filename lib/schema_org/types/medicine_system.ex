@@ -63,10 +63,22 @@ defmodule SchemaOrg.MedicineSystem do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicineSystem", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicineSystem",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicineSystem,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicineSystem` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicineSystem` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A system of medicine that originated in India over thousands of years and that focuses on integrating and balancing the body, mind, and spirit."
   def ayurvedic, do: "https://schema.org/Ayurvedic"

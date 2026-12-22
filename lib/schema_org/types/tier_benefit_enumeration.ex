@@ -63,10 +63,21 @@ defmodule SchemaOrg.TierBenefitEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "TierBenefitEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "TierBenefitEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.TierBenefitEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.TierBenefitEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.TierBenefitEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Benefit of the tier is earning of loyalty points."
   def tier_benefit_loyalty_points, do: "https://schema.org/TierBenefitLoyaltyPoints"

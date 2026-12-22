@@ -63,10 +63,21 @@ defmodule SchemaOrg.GamePlayMode do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "GamePlayMode", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "GamePlayMode",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.GamePlayMode,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.GamePlayMode` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.GamePlayMode` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Play mode: CoOp. Co-operative games, where you play on the same team with friends."
   def co_op, do: "https://schema.org/CoOp"

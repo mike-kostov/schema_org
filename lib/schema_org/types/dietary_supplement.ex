@@ -310,8 +310,20 @@ defmodule SchemaOrg.DietarySupplement do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DietarySupplement", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DietarySupplement",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DietarySupplement,
+        SchemaOrg.MedicalEntity,
+        SchemaOrg.Product,
+        SchemaOrg.Substance,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DietarySupplement` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DietarySupplement` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

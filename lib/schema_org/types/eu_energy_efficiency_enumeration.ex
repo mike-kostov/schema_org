@@ -63,10 +63,22 @@ defmodule SchemaOrg.EUEnergyEfficiencyEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "EUEnergyEfficiencyEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "EUEnergyEfficiencyEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.EUEnergyEfficiencyEnumeration,
+        SchemaOrg.EnergyEfficiencyEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.EUEnergyEfficiencyEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.EUEnergyEfficiencyEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Represents EU Energy Efficiency Class A as defined in EU energy labeling regulations."
   def eu_energy_efficiency_category_a, do: "https://schema.org/EUEnergyEfficiencyCategoryA"

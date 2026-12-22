@@ -28,7 +28,7 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
     build(tmp_dir, ["Thing", "Season"])
     out = build(tmp_dir, ["Thing"])
 
-    assert File.ls!(out) == ["thing.ex"]
+    assert Enum.sort(File.ls!(out)) == ["expected_types.ex", "thing.ex"]
   end
 
   test "leaves files it did not generate alone", %{tmp_dir: tmp_dir} do
@@ -36,7 +36,7 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
     File.write!(Path.join(out, "custom.ex"), "defmodule Custom do\nend\n")
     build(tmp_dir, ["Thing"])
 
-    assert Enum.sort(File.ls!(out)) == ["custom.ex", "thing.ex"]
+    assert Enum.sort(File.ls!(out)) == ["custom.ex", "expected_types.ex", "thing.ex"]
   end
 
   test "refuses to overwrite a file it did not generate", %{tmp_dir: tmp_dir} do
@@ -47,14 +47,14 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
     assert_raise Mix.Error, ~r/thing\.ex/, fn -> build(tmp_dir, ["Action", "Thing"]) end
 
     assert File.read!(path) == "defmodule Mine do\nend\n"
-    assert Enum.sort(File.ls!(out)) == ["season.ex", "thing.ex"]
+    assert Enum.sort(File.ls!(out)) == ["expected_types.ex", "season.ex", "thing.ex"]
   end
 
   test "refuses a graph without classes and keeps the existing files", %{tmp_dir: tmp_dir} do
     out = build(tmp_dir, ["Thing"])
 
     assert_raise Mix.Error, ~r/no Schema.org classes/, fn -> build(tmp_dir, []) end
-    assert File.ls!(out) == ["thing.ex"]
+    assert Enum.sort(File.ls!(out)) == ["expected_types.ex", "thing.ex"]
   end
 
   test "refuses unknown options and arguments", %{tmp_dir: tmp_dir} do

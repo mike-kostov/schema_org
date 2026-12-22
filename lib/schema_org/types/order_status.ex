@@ -63,10 +63,22 @@ defmodule SchemaOrg.OrderStatus do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "OrderStatus", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "OrderStatus",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.OrderStatus,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.StatusEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.OrderStatus` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.OrderStatus` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "OrderStatus representing cancellation of an order."
   def order_cancelled, do: "https://schema.org/OrderCancelled"

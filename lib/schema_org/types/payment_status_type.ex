@@ -63,10 +63,22 @@ defmodule SchemaOrg.PaymentStatusType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "PaymentStatusType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "PaymentStatusType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.PaymentStatusType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.StatusEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.PaymentStatusType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.PaymentStatusType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "An automatic payment system is in place and will be used."
   def payment_automatically_applied, do: "https://schema.org/PaymentAutomaticallyApplied"

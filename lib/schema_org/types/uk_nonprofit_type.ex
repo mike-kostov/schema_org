@@ -63,10 +63,22 @@ defmodule SchemaOrg.UKNonprofitType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "UKNonprofitType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "UKNonprofitType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.UKNonprofitType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.NonprofitType,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.UKNonprofitType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.UKNonprofitType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "CharitableIncorporatedOrganization: Non-profit type referring to a Charitable Incorporated Organization (UK)."
   def charitable_incorporated_organization,

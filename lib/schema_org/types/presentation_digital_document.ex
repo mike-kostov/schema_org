@@ -409,8 +409,19 @@ defmodule SchemaOrg.PresentationDigitalDocument do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "PresentationDigitalDocument", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "PresentationDigitalDocument",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.PresentationDigitalDocument,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.DigitalDocument,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.PresentationDigitalDocument` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.PresentationDigitalDocument` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

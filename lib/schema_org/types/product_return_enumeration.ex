@@ -63,10 +63,21 @@ defmodule SchemaOrg.ProductReturnEnumeration do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "ProductReturnEnumeration", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "ProductReturnEnumeration",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.ProductReturnEnumeration,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.ProductReturnEnumeration` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.ProductReturnEnumeration` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "ProductReturnFiniteReturnWindow: there is a finite window for product returns.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_finite_return_window/0`."
   def product_return_finite_return_window,

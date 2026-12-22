@@ -103,8 +103,19 @@ defmodule SchemaOrg.DeleteAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DeleteAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DeleteAction",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DeleteAction,
+        SchemaOrg.Action,
+        SchemaOrg.Thing,
+        SchemaOrg.UpdateAction
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DeleteAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DeleteAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

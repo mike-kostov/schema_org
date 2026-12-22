@@ -63,10 +63,21 @@ defmodule SchemaOrg.MusicReleaseFormatType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MusicReleaseFormatType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MusicReleaseFormatType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MusicReleaseFormatType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MusicReleaseFormatType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MusicReleaseFormatType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "CDFormat."
   def cd_format, do: "https://schema.org/CDFormat"

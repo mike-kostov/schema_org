@@ -409,8 +409,19 @@ defmodule SchemaOrg.HealthTopicContent do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "HealthTopicContent", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "HealthTopicContent",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.HealthTopicContent,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.Thing,
+        SchemaOrg.WebContent
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.HealthTopicContent` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.HealthTopicContent` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

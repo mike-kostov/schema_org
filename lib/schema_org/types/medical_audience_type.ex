@@ -63,10 +63,22 @@ defmodule SchemaOrg.MedicalAudienceType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "MedicalAudienceType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "MedicalAudienceType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.MedicalAudienceType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.MedicalEnumeration,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.MedicalAudienceType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.MedicalAudienceType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "Medical clinicians, including practicing physicians and other medical professionals involved in clinical practice."
   def clinician, do: "https://schema.org/Clinician"

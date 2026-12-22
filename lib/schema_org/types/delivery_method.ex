@@ -74,10 +74,21 @@ defmodule SchemaOrg.DeliveryMethod do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "DeliveryMethod", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "DeliveryMethod",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.DeliveryMethod,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.DeliveryMethod` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.DeliveryMethod` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "A DeliveryMethod in which an item is made available via locker."
   def locker_delivery, do: "https://schema.org/LockerDelivery"

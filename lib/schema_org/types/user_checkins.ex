@@ -189,8 +189,19 @@ defmodule SchemaOrg.UserCheckins do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "UserCheckins", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "UserCheckins",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.UserCheckins,
+        SchemaOrg.Event,
+        SchemaOrg.Thing,
+        SchemaOrg.UserInteraction
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.UserCheckins` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.UserCheckins` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

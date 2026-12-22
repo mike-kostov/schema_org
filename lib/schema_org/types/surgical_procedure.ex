@@ -100,8 +100,19 @@ defmodule SchemaOrg.SurgicalProcedure do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "SurgicalProcedure", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "SurgicalProcedure",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.SurgicalProcedure,
+        SchemaOrg.MedicalEntity,
+        SchemaOrg.MedicalProcedure,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.SurgicalProcedure` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.SurgicalProcedure` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

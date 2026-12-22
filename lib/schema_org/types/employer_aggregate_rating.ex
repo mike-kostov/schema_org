@@ -85,8 +85,20 @@ defmodule SchemaOrg.EmployerAggregateRating do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "EmployerAggregateRating", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "EmployerAggregateRating",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.EmployerAggregateRating,
+        SchemaOrg.AggregateRating,
+        SchemaOrg.Intangible,
+        SchemaOrg.Rating,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.EmployerAggregateRating` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.EmployerAggregateRating` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

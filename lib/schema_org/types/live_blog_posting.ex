@@ -439,8 +439,21 @@ defmodule SchemaOrg.LiveBlogPosting do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "LiveBlogPosting", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "LiveBlogPosting",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.LiveBlogPosting,
+        SchemaOrg.Article,
+        SchemaOrg.BlogPosting,
+        SchemaOrg.CreativeWork,
+        SchemaOrg.SocialMediaPosting,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.LiveBlogPosting` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.LiveBlogPosting` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end

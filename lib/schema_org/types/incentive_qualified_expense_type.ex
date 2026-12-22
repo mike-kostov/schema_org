@@ -63,10 +63,21 @@ defmodule SchemaOrg.IncentiveQualifiedExpenseType do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "IncentiveQualifiedExpenseType", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "IncentiveQualifiedExpenseType",
+      json_keys: @json_keys,
+      ancestors: [
+        SchemaOrg.IncentiveQualifiedExpenseType,
+        SchemaOrg.Enumeration,
+        SchemaOrg.Intangible,
+        SchemaOrg.Thing
+      ]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.IncentiveQualifiedExpenseType` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.IncentiveQualifiedExpenseType` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 
   @doc "This incentive applies to goods only."
   def incentive_qualified_expense_type_goods_only,

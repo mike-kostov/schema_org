@@ -10,10 +10,16 @@ defmodule SchemaOrg.<%= module_name %> do
   @json_keys %{<%= Enum.map_join(properties, ", ", fn p -> "#{p.func}: #{inspect(p.json_key)}" end) %>}
 
   @doc false
-  def __schema_org__, do: %{type: <%= inspect(schema_type) %>, json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: <%= inspect(schema_type) %>,
+      json_keys: @json_keys,
+      ancestors: <%= inspect(ancestors, limit: :infinity) %>
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.<%= module_name %>` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.<%= module_name %>` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 <%= for value <- values do %>
   @doc <%= inspect(value.doc, printable_limit: :infinity) %>
   def <%= value.name %>, do: <%= inspect(value.url) %>

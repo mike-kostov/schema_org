@@ -103,8 +103,14 @@ defmodule SchemaOrg.AddAction do
   }
 
   @doc false
-  def __schema_org__, do: %{type: "AddAction", json_keys: @json_keys}
+  def __schema_org__ do
+    %{
+      type: "AddAction",
+      json_keys: @json_keys,
+      ancestors: [SchemaOrg.AddAction, SchemaOrg.Action, SchemaOrg.Thing, SchemaOrg.UpdateAction]
+    }
+  end
 
-  @doc "Builds an empty `SchemaOrg.AddAction` struct."
-  def new, do: %__MODULE__{}
+  @doc "Builds a `SchemaOrg.AddAction` from a keyword list or map and checks the types of nested structs."
+  def new(attrs \\ []), do: %__MODULE__{} = SchemaOrg.Checker.build!(__MODULE__, attrs)
 end
