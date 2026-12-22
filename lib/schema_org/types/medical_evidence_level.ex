@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalEvidenceLevel do
   @moduledoc ~S"""
   Level of evidence for a medical guideline. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalEvidenceLevel.evidence_level_a()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

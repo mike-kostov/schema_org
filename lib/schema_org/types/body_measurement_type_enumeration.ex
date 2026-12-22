@@ -3,6 +3,8 @@ defmodule SchemaOrg.BodyMeasurementTypeEnumeration do
   @moduledoc ~S"""
   Enumerates types (or dimensions) of a person's body measurements, for example for fitting of clothes.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.BodyMeasurementTypeEnumeration.body_measurement_arm()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

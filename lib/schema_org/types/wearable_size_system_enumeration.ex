@@ -3,6 +3,8 @@ defmodule SchemaOrg.WearableSizeSystemEnumeration do
   @moduledoc ~S"""
   Enumerates common size systems specific for wearable products.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.WearableSizeSystemEnumeration.wearable_size_system_au()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

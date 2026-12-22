@@ -3,6 +3,8 @@ defmodule SchemaOrg.InfectiousAgentClass do
   @moduledoc ~S"""
   Classes of agents or pathogens that transmit infectious diseases. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.InfectiousAgentClass.bacteria()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

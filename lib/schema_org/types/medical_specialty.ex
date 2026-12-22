@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalSpecialty do
   @moduledoc ~S"""
   Any specific branch of medical science or practice. Medical specialities include clinical specialties that pertain to particular organ systems and their respective disease states, as well as allied health specialties. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalSpecialty.anesthesia()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL
@@ -76,7 +78,7 @@ defmodule SchemaOrg.MedicalSpecialty do
   @doc "A branch of medicine that is involved in the dental care."
   def dentistry, do: "https://schema.org/Dentistry"
 
-  @doc "Something relating to or practicing dermatology.\n\nSuperseded by `Dermatology`."
+  @doc "Something relating to or practicing dermatology.\n\nSuperseded by `SchemaOrg.MedicalSpecialty.dermatology/0`."
   def dermatologic, do: "https://schema.org/Dermatologic"
 
   @doc "A specific branch of medical science that pertains to diagnosis and treatment of disorders of skin."

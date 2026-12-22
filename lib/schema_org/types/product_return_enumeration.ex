@@ -5,6 +5,8 @@ defmodule SchemaOrg.ProductReturnEnumeration do
 
   **Superseded** by `SchemaOrg.MerchantReturnEnumeration`.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ProductReturnEnumeration.product_return_finite_return_window()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL
@@ -63,16 +65,16 @@ defmodule SchemaOrg.ProductReturnEnumeration do
   @doc "Builds an empty `SchemaOrg.ProductReturnEnumeration` struct."
   def new, do: %__MODULE__{}
 
-  @doc "ProductReturnFiniteReturnWindow: there is a finite window for product returns.\n\nSuperseded by `MerchantReturnFiniteReturnWindow`."
+  @doc "ProductReturnFiniteReturnWindow: there is a finite window for product returns.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_finite_return_window/0`."
   def product_return_finite_return_window,
     do: "https://schema.org/ProductReturnFiniteReturnWindow"
 
-  @doc "ProductReturnNotPermitted: product returns are not permitted.\n\nSuperseded by `MerchantReturnNotPermitted`."
+  @doc "ProductReturnNotPermitted: product returns are not permitted.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_not_permitted/0`."
   def product_return_not_permitted, do: "https://schema.org/ProductReturnNotPermitted"
 
-  @doc "ProductReturnUnlimitedWindow: there is an unlimited window for product returns.\n\nSuperseded by `MerchantReturnUnlimitedWindow`."
+  @doc "ProductReturnUnlimitedWindow: there is an unlimited window for product returns.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_unlimited_window/0`."
   def product_return_unlimited_window, do: "https://schema.org/ProductReturnUnlimitedWindow"
 
-  @doc "ProductReturnUnspecified: a product return policy is not specified here.\n\nSuperseded by `MerchantReturnUnspecified`."
+  @doc "ProductReturnUnspecified: a product return policy is not specified here.\n\nSuperseded by `SchemaOrg.MerchantReturnEnumeration.merchant_return_unspecified/0`."
   def product_return_unspecified, do: "https://schema.org/ProductReturnUnspecified"
 end

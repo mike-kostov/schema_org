@@ -3,6 +3,8 @@ defmodule SchemaOrg.RsvpResponseType do
   @moduledoc ~S"""
   RsvpResponseType is an enumeration type whose instances represent responding to an RSVP request.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.RsvpResponseType.rsvp_response_maybe()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

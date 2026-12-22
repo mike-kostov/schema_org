@@ -38,4 +38,26 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
 
     assert Enum.sort(File.ls!(out)) == ["custom.ex", "thing.ex"]
   end
+
+  test "refuses to overwrite a file it did not generate", %{tmp_dir: tmp_dir} do
+    out = build(tmp_dir, ["Season"])
+    path = Path.join(out, "thing.ex")
+    File.write!(path, "defmodule Mine do\nend\n")
+
+    assert_raise Mix.Error, ~r/thing\.ex/, fn -> build(tmp_dir, ["Action", "Thing"]) end
+
+    assert File.read!(path) == "defmodule Mine do\nend\n"
+    assert Enum.sort(File.ls!(out)) == ["season.ex", "thing.ex"]
+  end
+
+  test "refuses a graph without classes and keeps the existing files", %{tmp_dir: tmp_dir} do
+    out = build(tmp_dir, ["Thing"])
+
+    assert_raise Mix.Error, ~r/no Schema.org classes/, fn -> build(tmp_dir, []) end
+    assert File.ls!(out) == ["thing.ex"]
+  end
+
+  test "refuses unknown options" do
+    assert_raise OptionParser.ParseError, fn -> BuildTypes.run(["--output", "elsewhere"]) end
+  end
 end

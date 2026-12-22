@@ -3,6 +3,8 @@ defmodule SchemaOrg.FulfillmentTypeEnumeration do
   @moduledoc ~S"""
   A type of product fulfillment.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.FulfillmentTypeEnumeration.fulfillment_type_collection_point()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

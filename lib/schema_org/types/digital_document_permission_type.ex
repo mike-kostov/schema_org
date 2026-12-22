@@ -3,6 +3,8 @@ defmodule SchemaOrg.DigitalDocumentPermissionType do
   @moduledoc ~S"""
   A type of permission which can be granted for accessing a digital document.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.DigitalDocumentPermissionType.comment_permission()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

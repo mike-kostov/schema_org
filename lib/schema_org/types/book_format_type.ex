@@ -3,6 +3,8 @@ defmodule SchemaOrg.BookFormatType do
   @moduledoc ~S"""
   The publication format of the book.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.BookFormatType.audiobook_format()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

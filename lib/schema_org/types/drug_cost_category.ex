@@ -3,6 +3,8 @@ defmodule SchemaOrg.DrugCostCategory do
   @moduledoc ~S"""
   Enumerated categories of medical drug costs.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.DrugCostCategory.reimbursement_cap()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

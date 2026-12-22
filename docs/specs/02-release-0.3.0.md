@@ -63,9 +63,12 @@ This is a breaking release (see [Breaking changes](#breaking-changes)).
   ancestors, so it is accepted wherever `Text` is expected.
 - **Result:** 922 modules. Replace "1000+" everywhere with "900+".
 - **Stale files:** the task deletes generated files it no longer produces. It only
-  touches files in the output directory that carry the generated-file header.
+  touches files in the output directory that carry the generated-file header: it stops
+  before writing anything if it would overwrite another file, or if the graph contains
+  no Schema.org classes.
 - **Name clashes:** the task raises if a class would clash with a hand-written module
-  (`HTML`, `MultiType`, `Checker`).
+  (`HTML`, `MultiType`, `Checker`), or if two terms would get the same file or function
+  name.
 - **Enumeration values:** each enumeration module gets one function per member, 544
   members in 81 modules:
 
@@ -76,8 +79,9 @@ This is a breaking release (see [Breaking changes](#breaking-changes)).
 
   A misspelled name is a compiler warning, which a string cannot give.
 - **Docs:** list each type's properties with their expected types in its
-  `@moduledoc`. Mark superseded types and properties and name the replacement. Turn
-  relative Schema.org links into absolute ones.
+  `@moduledoc`. Mark superseded types, properties and values and name the replacement,
+  with its type if the property belongs to another one. Explain in each enumeration's
+  docs how to use its values. Turn relative Schema.org links into absolute ones.
 - **Structure:** move the pure graph, naming and rendering functions out of the Mix
   task into `lib/mix/schema_org/generator.ex`. The task keeps arguments and file I/O.
 

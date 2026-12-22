@@ -3,6 +3,8 @@ defmodule SchemaOrg.MusicAlbumProductionType do
   @moduledoc ~S"""
   Classification of the album by its type of content: soundtrack, live album, studio album, etc.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MusicAlbumProductionType.compilation_album()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

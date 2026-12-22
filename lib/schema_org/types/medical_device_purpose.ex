@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalDevicePurpose do
   @moduledoc ~S"""
   Categories of medical devices, organized by the purpose or intended use of the device.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalDevicePurpose.diagnostic()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

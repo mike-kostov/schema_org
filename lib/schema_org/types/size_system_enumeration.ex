@@ -3,6 +3,8 @@ defmodule SchemaOrg.SizeSystemEnumeration do
   @moduledoc ~S"""
   Enumerates common size systems for different categories of products, for example "EN-13402" or "UK" for wearables or "Imperial" for screws.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.SizeSystemEnumeration.size_system_imperial()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

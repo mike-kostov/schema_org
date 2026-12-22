@@ -118,8 +118,16 @@ defmodule Mix.SchemaOrg.GeneratorTest do
     end
 
     test "raises when a class would replace a hand-written module" do
-      assert_raise RuntimeError, ~r/SchemaOrg.HTML/, fn ->
-        module_names([class("schema:HTML")])
+      for name <- ~w(Checker HTML MultiType) do
+        assert_raise RuntimeError, ~r/SchemaOrg.#{name}/, fn ->
+          module_names([class("schema:#{name}")])
+        end
+      end
+    end
+
+    test "raises when two classes would share a file" do
+      assert_raise RuntimeError, ~r/web_api\.ex/, fn ->
+        module_names([class("schema:WebAPI"), class("schema:WebApi")])
       end
     end
   end
@@ -144,12 +152,15 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       assert "schema:name" in product, "expected the property inherited from Thing"
     end
 
-    test "ancestors are walked transitively and are cycle-safe", %{parents: parents} do
-      assert Generator.ancestors("schema:Product", parents) |> MapSet.to_list() == [
-               "schema:Thing"
-             ]
+    test "ancestors are walked transitively" do
+      parents = %{"a" => ["b"], "b" => ["c"], "c" => []}
 
-      assert Generator.ancestors("schema:Thing", parents) |> MapSet.to_list() == []
+      assert Generator.ancestors("a", parents) == MapSet.new(["b", "c"])
+      assert Generator.ancestors("c", parents) == MapSet.new()
+    end
+
+    test "a cycle does not loop forever" do
+      assert Generator.ancestors("a", %{"a" => ["b"], "b" => ["a"]}) == MapSet.new(["a", "b"])
     end
   end
 
@@ -166,6 +177,11 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       assert Generator.field_name("priceCurrency") == :price_currency
       # "end" is a reserved word and cannot be a bare function/field name
       assert Generator.field_name("end") == :end_
+    end
+
+    test "field names: an acronym before a lowercase word stays whole" do
+      assert Generator.field_name("FDAcategoryA") == :fda_category_a
+      assert Generator.field_name("FDAnotEvaluated") == :fda_not_evaluated
     end
 
     test "the JSON-LD wire key keeps the original Schema.org camelCase" do
@@ -195,6 +211,14 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       assert Generator.comment_text("One.\\n\\n* two") == "One.\n\n* two"
     end
 
+    test "removes indentation, which Markdown would show as a code block" do
+      assert Generator.comment_text("One\n    \ttwo.\n\n      Three.") == "One\ntwo.\n\nThree."
+    end
+
+    test "decodes HTML entities" do
+      assert Generator.comment_text("&quot;a&quot;&#x2014;b") == ~s("a"—b)
+    end
+
     test "makes links to schema.org pages absolute" do
       assert Generator.comment_text(~s(See <a href="/docs/hotels.html">hotels</a>)) ==
                "See [hotels](https://schema.org/docs/hotels.html)"
@@ -217,7 +241,15 @@ defmodule Mix.SchemaOrg.GeneratorTest do
         class("schema:ItemAvailability", %{
           "rdfs:subClassOf" => %{"@id" => "schema:Enumeration"}
         }),
+        class("schema:DeliveryAvailability", %{
+          "rdfs:subClassOf" => %{"@id" => "schema:ItemAvailability"}
+        }),
         class("schema:Thing"),
+        %{
+          "@id" => "schema:Tomorrow",
+          "@type" => "schema:DeliveryAvailability",
+          "rdfs:comment" => "Delivered tomorrow."
+        },
         %{
           "@id" => "schema:InStock",
           "@type" => "schema:ItemAvailability",
@@ -241,7 +273,7 @@ defmodule Mix.SchemaOrg.GeneratorTest do
                %{
                  name: "available",
                  url: "https://schema.org/Available",
-                 doc: "Old name.\n\nSuperseded by `InStock`."
+                 doc: "Old name.\n\nSuperseded by `SchemaOrg.ItemAvailability.in_stock/0`."
                },
                %{
                  name: "in_stock",
@@ -251,8 +283,30 @@ defmodule Mix.SchemaOrg.GeneratorTest do
              ]
     end
 
+    test "are collected for indirect subclasses of Enumeration too", %{specs: specs} do
+      assert [%{name: "tomorrow"}] = specs["DeliveryAvailability"].values
+    end
+
     test "are only collected for enumerations", %{specs: specs} do
       assert specs["Thing"].values == []
+    end
+
+    test "are explained in the moduledoc", %{specs: specs} do
+      assert specs["ItemAvailability"].moduledoc =~ "`SchemaOrg.ItemAvailability.in_stock()`"
+      refute specs["Thing"].moduledoc =~ "()"
+    end
+
+    test "raise when they would define the same function twice" do
+      enumeration =
+        class("schema:Size", %{"rdfs:subClassOf" => %{"@id" => "schema:Enumeration"}})
+
+      for ids <- [["schema:New"], ["schema:XLarge", "schema:xLarge"]] do
+        nodes = [enumeration | Enum.map(ids, &%{"@id" => &1, "@type" => "schema:Size"})]
+
+        assert_raise RuntimeError, ~r/SchemaOrg.Size/, fn ->
+          Generator.build_modules(%{"@graph" => nodes})
+        end
+      end
     end
 
     test "become functions returning the URL", %{specs: specs} do
@@ -281,7 +335,16 @@ defmodule Mix.SchemaOrg.GeneratorTest do
           "schema:rangeIncludes" => %{"@id" => "schema:Text"},
           "schema:supersededBy" => %{"@id" => "schema:owner"}
         }),
-        property("schema:vague", "schema:Thing")
+        property("schema:vague", "schema:Thing"),
+        "schema:link"
+        |> property("schema:Season")
+        |> Map.merge(%{
+          "schema:rangeIncludes" => [
+            %{"@id" => "schema:URL"},
+            %{"@id" => "schema:CssSelectorType"}
+          ],
+          "schema:supersededBy" => %{"@id" => "schema:owner"}
+        })
       ]
 
       specs = Generator.build_modules(%{"@graph" => nodes})
@@ -302,6 +365,11 @@ defmodule Mix.SchemaOrg.GeneratorTest do
 
     test "names the replacement of a superseded type", %{docs: docs} do
       assert docs["Season"] =~ "Old.\n\n**Superseded** by `SchemaOrg.Thing`."
+    end
+
+    test "names the type of a replacement that the type itself does not have", %{docs: docs} do
+      assert docs["Season"] =~
+               "* `:link` - CSS selector or URL. Superseded by `:owner` of `SchemaOrg.Thing`."
     end
   end
 
@@ -333,6 +401,17 @@ defmodule Mix.SchemaOrg.GeneratorTest do
     } do
       source = Generator.render_module(template, product)
       assert {:ok, _ast} = Code.string_to_quoted(source)
+    end
+
+    test "raises when a comment would end the moduledoc early", %{
+      template: template,
+      product: product
+    } do
+      spec = %{product | moduledoc: ~s|Text\n"""\nIO.puts("injected")|}
+
+      assert_raise RuntimeError, ~r/SchemaOrg.Product/, fn ->
+        Generator.render_module(template, spec)
+      end
     end
   end
 end

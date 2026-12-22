@@ -30,8 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Relative links in the type docs now point to schema.org, and line breaks and HTML
-  entities show correctly.
+- Relative links in the type docs now point to schema.org. Line breaks and HTML entities
+  show correctly, and indented text no longer appears as code.
 
 ## [0.2.0] - 2026-06-30
 

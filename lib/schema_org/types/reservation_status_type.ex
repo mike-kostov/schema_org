@@ -3,6 +3,8 @@ defmodule SchemaOrg.ReservationStatusType do
   @moduledoc ~S"""
   Enumerated status values for Reservation.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ReservationStatusType.reservation_cancelled()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

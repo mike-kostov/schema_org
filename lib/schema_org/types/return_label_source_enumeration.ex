@@ -3,6 +3,8 @@ defmodule SchemaOrg.ReturnLabelSourceEnumeration do
   @moduledoc ~S"""
   Enumerates several types of return labels for product returns.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ReturnLabelSourceEnumeration.return_label_customer_responsibility()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

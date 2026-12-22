@@ -3,6 +3,8 @@ defmodule SchemaOrg.MerchantReturnEnumeration do
   @moduledoc ~S"""
   Enumerates several kinds of product return policies.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MerchantReturnEnumeration.merchant_return_finite_return_window()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

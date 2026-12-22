@@ -3,6 +3,8 @@ defmodule SchemaOrg.BoardingPolicyType do
   @moduledoc ~S"""
   A type of boarding policy used by an airline.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.BoardingPolicyType.group_boarding_policy()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

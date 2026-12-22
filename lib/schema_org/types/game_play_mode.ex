@@ -3,6 +3,8 @@ defmodule SchemaOrg.GamePlayMode do
   @moduledoc ~S"""
   Indicates whether this game is multi-player, co-op or single-player.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.GamePlayMode.co_op()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

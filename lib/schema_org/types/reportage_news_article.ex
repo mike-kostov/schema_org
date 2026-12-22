@@ -2,7 +2,7 @@
 defmodule SchemaOrg.ReportageNewsArticle do
   @moduledoc ~S"""
   The `ReportageNewsArticle` type is a subtype of `NewsArticle` representing
-   news articles which are the result of journalistic news reporting conventions.
+  news articles which are the result of journalistic news reporting conventions.
 
   In practice many news publishers produce a wide variety of article types, many of which might be considered a `NewsArticle` but not a `ReportageNewsArticle`. For example, opinion pieces, reviews, analysis, sponsored or satirical articles, or articles that combine several of these elements.
 

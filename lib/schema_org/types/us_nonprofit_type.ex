@@ -3,6 +3,8 @@ defmodule SchemaOrg.USNonprofitType do
   @moduledoc ~S"""
   USNonprofitType: Non-profit organization type originating from the United States.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.USNonprofitType.nonprofit501a()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

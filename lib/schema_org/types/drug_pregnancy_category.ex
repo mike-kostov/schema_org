@@ -3,6 +3,8 @@ defmodule SchemaOrg.DrugPregnancyCategory do
   @moduledoc ~S"""
   Categories that represent an assessment of the risk of fetal injury due to a drug or pharmaceutical used as directed by the mother during pregnancy.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.DrugPregnancyCategory.fda_category_a()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL
@@ -62,20 +64,20 @@ defmodule SchemaOrg.DrugPregnancyCategory do
   def new, do: %__MODULE__{}
 
   @doc "A designation by the US FDA signifying that adequate and well-controlled studies have failed to demonstrate a risk to the fetus in the first trimester of pregnancy (and there is no evidence of risk in later trimesters)."
-  def fd_acategory_a, do: "https://schema.org/FDAcategoryA"
+  def fda_category_a, do: "https://schema.org/FDAcategoryA"
 
   @doc "A designation by the US FDA signifying that animal reproduction studies have failed to demonstrate a risk to the fetus and there are no adequate and well-controlled studies in pregnant women."
-  def fd_acategory_b, do: "https://schema.org/FDAcategoryB"
+  def fda_category_b, do: "https://schema.org/FDAcategoryB"
 
   @doc "A designation by the US FDA signifying that animal reproduction studies have shown an adverse effect on the fetus and there are no adequate and well-controlled studies in humans, but potential benefits may warrant use of the drug in pregnant women despite potential risks."
-  def fd_acategory_c, do: "https://schema.org/FDAcategoryC"
+  def fda_category_c, do: "https://schema.org/FDAcategoryC"
 
   @doc "A designation by the US FDA signifying that there is positive evidence of human fetal risk based on adverse reaction data from investigational or marketing experience or studies in humans, but potential benefits may warrant use of the drug in pregnant women despite potential risks."
-  def fd_acategory_d, do: "https://schema.org/FDAcategoryD"
+  def fda_category_d, do: "https://schema.org/FDAcategoryD"
 
   @doc "A designation by the US FDA signifying that studies in animals or humans have demonstrated fetal abnormalities and/or there is positive evidence of human fetal risk based on adverse reaction data from investigational or marketing experience, and the risks involved in use of the drug in pregnant women clearly outweigh potential benefits."
-  def fd_acategory_x, do: "https://schema.org/FDAcategoryX"
+  def fda_category_x, do: "https://schema.org/FDAcategoryX"
 
   @doc "A designation that the drug in question has not been assigned a pregnancy category designation by the US FDA."
-  def fd_anot_evaluated, do: "https://schema.org/FDAnotEvaluated"
+  def fda_not_evaluated, do: "https://schema.org/FDAnotEvaluated"
 end

@@ -3,6 +3,8 @@ defmodule SchemaOrg.UKNonprofitType do
   @moduledoc ~S"""
   UKNonprofitType: Non-profit organization type originating from the United Kingdom.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.UKNonprofitType.charitable_incorporated_organization()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

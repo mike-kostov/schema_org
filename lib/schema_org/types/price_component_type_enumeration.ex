@@ -3,6 +3,8 @@ defmodule SchemaOrg.PriceComponentTypeEnumeration do
   @moduledoc ~S"""
   Enumerates different price components that together make up the total price for an offered product.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.PriceComponentTypeEnumeration.activation_fee()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

@@ -3,6 +3,8 @@ defmodule SchemaOrg.IncentiveQualifiedExpenseType do
   @moduledoc ~S"""
   The types of expenses that are covered by the incentive. For example some incentives are only for the goods (tangible items) but the services (labor) are excluded.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.IncentiveQualifiedExpenseType.incentive_qualified_expense_type_goods_only()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

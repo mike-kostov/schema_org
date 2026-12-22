@@ -36,7 +36,7 @@ defmodule SchemaOrg.BuyAction do
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:url` - URL
   * `:vendor` - `SchemaOrg.Organization` or `SchemaOrg.Person`. Superseded by `:seller`.
-  * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty`.
+  * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty` of `SchemaOrg.Demand` or `SchemaOrg.Offer`.
   """
 
   defstruct [

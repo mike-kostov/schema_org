@@ -3,6 +3,8 @@ defmodule SchemaOrg.ReturnMethodEnumeration do
   @moduledoc ~S"""
   Enumerates several types of product return methods.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ReturnMethodEnumeration.keep_product()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

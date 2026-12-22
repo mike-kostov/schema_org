@@ -123,7 +123,7 @@ defmodule SchemaOrg.HowToSection do
   * `:spatial` - `SchemaOrg.Place`
   * `:spatial_coverage` - `SchemaOrg.Place`
   * `:sponsor` - `SchemaOrg.Organization` or `SchemaOrg.Person`
-  * `:steps` - `SchemaOrg.CreativeWork`, `SchemaOrg.ItemList` or text. Superseded by `:step`.
+  * `:steps` - `SchemaOrg.CreativeWork`, `SchemaOrg.ItemList` or text. Superseded by `:step` of `SchemaOrg.HowTo`.
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:teaches` - `SchemaOrg.DefinedTerm` or text
   * `:temporal` - date and time or text

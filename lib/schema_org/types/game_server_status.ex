@@ -3,6 +3,8 @@ defmodule SchemaOrg.GameServerStatus do
   @moduledoc ~S"""
   Status of a game server.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.GameServerStatus.offline_permanently()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

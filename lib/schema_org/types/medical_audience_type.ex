@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalAudienceType do
   @moduledoc ~S"""
   Target audiences types for medical web pages. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalAudienceType.clinician()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

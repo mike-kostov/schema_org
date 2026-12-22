@@ -3,6 +3,8 @@ defmodule SchemaOrg.SteeringPositionValue do
   @moduledoc ~S"""
   A value indicating a steering position.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.SteeringPositionValue.left_hand_driving()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_property` - `SchemaOrg.PropertyValue`

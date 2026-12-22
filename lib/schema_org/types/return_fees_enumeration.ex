@@ -3,6 +3,8 @@ defmodule SchemaOrg.ReturnFeesEnumeration do
   @moduledoc ~S"""
   Enumerates several kinds of policies for product return fees.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ReturnFeesEnumeration.free_return()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

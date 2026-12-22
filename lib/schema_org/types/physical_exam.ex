@@ -3,6 +3,8 @@ defmodule SchemaOrg.PhysicalExam do
   @moduledoc ~S"""
   A type of physical examination of a patient performed by a physician.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.PhysicalExam.abdomen()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

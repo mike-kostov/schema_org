@@ -3,6 +3,8 @@ defmodule SchemaOrg.ContactPointOption do
   @moduledoc ~S"""
   Enumerated options related to a ContactPoint.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ContactPointOption.hearing_impaired_supported()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

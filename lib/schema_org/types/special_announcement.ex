@@ -2,9 +2,9 @@
 defmodule SchemaOrg.SpecialAnnouncement do
   @moduledoc ~S"""
   A SpecialAnnouncement combines a simple date-stamped textual information update
-        with contextualized Web links and other structured data.  It represents an information update made by a
-        locally-oriented organization, for example schools, pharmacies, healthcare providers,  community groups, police,
-        local government.
+  with contextualized Web links and other structured data.  It represents an information update made by a
+  locally-oriented organization, for example schools, pharmacies, healthcare providers,  community groups, police,
+  local government.
 
   For work in progress guidelines on Coronavirus-related markup see [this doc](https://docs.google.com/document/d/14ikaGCKxo50rRM7nvKSlbUpjyIk2WMQd3IkB1lItlrM/edit#).
 

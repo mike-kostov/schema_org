@@ -47,13 +47,18 @@ defmodule Mix.SchemaOrg.Generator do
           property_ids != [] or id not in data_types,
           do: {class, Enum.map(property_ids, &Map.fetch!(prop_index, &1))}
 
-    # What the docs need to turn an id into a reference to a module or field.
+    # What the docs need to turn an id into a reference to a module, field or function.
     refs = %{
       modules: MapSet.new(kept, fn {class, _} -> class["@id"] end),
-      properties: MapSet.new(properties, & &1["@id"])
+      domains: Map.new(properties, &{&1["@id"], normalize_list(&1["schema:domainIncludes"])}),
+      enumerations:
+        for({class, nodes} <- values, node <- nodes, into: %{}, do: {node["@id"], class})
     }
 
-    Enum.map(kept, fn {class, props} -> module_spec(class, props, values, refs) end)
+    specs = Enum.map(kept, fn {class, props} -> module_spec(class, props, values, refs) end)
+
+    check_unique!(Enum.map(specs, & &1.filename), "lib/schema_org/types/")
+    specs
   end
 
   defp module_spec(class, props, values, refs) do
@@ -66,13 +71,16 @@ defmodule Mix.SchemaOrg.Generator do
       |> Enum.uniq_by(fn {descriptor, _} -> descriptor.field end)
       |> Enum.sort_by(fn {descriptor, _} -> descriptor.func end)
 
+    values = values |> Map.get(class["@id"], []) |> Enum.map(&value_spec(&1, refs))
+    check_unique!(["new" | Enum.map(values, & &1.name)], "SchemaOrg.#{mod}.")
+
     %{
       module_name: mod,
       schema_type: local,
-      moduledoc: module_doc(class, props, refs),
+      moduledoc: module_doc(class, mod, props, values, refs),
       filename: Macro.underscore(mod) <> ".ex",
       properties: Enum.map(props, fn {descriptor, _} -> descriptor end),
-      values: values |> Map.get(class["@id"], []) |> Enum.map(&value_spec(&1, refs))
+      values: values
     }
   end
 
@@ -117,6 +125,13 @@ defmodule Mix.SchemaOrg.Generator do
     end
 
     module_name
+  end
+
+  defp check_unique!(names, prefix) do
+    case names -- Enum.uniq(names) do
+      [] -> :ok
+      [name | _] -> raise "two Schema.org terms would both become #{prefix}#{name}"
+    end
   end
 
   # ── Graph partitioning + polymorphic normalisation (pure) ───────────────────
@@ -214,9 +229,12 @@ defmodule Mix.SchemaOrg.Generator do
   @doc """
   Maps a Schema.org property local name to a snake_case field name, suffixing any
   Elixir keyword with `_` (e.g. `"dateModified"` → `:date_modified`, `"in"` → `:in_`).
+
+  Also names the function of an enumeration value (e.g. `"InStock"` → `:in_stock`).
   """
   def field_name(local) do
-    snake = Macro.underscore(local)
+    # Without the underscore, "FDAcategoryA" would become "fd_acategory_a".
+    snake = local |> String.replace(~r/^FDA(?=[a-z])/, "FDA_") |> Macro.underscore()
     snake = if snake in @reserved, do: snake <> "_", else: snake
     String.to_atom(snake)
   end
@@ -231,21 +249,38 @@ defmodule Mix.SchemaOrg.Generator do
 
   # ── Docs (pure) ─────────────────────────────────────────────────────────────
 
-  defp module_doc(class, props, refs) do
+  defp module_doc(class, mod, props, values, refs) do
     superseded =
       with "Superseded" <> rest <- superseded(class, refs), do: "**Superseded**" <> rest
 
-    join_paragraphs([comment_text(class["rdfs:comment"]), superseded, property_docs(props, refs)])
+    join_paragraphs([
+      comment_text(class["rdfs:comment"]),
+      superseded,
+      value_docs(mod, values),
+      property_docs(props, refs)
+    ])
+  end
+
+  defp value_docs(_mod, []), do: nil
+
+  defp value_docs(mod, values) do
+    # Prefer a value that is still current as the example.
+    example = Enum.find(values, hd(values), &(not (&1.doc =~ "Superseded by")))
+
+    "To use a value of this enumeration, call its function, for example " <>
+      "`SchemaOrg.#{mod}.#{example.name}()`, instead of building the struct."
   end
 
   defp property_docs([], _refs), do: nil
 
   defp property_docs(props, refs) do
+    own = MapSet.new(props, fn {_, prop} -> prop["@id"] end)
+
     "## Properties\n\n" <>
       Enum.map_join(props, "\n", fn {descriptor, prop} ->
         expected = expected_types(prop, refs)
 
-        case superseded(prop, refs) do
+        case superseded(prop, refs, own) do
           nil -> "* `:#{descriptor.func}` - #{expected}"
           note -> "* `:#{descriptor.func}` - #{expected}. #{note}"
         end
@@ -253,12 +288,11 @@ defmodule Mix.SchemaOrg.Generator do
   end
 
   # "`SchemaOrg.Brand`, `SchemaOrg.Organization` or text": modules first, then data types.
-  defp expected_types(prop, refs) do
-    {modules, data_types} =
-      prop["schema:rangeIncludes"]
-      |> normalize_list()
-      |> Enum.sort()
-      |> Enum.split_with(&(&1 in refs.modules))
+  defp expected_types(prop, refs),
+    do: prop["schema:rangeIncludes"] |> normalize_list() |> type_names(refs)
+
+  defp type_names(ids, refs) do
+    {modules, data_types} = ids |> Enum.sort() |> Enum.split_with(&(&1 in refs.modules))
 
     case Enum.map(modules ++ data_types, &type_name(&1, refs)) do
       [] -> "not specified"
@@ -277,21 +311,30 @@ defmodule Mix.SchemaOrg.Generator do
     end
   end
 
-  # "Superseded by ...", or nil if the term is current.
-  defp superseded(node, refs) do
+  # "Superseded by ...", or nil if the term is current. `own` holds the properties of the
+  # type being documented: a replacement can belong to another type only.
+  defp superseded(node, refs, own \\ MapSet.new()) do
     with [id | _] <- normalize_list(node["schema:supersededBy"]) do
-      local = local_name(id)
-
-      replacement =
-        cond do
-          id in refs.modules -> "SchemaOrg.#{module_name(local)}"
-          id in refs.properties -> ":#{field_name(local)}"
-          true -> local
-        end
-
-      "Superseded by `#{replacement}`."
+      "Superseded by #{replacement(id, refs, own)}."
     else
       [] -> nil
+    end
+  end
+
+  defp replacement(id, refs, own) do
+    local = local_name(id)
+
+    case refs do
+      %{enumerations: %{^id => class}} ->
+        "`SchemaOrg.#{class |> local_name() |> module_name()}.#{field_name(local)}/0`"
+
+      %{domains: %{^id => domain}} ->
+        if id in own or domain == [],
+          do: "`:#{field_name(local)}`",
+          else: "`:#{field_name(local)}` of #{type_names(domain, refs)}"
+
+      _ ->
+        if id in refs.modules, do: type_name(id, refs), else: "`#{local}`"
     end
   end
 
@@ -326,6 +369,8 @@ defmodule Mix.SchemaOrg.Generator do
     |> String.replace("](/", "](https://schema.org/")
     |> String.replace("&#x2014;", "—")
     |> String.replace("&quot;", "\"")
+    # Markdown shows indented lines as a code block.
+    |> String.replace(~r/^[ \t]+/m, "")
     |> String.replace(~r/\n{3,}/, "\n\n")
     |> String.trim()
   end
@@ -339,6 +384,9 @@ defmodule Mix.SchemaOrg.Generator do
   which surfaces template/sanitiser bugs immediately instead of writing junk.
   """
   def render_module(template, spec) do
+    if spec.moduledoc =~ ~s("""),
+      do: raise("the docs of SchemaOrg.#{spec.module_name} would end their heredoc early")
+
     rendered =
       EEx.eval_string(template,
         module_name: spec.module_name,

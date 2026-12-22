@@ -3,6 +3,8 @@ defmodule SchemaOrg.MeasurementMethodEnum do
   @moduledoc ~S"""
   Enumeration(s) for use with `measurementMethod`.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MeasurementMethodEnum.example_measurement_method_enum()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalTrialDesign do
   @moduledoc ~S"""
   Design models for medical trials. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalTrialDesign.double_blinded_trial()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

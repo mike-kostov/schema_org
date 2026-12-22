@@ -3,6 +3,8 @@ defmodule SchemaOrg.MedicalStudyStatus do
   @moduledoc ~S"""
   The status of a medical study. Enumerated type.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalStudyStatus.active_not_recruiting()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

@@ -14,6 +14,8 @@ defmodule SchemaOrg.DeliveryMethod do
   * http://purl.org/goodrelations/v1#FederalExpress
   * http://purl.org/goodrelations/v1#UPS
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.DeliveryMethod.locker_delivery()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

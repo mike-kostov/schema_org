@@ -3,6 +3,8 @@ defmodule SchemaOrg.RefundTypeEnumeration do
   @moduledoc ~S"""
   Enumerates several kinds of product return refund types.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.RefundTypeEnumeration.exchange_refund()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

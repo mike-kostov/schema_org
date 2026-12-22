@@ -9,7 +9,7 @@ defmodule SchemaOrg.Nerve do
   * `:alternate_name` - text
   * `:associated_pathophysiology` - text
   * `:body_location` - text
-  * `:branch` - `SchemaOrg.AnatomicalStructure`. Superseded by `:arterial_branch`.
+  * `:branch` - `SchemaOrg.AnatomicalStructure`. Superseded by `:arterial_branch` of `SchemaOrg.Artery`.
   * `:code` - `SchemaOrg.MedicalCode`
   * `:connected_to` - `SchemaOrg.AnatomicalStructure`
   * `:description` - `SchemaOrg.TextObject` or text

@@ -3,6 +3,8 @@ defmodule SchemaOrg.EnergyStarEnergyEfficiencyEnumeration do
   @moduledoc ~S"""
   Used to indicate whether a product is EnergyStar certified.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.EnergyStarEnergyEfficiencyEnumeration.energy_star_certified()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

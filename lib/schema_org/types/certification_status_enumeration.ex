@@ -3,6 +3,8 @@ defmodule SchemaOrg.CertificationStatusEnumeration do
   @moduledoc ~S"""
   Enumerates the different statuses of a Certification (Active and Inactive).
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.CertificationStatusEnumeration.certification_active()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

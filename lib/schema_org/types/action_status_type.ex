@@ -3,6 +3,8 @@ defmodule SchemaOrg.ActionStatusType do
   @moduledoc ~S"""
   The status of an Action.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.ActionStatusType.active_action_status()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

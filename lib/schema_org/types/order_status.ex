@@ -3,6 +3,8 @@ defmodule SchemaOrg.OrderStatus do
   @moduledoc ~S"""
   Enumerated status values for Order.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.OrderStatus.order_cancelled()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

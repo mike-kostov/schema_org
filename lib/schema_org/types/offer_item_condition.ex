@@ -3,6 +3,8 @@ defmodule SchemaOrg.OfferItemCondition do
   @moduledoc ~S"""
   A list of possible conditions for the item.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.OfferItemCondition.damaged_condition()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL

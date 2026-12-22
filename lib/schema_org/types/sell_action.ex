@@ -35,7 +35,7 @@ defmodule SchemaOrg.SellAction do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:url` - URL
-  * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty`.
+  * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty` of `SchemaOrg.Demand` or `SchemaOrg.Offer`.
   """
 
   defstruct [

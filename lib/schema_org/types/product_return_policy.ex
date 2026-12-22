@@ -17,8 +17,8 @@ defmodule SchemaOrg.ProductReturnPolicy do
   * `:name` - text
   * `:owner` - `SchemaOrg.Organization` or `SchemaOrg.Person`
   * `:potential_action` - `SchemaOrg.Action`
-  * `:product_return_days` - integer. Superseded by `:merchant_return_days`.
-  * `:product_return_link` - URL. Superseded by `:merchant_return_link`.
+  * `:product_return_days` - integer. Superseded by `:merchant_return_days` of `SchemaOrg.MerchantReturnPolicy` or `SchemaOrg.MerchantReturnPolicySeasonalOverride`.
+  * `:product_return_link` - URL. Superseded by `:merchant_return_link` of `SchemaOrg.MerchantReturnPolicy`.
   * `:same_as` - URL
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL

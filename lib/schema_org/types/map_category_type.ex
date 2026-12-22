@@ -3,6 +3,8 @@ defmodule SchemaOrg.MapCategoryType do
   @moduledoc ~S"""
   An enumeration of several kinds of Map.
 
+  To use a value of this enumeration, call its function, for example `SchemaOrg.MapCategoryType.parking_map()`, instead of building the struct.
+
   ## Properties
 
   * `:additional_type` - text or URL
