@@ -6,7 +6,8 @@ article's `audio` property.
 ```elixir
 article = %SchemaOrg.Article{
   headline: "Listen: the schema_org story",
-  author: %SchemaOrg.Person{name: "Mike Kostov"},
+  date_published: ~U[2026-06-30 08:00:00Z],
+  author: %SchemaOrg.Person{name: "Mike Kostov", url: "https://example.com/authors/mike"},
   audio: %SchemaOrg.AudioObject{
     name: "The schema_org story",
     content_url: "https://example.com/audio.mp3",
@@ -25,7 +26,12 @@ produces:
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Listen: the schema_org story",
-  "author": { "@type": "Person", "name": "Mike Kostov" },
+  "datePublished": "2026-06-30T08:00:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Mike Kostov",
+    "url": "https://example.com/authors/mike"
+  },
   "audio": {
     "@type": "AudioObject",
     "name": "The schema_org story",

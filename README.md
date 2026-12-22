@@ -58,13 +58,20 @@ both.
 
 ## Guides
 
-Worked, copy-pasteable examples (each verified by `test/examples_test.exs`):
+Examples to copy, with Google's current rules. `test/examples_test.exs` checks the output of
+each one:
 
+- [SEO checklist](https://github.com/mike-kostov/schema_org/blob/main/guides/seo-checklist.md)
+- [Organization and site name](https://github.com/mike-kostov/schema_org/blob/main/guides/organization-and-site-name.md)
 - [E-commerce product page](https://github.com/mike-kostov/schema_org/blob/main/guides/ecommerce-product.md)
+- [Product variants](https://github.com/mike-kostov/schema_org/blob/main/guides/product-variants.md)
+- [Local business](https://github.com/mike-kostov/schema_org/blob/main/guides/local-business.md)
+- [Software app](https://github.com/mike-kostov/schema_org/blob/main/guides/software-app.md)
 - [Blog main page](https://github.com/mike-kostov/schema_org/blob/main/guides/blog-home.md)
 - [Single article](https://github.com/mike-kostov/schema_org/blob/main/guides/blog-article.md)
 - [Article with a video clip](https://github.com/mike-kostov/schema_org/blob/main/guides/article-with-video.md)
 - [Article with an audio clip](https://github.com/mike-kostov/schema_org/blob/main/guides/article-with-audio.md)
+- [Profile page](https://github.com/mike-kostov/schema_org/blob/main/guides/profile-page.md)
 - [Complex landing page (`@graph`)](https://github.com/mike-kostov/schema_org/blob/main/guides/landing-page.md)
 
 ## Embedding in a page

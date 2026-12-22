@@ -1,41 +1,55 @@
 # Complex landing page
 
-A real landing page describes several **independent** things at once — the
-organization behind the site, the site itself, a breadcrumb trail, an FAQ. The
-idiomatic way to express this is a single JSON-LD document with a top-level
-`@graph` array holding each node.
+A landing page describes several things at once: the organization, the site, the page
+itself, a breadcrumb trail and perhaps an FAQ. Pass them as a **list** to `to_json_ld/1` (or
+`to_map/1`), and they become one JSON-LD document with a top-level `@graph`.
 
-Pass a **list** of structs to `to_json_ld/1` (or `to_map/1`) and they are
-wrapped in `@graph` automatically:
+Give a node an `id` to point to it from another node with `SchemaOrg.ref/1`. That way each
+thing is described once:
 
 ```elixir
-nodes = [
-  %SchemaOrg.Organization{
-    name: "Acme Inc.",
-    url: "https://example.com",
-    logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"},
-    same_as: ["https://twitter.com/acme", "https://linkedin.com/company/acme"],
-    contact_point: %SchemaOrg.ContactPoint{
-      telephone: "+1-401-555-1212",
-      contact_type: "customer service"
-    }
-  },
-  %SchemaOrg.WebSite{name: "Acme", url: "https://example.com"},
-  %SchemaOrg.BreadcrumbList{
-    item_list_element: [
-      %SchemaOrg.ListItem{position: 1, name: "Home", item: "https://example.com"},
-      %SchemaOrg.ListItem{position: 2, name: "Pricing", item: "https://example.com/pricing"}
-    ]
-  },
-  %SchemaOrg.FAQPage{
-    main_entity: [
-      %SchemaOrg.Question{
-        name: "Is there a free trial?",
-        accepted_answer: %SchemaOrg.Answer{text: "Yes, 14 days."}
-      }
-    ]
+organization = %SchemaOrg.Organization{
+  id: "https://example.com/#organization",
+  name: "Acme Inc.",
+  url: "https://example.com",
+  logo: "https://example.com/logo.png",
+  same_as: ["https://social.example/@acme", "https://video.example/@acme"],
+  contact_point: %SchemaOrg.ContactPoint{
+    telephone: "+1-401-555-1212",
+    contact_type: "customer service"
   }
-]
+}
+
+site = %SchemaOrg.WebSite{
+  id: "https://example.com/#website",
+  name: "Acme",
+  url: "https://example.com",
+  publisher: SchemaOrg.ref(organization)
+}
+
+breadcrumbs = %{
+  SchemaOrg.breadcrumbs([{"Home", "https://example.com"}, "Pricing"])
+  | id: "https://example.com/pricing#breadcrumbs"
+}
+
+page = %SchemaOrg.WebPage{
+  id: "https://example.com/pricing",
+  name: "Pricing",
+  is_part_of: SchemaOrg.ref(site),
+  breadcrumb: SchemaOrg.ref(breadcrumbs)
+}
+
+faq = %SchemaOrg.FAQPage{
+  is_part_of: SchemaOrg.ref(page),
+  main_entity: [
+    %SchemaOrg.Question{
+      name: "Is there a free trial?",
+      accepted_answer: %SchemaOrg.Answer{text: "Yes, 14 days."}
+    }
+  ]
+}
+
+nodes = [organization, site, page, breadcrumbs, faq]
 
 SchemaOrg.to_json_ld(nodes)
 ```
@@ -48,26 +62,42 @@ produces:
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://example.com/#organization",
       "name": "Acme Inc.",
       "url": "https://example.com",
-      "logo": { "@type": "ImageObject", "url": "https://example.com/logo.png" },
-      "sameAs": ["https://twitter.com/acme", "https://linkedin.com/company/acme"],
+      "logo": "https://example.com/logo.png",
+      "sameAs": ["https://social.example/@acme", "https://video.example/@acme"],
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+1-401-555-1212",
         "contactType": "customer service"
       }
     },
-    { "@type": "WebSite", "name": "Acme", "url": "https://example.com" },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "Acme",
+      "url": "https://example.com",
+      "publisher": { "@id": "https://example.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/pricing",
+      "name": "Pricing",
+      "isPartOf": { "@id": "https://example.com/#website" },
+      "breadcrumb": { "@id": "https://example.com/pricing#breadcrumbs" }
+    },
     {
       "@type": "BreadcrumbList",
+      "@id": "https://example.com/pricing#breadcrumbs",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com" },
-        { "@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://example.com/pricing" }
+        { "@type": "ListItem", "position": 2, "name": "Pricing" }
       ]
     },
     {
       "@type": "FAQPage",
+      "isPartOf": { "@id": "https://example.com/pricing" },
       "mainEntity": [
         {
           "@type": "Question",
@@ -80,10 +110,14 @@ produces:
 }
 ```
 
-The top-level `@context` is emitted once and applies to every node in the
-graph. The nodes here are **inlined**; cross-referencing shared entities by
-`@id` (so the `Article` publisher points at the `Organization` node instead of
-repeating it) is not yet supported — see the README roadmap.
+An `id` must be the same wherever you use it. A common choice is the URL of the page plus a
+`#name`. It does not have to exist as an anchor in the HTML.
+
+> **Google no longer shows FAQ rich results** (since May 2026). `FAQPage` is still valid
+> Schema.org and other consumers may read it, but don't expect a visual result in Google
+> Search. See
+> [Google's changelog](https://developers.google.com/search/updates#removing-faq-rich-result)
+> (checked on 2026-12-22).
 
 ## Embed it in a page
 

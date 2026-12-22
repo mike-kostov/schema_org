@@ -143,19 +143,19 @@ Tasks separated by commas are independent of each other.
 Each guide has a matching exact-output test. Check every Google claim against the live page
 while writing, and add the link and date.
 
-- [ ] **Task 16: Fix the article, video and audio guides.** *Scope: M*
+- [x] **Task 16: Fix the article, video and audio guides.** *Scope: M*
   - *Accept:* `description` is listed as recommended for videos; dates have timezones;
     several authors and key moments are shown.
 
-- [ ] **Task 17: Fix the product, blog-home and landing-page guides.** *Scope: M*
+- [x] **Task 17: Fix the product, blog-home and landing-page guides.** *Scope: M*
   - *Accept:* shipping and returns are shown; both disclaimers are in place; the landing
     page links its nodes with `id`.
 
-- [ ] **Task 18: Write the organization, product-variants and local-business guides.** *Scope: M*
+- [x] **Task 18: Write the organization, product-variants and local-business guides.** *Scope: M*
   - *Accept:* the variants guide links shared policies by `id`; the organization guide
     covers the site name.
 
-- [ ] **Task 19: Write the software-app, profile-page and SEO-checklist guides.** *Scope: M*
+- [x] **Task 19: Write the software-app, profile-page and SEO-checklist guides.** *Scope: M*
   - *Accept:* the checklist has the retired-features table and the AI search note. All six
     new guides are in `mix.exs` and the README.
 

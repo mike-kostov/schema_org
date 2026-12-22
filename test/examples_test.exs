@@ -1,249 +1,51 @@
 defmodule SchemaOrg.ExamplesTest do
+  @moduledoc """
+  Runs the code in `guides/*.md`, so the guides cannot drift from the library.
+
+  The `elixir` blocks of a guide run in order and share their variables. The value of the
+  block before a `json` block must be exactly that JSON.
+  """
   use ExUnit.Case, async: true
 
-  # Verifies the exact JSON-LD shown in the guides under `guides/`. If a guide's
-  # code or expected output changes, update it here too — these assertions are
-  # the contract that keeps the guides from rotting. The struct-building code in
-  # each test is copied verbatim into the matching guide.
+  @guides Path.wildcard("guides/*.md")
 
-  test "guides/ecommerce-product.md — Product with offer, rating, review" do
-    product = %SchemaOrg.Product{
-      name: "Aeron Chair",
-      description: "Ergonomic office chair.",
-      image: "https://example.com/aeron.jpg",
-      sku: "AER-001",
-      brand: %SchemaOrg.Brand{name: "Herman Miller"},
-      offers: %SchemaOrg.Offer{
-        price: 1395.00,
-        price_currency: "USD",
-        availability: "https://schema.org/InStock",
-        url: "https://example.com/aeron"
-      },
-      aggregate_rating: %SchemaOrg.AggregateRating{rating_value: 4.6, review_count: 89},
-      review: %SchemaOrg.Review{
-        author: %SchemaOrg.Person{name: "Jane D."},
-        review_rating: %SchemaOrg.Rating{rating_value: 5, best_rating: 5},
-        review_body: "Best chair I've owned."
-      }
-    }
+  for path <- @guides do
+    test "#{path} shows the exact output of its code" do
+      path = unquote(path)
+      {outputs, binding} = run(path)
 
-    assert SchemaOrg.to_map(product) == %{
-             "@type" => "Product",
-             "name" => "Aeron Chair",
-             "description" => "Ergonomic office chair.",
-             "image" => "https://example.com/aeron.jpg",
-             "sku" => "AER-001",
-             "brand" => %{"@type" => "Brand", "name" => "Herman Miller"},
-             "offers" => %{
-               "@type" => "Offer",
-               "price" => 1395.0,
-               "priceCurrency" => "USD",
-               "availability" => "https://schema.org/InStock",
-               "url" => "https://example.com/aeron"
-             },
-             "aggregateRating" => %{
-               "@type" => "AggregateRating",
-               "ratingValue" => 4.6,
-               "reviewCount" => 89
-             },
-             "review" => %{
-               "@type" => "Review",
-               "author" => %{"@type" => "Person", "name" => "Jane D."},
-               "reviewRating" => %{"@type" => "Rating", "ratingValue" => 5, "bestRating" => 5},
-               "reviewBody" => "Best chair I've owned."
-             }
-           }
+      assert outputs != [], "#{path} has no example with its JSON output"
+
+      for {line, json, value} <- outputs do
+        assert Jason.decode!(value) === Jason.decode!(json),
+               "the JSON at #{path}:#{line} is not the output of the code before it"
+      end
+
+      # The guides use struct literals, which accept any value. The checked constructors
+      # show whether the nested types are what Schema.org expects.
+      for {_name, value} <- binding, node <- List.wrap(value), checkable?(node) do
+        fields = node |> Map.from_struct() |> Map.reject(fn {_field, value} -> value == nil end)
+        assert node.__struct__.new(fields) == node
+      end
+    end
   end
 
-  test "guides/blog-home.md — Blog with publisher Organization" do
-    blog = %SchemaOrg.Blog{
-      name: "The Acme Blog",
-      url: "https://example.com/blog",
-      description: "Engineering notes from the Acme team.",
-      publisher: %SchemaOrg.Organization{
-        name: "Acme Inc.",
-        logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"}
-      }
-    }
+  test "every guide is in the docs and in the README" do
+    extras = Mix.Project.config()[:docs][:extras]
+    readme = File.read!("README.md")
 
-    assert SchemaOrg.to_map(blog) == %{
-             "@type" => "Blog",
-             "name" => "The Acme Blog",
-             "url" => "https://example.com/blog",
-             "description" => "Engineering notes from the Acme team.",
-             "publisher" => %{
-               "@type" => "Organization",
-               "name" => "Acme Inc.",
-               "logo" => %{"@type" => "ImageObject", "url" => "https://example.com/logo.png"}
-             }
-           }
+    assert length(@guides) == 12
+
+    for path <- @guides do
+      assert path in extras
+      assert readme =~ "/blob/main/#{path})"
+    end
   end
 
-  test "guides/blog-article.md — BlogPosting with author and publisher" do
-    article = %SchemaOrg.BlogPosting{
-      headline: "Shipping schema_org",
-      description: "How we built a typed Schema.org library.",
-      image: "https://example.com/cover.jpg",
-      date_published: "2026-06-30",
-      date_modified: "2026-06-30",
-      author: %SchemaOrg.Person{name: "Mike Kostov", url: "https://example.com/mike"},
-      publisher: %SchemaOrg.Organization{
-        name: "Acme Inc.",
-        logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"}
-      }
-    }
-
-    assert SchemaOrg.to_map(article) == %{
-             "@type" => "BlogPosting",
-             "headline" => "Shipping schema_org",
-             "description" => "How we built a typed Schema.org library.",
-             "image" => "https://example.com/cover.jpg",
-             "datePublished" => "2026-06-30",
-             "dateModified" => "2026-06-30",
-             "author" => %{
-               "@type" => "Person",
-               "name" => "Mike Kostov",
-               "url" => "https://example.com/mike"
-             },
-             "publisher" => %{
-               "@type" => "Organization",
-               "name" => "Acme Inc.",
-               "logo" => %{"@type" => "ImageObject", "url" => "https://example.com/logo.png"}
-             }
-           }
-  end
-
-  test "guides/article-with-video.md — Article embedding a VideoObject" do
-    article = %SchemaOrg.Article{
-      headline: "Watch: building schema_org",
-      author: %SchemaOrg.Person{name: "Mike Kostov"},
-      video: %SchemaOrg.VideoObject{
-        name: "Building schema_org",
-        description: "A walkthrough.",
-        thumbnail_url: "https://example.com/thumb.jpg",
-        upload_date: "2026-06-30",
-        content_url: "https://example.com/video.mp4",
-        embed_url: "https://example.com/embed/abc",
-        duration: "PT8M30S"
-      }
-    }
-
-    assert SchemaOrg.to_map(article) == %{
-             "@type" => "Article",
-             "headline" => "Watch: building schema_org",
-             "author" => %{"@type" => "Person", "name" => "Mike Kostov"},
-             "video" => %{
-               "@type" => "VideoObject",
-               "name" => "Building schema_org",
-               "description" => "A walkthrough.",
-               "thumbnailUrl" => "https://example.com/thumb.jpg",
-               "uploadDate" => "2026-06-30",
-               "contentUrl" => "https://example.com/video.mp4",
-               "embedUrl" => "https://example.com/embed/abc",
-               "duration" => "PT8M30S"
-             }
-           }
-  end
-
-  test "guides/article-with-audio.md — Article embedding an AudioObject" do
-    article = %SchemaOrg.Article{
-      headline: "Listen: the schema_org story",
-      author: %SchemaOrg.Person{name: "Mike Kostov"},
-      audio: %SchemaOrg.AudioObject{
-        name: "The schema_org story",
-        content_url: "https://example.com/audio.mp3",
-        encoding_format: "audio/mpeg",
-        duration: "PT22M"
-      }
-    }
-
-    assert SchemaOrg.to_map(article) == %{
-             "@type" => "Article",
-             "headline" => "Listen: the schema_org story",
-             "author" => %{"@type" => "Person", "name" => "Mike Kostov"},
-             "audio" => %{
-               "@type" => "AudioObject",
-               "name" => "The schema_org story",
-               "contentUrl" => "https://example.com/audio.mp3",
-               "encodingFormat" => "audio/mpeg",
-               "duration" => "PT22M"
-             }
-           }
-  end
-
-  test "guides/landing-page.md — multiple nodes under a single @graph" do
-    nodes = [
-      %SchemaOrg.Organization{
-        name: "Acme Inc.",
-        url: "https://example.com",
-        logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"},
-        same_as: ["https://twitter.com/acme", "https://linkedin.com/company/acme"],
-        contact_point: %SchemaOrg.ContactPoint{
-          telephone: "+1-401-555-1212",
-          contact_type: "customer service"
-        }
-      },
-      %SchemaOrg.WebSite{name: "Acme", url: "https://example.com"},
-      %SchemaOrg.BreadcrumbList{
-        item_list_element: [
-          %SchemaOrg.ListItem{position: 1, name: "Home", item: "https://example.com"},
-          %SchemaOrg.ListItem{position: 2, name: "Pricing", item: "https://example.com/pricing"}
-        ]
-      },
-      %SchemaOrg.FAQPage{
-        main_entity: [
-          %SchemaOrg.Question{
-            name: "Is there a free trial?",
-            accepted_answer: %SchemaOrg.Answer{text: "Yes, 14 days."}
-          }
-        ]
-      }
-    ]
-
-    assert SchemaOrg.to_map(nodes) == %{
-             "@graph" => [
-               %{
-                 "@type" => "Organization",
-                 "name" => "Acme Inc.",
-                 "url" => "https://example.com",
-                 "logo" => %{"@type" => "ImageObject", "url" => "https://example.com/logo.png"},
-                 "sameAs" => ["https://twitter.com/acme", "https://linkedin.com/company/acme"],
-                 "contactPoint" => %{
-                   "@type" => "ContactPoint",
-                   "telephone" => "+1-401-555-1212",
-                   "contactType" => "customer service"
-                 }
-               },
-               %{"@type" => "WebSite", "name" => "Acme", "url" => "https://example.com"},
-               %{
-                 "@type" => "BreadcrumbList",
-                 "itemListElement" => [
-                   %{
-                     "@type" => "ListItem",
-                     "position" => 1,
-                     "name" => "Home",
-                     "item" => "https://example.com"
-                   },
-                   %{
-                     "@type" => "ListItem",
-                     "position" => 2,
-                     "name" => "Pricing",
-                     "item" => "https://example.com/pricing"
-                   }
-                 ]
-               },
-               %{
-                 "@type" => "FAQPage",
-                 "mainEntity" => [
-                   %{
-                     "@type" => "Question",
-                     "name" => "Is there a free trial?",
-                     "acceptedAnswer" => %{"@type" => "Answer", "text" => "Yes, 14 days."}
-                   }
-                 ]
-               }
-             ]
-           }
+  test "links between guides lead to existing guides" do
+    for path <- @guides, [_, target] <- Regex.scan(~r/\]\(([\w-]+\.md)[)#]/, File.read!(path)) do
+      assert File.exists?(Path.join("guides", target)), "#{path} links to #{target}"
+    end
   end
 
   test "to_json_ld/1 wraps a list of nodes in @context + @graph and is decodable" do
@@ -261,4 +63,40 @@ defmodule SchemaOrg.ExamplesTest do
              ]
            }
   end
+
+  # Returns `{line, json, value}` for each `json` block, and the guide's variables.
+  defp run(path) do
+    {outputs, _value, binding} =
+      path
+      |> blocks()
+      |> Enum.reduce({[], nil, []}, fn
+        {"elixir", line, code}, {outputs, _value, binding} ->
+          {value, binding} = Code.eval_string(code, binding, file: path, line: line)
+          {outputs, value, binding}
+
+        {"json", line, json}, {outputs, value, binding} ->
+          {[{line, json, value} | outputs], nil, binding}
+
+        {_language, _line, _code}, acc ->
+          acc
+      end)
+
+    {outputs, binding}
+  end
+
+  # The fenced blocks as `{language, first line number, code}`.
+  defp blocks(path) do
+    text = File.read!(path)
+
+    for [{start, _}, {lang_at, lang_length}, {code_at, code_length}] <-
+          Regex.scan(~r/^```(\w+)\n(.*?)^```$/ms, text, return: :index) do
+      line = text |> binary_part(0, start) |> String.split("\n") |> length()
+      {binary_part(text, lang_at, lang_length), line + 1, binary_part(text, code_at, code_length)}
+    end
+  end
+
+  defp checkable?(%module{}),
+    do: Code.ensure_loaded?(module) and function_exported?(module, :new, 1)
+
+  defp checkable?(_value), do: false
 end

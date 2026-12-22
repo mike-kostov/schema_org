@@ -65,11 +65,17 @@ defmodule SchemaOrg.MixProject do
       extras: [
         "README.md",
         "CHANGELOG.md",
+        "guides/seo-checklist.md",
+        "guides/organization-and-site-name.md",
         "guides/ecommerce-product.md",
+        "guides/product-variants.md",
+        "guides/local-business.md",
+        "guides/software-app.md",
         "guides/blog-home.md",
         "guides/blog-article.md",
         "guides/article-with-video.md",
         "guides/article-with-audio.md",
+        "guides/profile-page.md",
         "guides/landing-page.md"
       ],
       groups_for_extras: [Guides: ~r"guides/.*"],

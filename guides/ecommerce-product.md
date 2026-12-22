@@ -1,25 +1,47 @@
-# E-commerce Product page
+# E-commerce product page
 
-Structured data for a product detail page powers Google's **product rich
-results** — price, availability, and the review star rating in search. Build a
-`Product` with a nested `Offer`, `Brand`, `AggregateRating`, and a `Review`:
+Structured data on a product page lets Google show the price, availability, rating, shipping
+and returns in its results. Build a `Product` with a nested `Offer`:
 
 ```elixir
 product = %SchemaOrg.Product{
-  name: "Aeron Chair",
-  description: "Ergonomic office chair.",
-  image: "https://example.com/aeron.jpg",
-  sku: "AER-001",
-  brand: %SchemaOrg.Brand{name: "Herman Miller"},
+  name: "Acme Desk Chair",
+  description: "Ergonomic office chair with adjustable arms.",
+  image: [
+    "https://example.com/chair-16x9.jpg",
+    "https://example.com/chair-4x3.jpg",
+    "https://example.com/chair-1x1.jpg"
+  ],
+  sku: "CHAIR-001",
+  gtin: "0614141000012",
+  brand: %SchemaOrg.Brand{name: "Acme"},
   offers: %SchemaOrg.Offer{
-    price: 1395.00,
+    url: "https://example.com/chair",
+    price: 249.99,
     price_currency: "USD",
-    availability: "https://schema.org/InStock",
-    url: "https://example.com/aeron"
+    price_valid_until: ~D[2027-12-31],
+    availability: SchemaOrg.ItemAvailability.in_stock(),
+    item_condition: SchemaOrg.OfferItemCondition.new_condition(),
+    shipping_details: %SchemaOrg.OfferShippingDetails{
+      shipping_rate: %SchemaOrg.MonetaryAmount{value: 9.99, currency: "USD"},
+      shipping_destination: %SchemaOrg.DefinedRegion{address_country: "US"},
+      delivery_time: %SchemaOrg.ShippingDeliveryTime{
+        handling_time: %SchemaOrg.QuantitativeValue{min_value: 0, max_value: 1, unit_code: "DAY"},
+        transit_time: %SchemaOrg.QuantitativeValue{min_value: 1, max_value: 5, unit_code: "DAY"}
+      }
+    },
+    has_merchant_return_policy: %SchemaOrg.MerchantReturnPolicy{
+      applicable_country: "US",
+      return_policy_category:
+        SchemaOrg.MerchantReturnEnumeration.merchant_return_finite_return_window(),
+      merchant_return_days: 30,
+      return_method: SchemaOrg.ReturnMethodEnumeration.return_by_mail(),
+      return_fees: SchemaOrg.ReturnFeesEnumeration.free_return()
+    }
   },
   aggregate_rating: %SchemaOrg.AggregateRating{rating_value: 4.6, review_count: 89},
   review: %SchemaOrg.Review{
-    author: %SchemaOrg.Person{name: "Jane D."},
+    author: %SchemaOrg.Person{name: "Jane Doe"},
     review_rating: %SchemaOrg.Rating{rating_value: 5, best_rating: 5},
     review_body: "Best chair I've owned."
   }
@@ -34,17 +56,52 @@ produces:
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "Aeron Chair",
-  "description": "Ergonomic office chair.",
-  "image": "https://example.com/aeron.jpg",
-  "sku": "AER-001",
-  "brand": { "@type": "Brand", "name": "Herman Miller" },
+  "name": "Acme Desk Chair",
+  "description": "Ergonomic office chair with adjustable arms.",
+  "image": [
+    "https://example.com/chair-16x9.jpg",
+    "https://example.com/chair-4x3.jpg",
+    "https://example.com/chair-1x1.jpg"
+  ],
+  "sku": "CHAIR-001",
+  "gtin": "0614141000012",
+  "brand": { "@type": "Brand", "name": "Acme" },
   "offers": {
     "@type": "Offer",
-    "price": 1395.0,
+    "url": "https://example.com/chair",
+    "price": 249.99,
     "priceCurrency": "USD",
+    "priceValidUntil": "2027-12-31",
     "availability": "https://schema.org/InStock",
-    "url": "https://example.com/aeron"
+    "itemCondition": "https://schema.org/NewCondition",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": { "@type": "MonetaryAmount", "value": 9.99, "currency": "USD" },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 5,
+          "unitCode": "DAY"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
   },
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -53,16 +110,67 @@ produces:
   },
   "review": {
     "@type": "Review",
-    "author": { "@type": "Person", "name": "Jane D." },
+    "author": { "@type": "Person", "name": "Jane Doe" },
     "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
     "reviewBody": "Best chair I've owned."
   }
 }
 ```
 
-`offers` accepts a single `Offer` or a list (use [`AggregateOffer`](https://schema.org/AggregateOffer)
-or a list of `Offer`s for a price range). `review` likewise takes one `Review`
-or a list.
+## Product snippets and merchant listings
+
+Google has two kinds of product results, with different rules (checked on 2026-12-22):
+
+| | [Merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) | [Product snippet](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) |
+|---|---|---|
+| For | Pages where people can buy the product | Pages where they can't, such as a review |
+| Required | `name`, `image` and `offers` | `name`, and one of `offers`, `review` or `aggregate_rating` |
+| Offer | An `Offer` with a price above zero and a currency | An `Offer` or an `AggregateOffer` |
+
+The example above has everything a merchant listing needs. Also:
+
+- `gtin` is the number under the barcode. It holds digits only.
+- Google may hide the listing once `price_valid_until` has passed. Leave the field out if the
+  price has no end date.
+- Mark up ratings and reviews only if visitors can see them on the page.
+- Put the markup in the HTML that the server sends, not in HTML added later by JavaScript.
+
+If a product comes in several sizes or colours, see [Product variants](product-variants.md).
+
+## Policies for the whole shop
+
+If all products ship and return the same way, describe the policies once, as shown in
+[Organization and site name](organization-and-site-name.md). An offer can then point to them
+by `id`:
+
+```elixir
+offer = %SchemaOrg.Offer{
+  price: 249.99,
+  price_currency: "USD",
+  has_merchant_return_policy: SchemaOrg.ref("https://example.com/#returns"),
+  shipping_details: %SchemaOrg.OfferShippingDetails{
+    has_shipping_service: SchemaOrg.ref("https://example.com/#shipping")
+  }
+}
+
+SchemaOrg.to_json_ld(offer)
+```
+
+produces:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  "price": 249.99,
+  "priceCurrency": "USD",
+  "hasMerchantReturnPolicy": { "@id": "https://example.com/#returns" },
+  "shippingDetails": {
+    "@type": "OfferShippingDetails",
+    "hasShippingService": { "@id": "https://example.com/#shipping" }
+  }
+}
+```
 
 ## Embed it in a page
 

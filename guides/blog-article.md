@@ -1,19 +1,27 @@
 # Single article
 
-An article or blog post is the most common rich result. Use `BlogPosting` (or
-`Article` / `NewsArticle`) with an `author` and a `publisher` carrying its logo.
+Use `BlogPosting`, `NewsArticle` or `Article` for the page of a single post. Google can use
+the markup to show a better title, image and date.
 
 ```elixir
 article = %SchemaOrg.BlogPosting{
   headline: "Shipping schema_org",
   description: "How we built a typed Schema.org library.",
-  image: "https://example.com/cover.jpg",
-  date_published: "2026-06-30",
-  date_modified: "2026-06-30",
-  author: %SchemaOrg.Person{name: "Mike Kostov", url: "https://example.com/mike"},
+  image: [
+    "https://example.com/cover-16x9.jpg",
+    "https://example.com/cover-4x3.jpg",
+    "https://example.com/cover-1x1.jpg"
+  ],
+  date_published: ~U[2026-06-30 08:00:00Z],
+  date_modified: ~U[2026-07-02 09:30:00Z],
+  author: [
+    %SchemaOrg.Person{name: "Mike Kostov", url: "https://example.com/authors/mike"},
+    %SchemaOrg.Person{name: "Jane Doe", same_as: "https://social.example/@jane"}
+  ],
   publisher: %SchemaOrg.Organization{
     name: "Acme Inc.",
-    logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"}
+    url: "https://example.com",
+    logo: "https://example.com/logo.png"
   }
 }
 
@@ -28,25 +36,48 @@ produces:
   "@type": "BlogPosting",
   "headline": "Shipping schema_org",
   "description": "How we built a typed Schema.org library.",
-  "image": "https://example.com/cover.jpg",
-  "datePublished": "2026-06-30",
-  "dateModified": "2026-06-30",
-  "author": {
-    "@type": "Person",
-    "name": "Mike Kostov",
-    "url": "https://example.com/mike"
-  },
+  "image": [
+    "https://example.com/cover-16x9.jpg",
+    "https://example.com/cover-4x3.jpg",
+    "https://example.com/cover-1x1.jpg"
+  ],
+  "datePublished": "2026-06-30T08:00:00Z",
+  "dateModified": "2026-07-02T09:30:00Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Mike Kostov",
+      "url": "https://example.com/authors/mike"
+    },
+    {
+      "@type": "Person",
+      "name": "Jane Doe",
+      "sameAs": "https://social.example/@jane"
+    }
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Acme Inc.",
-    "logo": { "@type": "ImageObject", "url": "https://example.com/logo.png" }
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png"
   }
 }
 ```
 
-Dates are passed through verbatim — use ISO 8601 strings (or
-`Date.to_iso8601/1` / `DateTime.to_iso8601/1`). To attach media to the article,
-see [Article with a video clip](article-with-video.md) and
+## What Google recommends
+
+[Google requires no property](https://developers.google.com/search/docs/appearance/structured-data/article)
+for articles, but recommends these (checked on 2026-12-22):
+
+- **Authors:** one node per author, not `"Mike Kostov and Jane Doe"` in one name. Keep job
+  titles out of `name`, and add a `url` or `same_as` that identifies the person. A good `url`
+  is a [profile page](profile-page.md).
+- **Dates:** include the time zone. A `DateTime`, as above, always has one. In a string,
+  write it out: `"2026-06-30T08:00:00+02:00"`.
+- **Images:** the same picture in 16:9, 4:3 and 1:1, each with at least 50,000 pixels
+  (width × height).
+
+To attach media to the article, see [Article with a video clip](article-with-video.md) and
 [Article with an audio clip](article-with-audio.md).
 
 ## Embed it in a page
