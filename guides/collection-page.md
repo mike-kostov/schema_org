@@ -33,18 +33,17 @@ items =
     }
   end
 
-list = %SchemaOrg.ItemList{
-  id: "https://example.com/chairs#products",
-  item_list_element: items
-}
-
 page = %SchemaOrg.CollectionPage{
   id: "https://example.com/chairs",
   name: "Desk chairs",
   description: "Office chairs for every desk and budget.",
   url: "https://example.com/chairs",
-  breadcrumb: SchemaOrg.ref(trail),
-  main_entity: SchemaOrg.ref(list)
+  breadcrumb: SchemaOrg.ref(trail)
+}
+
+list = %SchemaOrg.ItemList{
+  main_entity_of_page: SchemaOrg.ref(page),
+  item_list_element: items
 }
 
 SchemaOrg.to_json_ld([page, trail, list])
@@ -62,8 +61,7 @@ produces:
       "name": "Desk chairs",
       "description": "Office chairs for every desk and budget.",
       "url": "https://example.com/chairs",
-      "breadcrumb": { "@id": "https://example.com/chairs#breadcrumbs" },
-      "mainEntity": { "@id": "https://example.com/chairs#products" }
+      "breadcrumb": { "@id": "https://example.com/chairs#breadcrumbs" }
     },
     {
       "@type": "BreadcrumbList",
@@ -75,7 +73,7 @@ produces:
     },
     {
       "@type": "ItemList",
-      "@id": "https://example.com/chairs#products",
+      "mainEntityOfPage": { "@id": "https://example.com/chairs" },
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -121,11 +119,15 @@ produces:
 }
 ```
 
+Link the list to the page with `main_entity_of_page`, as above. Don't point from the page to
+the list with `main_entity`: Google's Rich Results Test then no longer finds the carousel
+described below (tested on 2026-12-22).
+
 ## What Google does with it
 
 **Mark up your product pages first.** Google shows product results only for
-[pages about a single product](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing),
-and recommends marking those up instead of lists. See
+[pages about a single product or its variants](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing),
+and recommends marking those up instead of lists (checked on 2026-12-22). See
 [E-commerce product page](ecommerce-product.md).
 
 A list can appear as a
@@ -134,19 +136,23 @@ A list can appear as a
 
 - **Where:** for products, in the European Economic Area and South Africa. For product
   searches in countries of its Comparison Shopping Services (CSS) program, Google asks you to
-  start with that program.
+  start with that program. Businesses in South Africa fill in a form, which the page above
+  links to.
 - **Required:** at least three items, each with a `position` and with an `item` that has a
   `name`, `image` and `url`. A list of links alone isn't enough.
 - **Recommended:** `offers` with the price, and `aggregate_rating`. For a product with several
-  prices, use an `AggregateOffer` with `low_price`, `high_price` and `price_currency`.
+  prices, use an `AggregateOffer` with `low_price`, `high_price` and `price_currency`. Do this
+  only in the list: on the product's own page, use [Product variants](product-variants.md).
 - **Links:** each `url` leads to the item's own page on your domain and appears only once.
 - **Several pages:** list all items that are on the page. Each page of a long
   category gets its own `ItemList`. With infinite scroll, list the items that load first.
 
-The items can also be events or local businesses. For those, the carousel covers other
-countries and searches.
+The items can also be events, in the same countries, or local businesses, in the European
+Economic Area and Türkiye.
 
-Google can show the breadcrumb trail for any page, and needs none of the above for it.
+The breadcrumb trail needs none of this. Google can show
+[breadcrumbs](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+for any page, in desktop results (checked on 2026-12-22).
 
 ## Embed it in a page
 

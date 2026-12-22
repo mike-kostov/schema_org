@@ -187,14 +187,16 @@ produces:
 - Don't give the sale price a `price_type`, not even `sale_price()`. Google takes the price
   without a type as the current one.
 - Give both the start and the end of the sale, with the time and time zone.
-- When the sale ends, remove the `price_specification` and put the regular price back in
-  `price`.
+
+When the sale ends, put the regular price back in `price`, and remove the `price_specification`
+and the sale's dates. Google may hide a listing whose `price_valid_until` has passed.
 
 ## Unit prices
 
-For products sold by volume, length or weight, you can also give the price per unit. Google
-calls this particularly important in the EU, Australia and New Zealand. Here a 200 ml bottle
-costs €18, which is €9 per 100 ml:
+For products sold by volume, length or weight, you can also give the price per unit.
+[Google calls this particularly important](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#unit-pricing-example)
+in the EU, Australia and New Zealand (checked on 2026-12-22). Here a 200 ml bottle costs €18,
+which is €9 per 100 ml:
 
 ```elixir
 bottle = %SchemaOrg.Offer{
@@ -234,7 +236,8 @@ produces:
 
 - `price` is what the customer pays for the whole bottle, not the price per 100 ml.
 - `value` is the amount in the bottle, and `value_reference` the amount to compare by.
-- Put the price only in the `price_specification`, not in the offer.
+- Put the price only in the `price_specification`. If the offer also has a `price`, Google
+  ignores the `price_specification`.
 
 ## Policies for the whole shop
 

@@ -5,7 +5,7 @@ or one of its subtypes, such as `MusicEvent`, `TheaterEvent` or `EducationEvent`
 
 ```elixir
 concert = %SchemaOrg.MusicEvent{
-  name: "Acme Trio: Jazz in the Park",
+  name: "Jazz in the Park",
   description: "The Acme Trio plays two sets of jazz standards on the open-air stage.",
   url: "https://example.com/events/jazz-in-the-park-2027-06-12",
   image: [
@@ -57,7 +57,7 @@ produces:
 {
   "@context": "https://schema.org",
   "@type": "MusicEvent",
-  "name": "Acme Trio: Jazz in the Park",
+  "name": "Jazz in the Park",
   "description": "The Acme Trio plays two sets of jazz standards on the open-air stage.",
   "url": "https://example.com/events/jazz-in-the-park-2027-06-12",
   "image": [
@@ -111,22 +111,30 @@ produces:
 - **Required:** `name`, `start_date` and a `location` with an `address`.
 - **One page per event.** Each event needs its own URL, with the markup on that page. If a
   show plays on several days with separate tickets, each day is an event.
-- **The name** is the title of the event, without the venue, price or a promotion.
+- **The name** is the title of the event, without the venue, performers, price or a
+  promotion. Those have their own fields.
 - **Tickets:** one `Offer` per kind of ticket, with the price including fees. For a free event,
   set `price: 0`. `valid_from` is the moment the sale starts.
-- **Leave out what doesn't apply,** such as `performer` for a workshop.
-- **Not eligible:** online-only events, events only for members or invited guests, and
-  offers that aren't events, such as opening hours or discounts.
+- **Not eligible:** online-only events, events only for members or invited guests, school events
+  where the participants and audience are mainly children, and things that aren't events, such
+  as opening hours or discounts.
+
+The other fields are optional. Leave out what doesn't apply, such as `performer` for a workshop.
 
 ## Where Google shows events
 
-Google's event search isn't available everywhere. It covers Australia, Brazil, Canada, Germany,
-India, Latin America, Spain, the United Kingdom and the United States. The markup is
-valid in other countries too, but don't expect this result there.
+Google's event search
+[isn't available everywhere](https://developers.google.com/search/docs/appearance/structured-data/event#region-availability)
+(checked on 2026-12-22). It covers Australia, Brazil, Canada, Germany, India, Latin America,
+Spain, the United Kingdom and the United States, each in one language, such as English in Canada
+and India. The markup is valid in other countries too, but don't expect this result there.
 
 In the European Economic Area and South Africa, a page that lists at least three events can
-appear as a carousel. [Collection page](collection-page.md) shows how to build the
-list: use an `Event` with a `name`, `image` and `url` as the `item`.
+appear as a
+[carousel, which is in beta](https://developers.google.com/search/docs/appearance/structured-data/carousels-beta)
+(checked on 2026-12-22). Google asks you to fill in an interest form first; the page has the
+links. [Collection page](collection-page.md) shows how to build the list: use an `Event` with a
+`name`, `image` and `url` as the `item`.
 
 ## Dates and time zones
 

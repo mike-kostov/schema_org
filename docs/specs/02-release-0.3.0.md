@@ -231,7 +231,7 @@ the date they were checked.
 |---|---|
 | `organization-and-site-name` | Home-page markup: `WebSite` for the site name, `Organization` or `OnlineStore` with shop-wide return and shipping policies |
 | `product-variants` | `ProductGroup` with shared policies linked by `id` |
-| `collection-page` | Category pages: `ItemList` of products, for Google's carousel beta in the EEA |
+| `collection-page` | Category pages: `ItemList` of products, for Google's carousel beta in the EEA and South Africa |
 | `local-business` | Address, opening hours, most specific subtype |
 | `event` | Tickets, time zones, cancelled and moved events |
 | `software-app` | Common for Phoenix products; needs a price and a rating or review |
