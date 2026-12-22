@@ -55,7 +55,7 @@ Tasks separated by commas are independent of each other.
   - *Accept:* regenerating produces no diff; the existing tests pass against the new module.
   - *Files:* the Mix task, `generator.ex`, `build_types_test.exs`
 
-- [ ] **Task 4: Add the file header and stale-file removal.** *Scope: S, plus output*
+- [x] **Task 4: Add the file header and stale-file removal.** *Scope: S, plus output*
   - Must come before Task 5: today's files have no header, so the task cannot yet
     recognise the ones it should delete.
   - *Accept:* every type file has the header. In a temporary directory, a stale generated

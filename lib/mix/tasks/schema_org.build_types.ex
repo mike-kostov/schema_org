@@ -64,6 +64,20 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypes do
       File.write!(Path.join(out, mod.filename), source)
     end)
 
+    delete_stale(out, MapSet.new(modules, & &1.filename))
+
     Mix.shell().info("Generated #{length(modules)} type modules into #{out}/")
+  end
+
+  # Removes files from earlier runs whose class is no longer generated. Files without the
+  # generated header are left alone.
+  defp delete_stale(out, current) do
+    for filename <- File.ls!(out),
+        Path.extname(filename) == ".ex",
+        filename not in current,
+        path = Path.join(out, filename),
+        Generator.generated?(File.read!(path)) do
+      File.rm!(path)
+    end
   end
 end
