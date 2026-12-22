@@ -68,7 +68,7 @@ Tasks separated by commas are independent of each other.
     `@type` contains a colon.
   - *Files:* `generator.ex`, tests
 
-- [ ] **Task 6: Update to v30.1.** *Scope: S, plus output*
+- [x] **Task 6: Update to v30.1.** *Scope: S, plus output*
   - Replace the graph and add `vocabulary_version/0`. Replace "1000+" with "900+".
   - *Accept:* 922 modules; the diff shows only added types, added properties and changed
     descriptions.

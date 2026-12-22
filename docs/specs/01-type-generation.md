@@ -24,7 +24,7 @@ Elixir API for building SEO structured data. The deliverable is:
 - A **maintainer-only** Mix task `mix schema_org.build_types` that ingests the
   vendored `priv/schemaorg-current-https.jsonld` graph and writes one Elixir
   module per Schema.org Class into `lib/schema_org/types/`.
-- **1000+ generated struct modules** (`SchemaOrg.Product`, `SchemaOrg.Offer`, …),
+- **900+ generated struct modules** (`SchemaOrg.Product`, `SchemaOrg.Offer`, …),
   each a plain struct with one field per valid property plus a `new/0`
   constructor. Built with struct literals (see ADR-002).
 - A hand-written runtime serialiser `SchemaOrg.to_json_ld/1` that turns any such
@@ -51,7 +51,7 @@ helpers. These are candidate follow-up specs.
 
 ## Non-Negotiable Constraints
 
-1. **No compile-time spec parsing.** The 5MB graph is read only when the
+1. **No compile-time spec parsing.** The 1.5 MB graph is read only when the
    maintainer runs the build task. The library's own compilation must not touch
    it (no `@external_resource`, no parsing macros).
 2. **Generated files are committed artifacts**, not build output — they ship in

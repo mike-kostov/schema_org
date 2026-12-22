@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Schema.org 30.1: 6 new types, including `SchemaOrg.DigitalProductPassport`, and 17 new
+  properties.
+- `SchemaOrg.vocabulary_version/0` returns the Schema.org release the types come from.
+
 ### Changed
 
 - **Breaking:** only Elixir 1.20.5 or later is supported. On older versions Mix prints a

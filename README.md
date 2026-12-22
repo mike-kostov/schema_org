@@ -4,7 +4,7 @@ A strictly-typed builder for generating SEO [Schema.org](https://schema.org)
 JSON-LD in Elixir and Phoenix applications.
 
 You should not have to memorise the Schema.org vocabulary. This library ships
-**1000+ generated struct modules** (`SchemaOrg.Product`, `SchemaOrg.Offer`, …),
+**900+ generated struct modules** (`SchemaOrg.Product`, `SchemaOrg.Offer`, …),
 one per Schema.org Class. Build a graph with ordinary struct literals — your
 editor auto-completes the valid fields and the compiler rejects the rest — then
 serialise it with `to_json_ld/1`.
@@ -90,7 +90,7 @@ Two layers, one hand-written and one generated:
 - **Runtime API** (`lib/schema_org.ex`, `lib/schema_org/thing.ex`) — hand-written.
   `SchemaOrg.to_json_ld/1` serialises any generated struct (recursively) into a
   `@context`/`@type`-annotated JSON-LD map and encodes it with Jason.
-- **Generated types** (`lib/schema_org/types/`) — 1000+ files, one per Schema.org
+- **Generated types** (`lib/schema_org/types/`) — 900+ files, one per Schema.org
   Class. Each is a plain struct (every valid property, direct and inherited, is a
   field) plus a `new/0` constructor. Build values with struct literals; a field
   is untyped, so it accepts Schema.org's loose value model directly (a scalar or
@@ -145,7 +145,7 @@ The vocabulary is a **graph of Types (Classes) and Properties**:
 - Types form an inheritance tree (`subClassOf`): every type ultimately descends
   from `Thing`, so every type has `name`, `description`, `url`, and so on.
 
-Writing this JSON by hand is error-prone — there are ~800 types and ~1500
+Writing this JSON by hand is error-prone — there are 900+ types and ~1500
 properties, and putting a property on the wrong type produces silently-invalid
 markup. This library turns that graph into typed Elixir so the compiler and your
 editor catch mistakes before a crawler ever sees them.

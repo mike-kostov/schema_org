@@ -42,7 +42,7 @@ defmodule SchemaOrg.MixProject do
 
   defp description do
     "Strictly-typed builder for generating SEO Schema.org JSON-LD in Elixir and " <>
-      "Phoenix applications. 1000+ generated struct modules — build with struct " <>
+      "Phoenix applications. 900+ generated struct modules — build with struct " <>
       "literals for first-class editor auto-complete and compile-time field checks."
   end
 

@@ -3,7 +3,7 @@
 A strictly-typed builder for generating SEO Schema.org JSON-LD in
 Elixir and Phoenix applications. Two layers:
 
-- **Generated types** (`lib/schema_org/types/`) — 1000+ struct modules, one per
+- **Generated types** (`lib/schema_org/types/`) — 900+ struct modules, one per
   Schema.org Class. Each is a plain struct (one field per valid property, direct
   and inherited) plus `new/0`; build with struct literals. Produced by a
   code-generation Mix task; **never hand-edited**. Per ADR-002 there are no
@@ -46,7 +46,7 @@ Structured engineering workflows live in `.agents/skills/`. Reference the releva
 
 - Use the `mix precommit` alias when you are done with all changes and fix any pending issues.
 - **The files in `lib/schema_org/types/` are generated.** Never hand-edit them. To change their shape, edit the EEx template (`priv/templates/type.ex.eex`) or the generator (`lib/mix/schema_org/generator.ex`) and re-run `mix schema_org.build_types`.
-- **No compile-time parsing of the source graph.** The ~5MB `priv/schemaorg-current-https.jsonld` is read only by the maintainer-only build task — never inside a macro, `@external_resource`, or module attribute that executes at the library's compile time.
+- **No compile-time parsing of the source graph.** The 1.5 MB `priv/schemaorg-current-https.jsonld` is read only by the maintainer-only build task — never inside a macro, `@external_resource`, or module attribute that executes at the library's compile time.
 - Use the already-included `:jason` library for all JSON encoding/decoding. Do not add another JSON library.
 - **Never write a date or timestamp into any file without first checking the real current time** using the available tool. Do not assume or guess the date — clocks are cheap, wrong dates in committed files are permanent.
 - Keep the runtime layer dependency-light: the only runtime dependency is `:jason`. `:ex_doc` is dev-only.

@@ -27,6 +27,7 @@ defmodule SchemaOrg.LocationFeatureSpecification do
     :valid_from,
     :valid_through,
     :value,
+    :value_group,
     :value_reference
   ]
 
@@ -55,6 +56,7 @@ defmodule SchemaOrg.LocationFeatureSpecification do
     valid_from: "validFrom",
     valid_through: "validThrough",
     value: "value",
+    value_group: "valueGroup",
     value_reference: "valueReference"
   }
 

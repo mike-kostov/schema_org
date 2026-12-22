@@ -24,6 +24,7 @@ defmodule SchemaOrg.PropertyValue do
     :unit_text,
     :url,
     :value,
+    :value_group,
     :value_reference
   ]
 
@@ -49,6 +50,7 @@ defmodule SchemaOrg.PropertyValue do
     unit_text: "unitText",
     url: "url",
     value: "value",
+    value_group: "valueGroup",
     value_reference: "valueReference"
   }
 

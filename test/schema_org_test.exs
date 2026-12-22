@@ -7,6 +7,12 @@ defmodule SchemaOrgTest do
   # lib/schema_org/types/, produced by `mix schema_org.build_types`.
   # Building is via struct literals (ADR-002), not pipe setters.
 
+  test "vocabulary_version/0 names the Schema.org release the types come from" do
+    assert SchemaOrg.vocabulary_version() == "30.1"
+    # Introduced in 30.1
+    assert SchemaOrg.schema_struct?(SchemaOrg.DigitalProductPassport)
+  end
+
   test "schema_struct?/1 recognises generated modules" do
     assert SchemaOrg.schema_struct?(Product)
     assert SchemaOrg.schema_struct?(Offer)

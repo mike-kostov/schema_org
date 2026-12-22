@@ -42,6 +42,18 @@ defmodule SchemaOrg do
 
   @context "https://schema.org"
 
+  # The release of priv/schemaorg-current-https.jsonld. Update both together.
+  @vocabulary_version "30.1"
+
+  @doc """
+  The Schema.org release the generated types come from.
+
+      iex> SchemaOrg.vocabulary_version()
+      "30.1"
+  """
+  @spec vocabulary_version() :: String.t()
+  def vocabulary_version, do: @vocabulary_version
+
   @doc """
   Serialises a generated SchemaOrg struct (or a list of them) into a JSON-LD string.
 

@@ -23,6 +23,8 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypes do
 
       curl -L https://schema.org/version/latest/schemaorg-current-https.jsonld \\
         -o priv/schemaorg-current-https.jsonld
+
+  Then set `@vocabulary_version` in `lib/schema_org.ex` to the release you downloaded.
   """
 
   use Mix.Task
