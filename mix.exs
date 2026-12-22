@@ -78,9 +78,8 @@ defmodule SchemaOrg.MixProject do
         "guides/profile-page.md",
         "guides/landing-page.md"
       ],
-      # The maintainer-only build task is not in the package.
-      filter_modules: ~r/^Elixir\.SchemaOrg/,
-      skip_code_autolink_to: ["mix schema_org.build_types"],
+      # The generator is not in the package.
+      filter_modules: fn module, _metadata -> module != Mix.SchemaOrg.Generator end,
       groups_for_extras: [Guides: ~r"guides/.*"],
       source_ref: "v#{@version}"
     ]
