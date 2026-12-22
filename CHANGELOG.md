@@ -26,10 +26,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   vocabularies (such as `SchemaOrg.TypeuneceOffer`), and 17 for data types (such as
   `SchemaOrg.Text` and `SchemaOrg.Date`). None had any fields. Use the Schema.org class
   instead of a foreign one, and a plain string, number or date instead of a data type.
+- **Breaking:** `to_map/1` and `to_json_ld/1` drop `nil` items from lists. They used to
+  become `null` in the JSON.
 - `:logger` is no longer listed as a required application. The library never used it.
 
 ### Fixed
 
+- Structs inside plain maps are serialised. They used to crash.
+- `URI` and `Duration` values are serialised as strings. They used to crash.
+- Passing a struct that is not a Schema.org type, such as a date, raises an
+  `ArgumentError` that says so.
 - Relative links in the type docs now point to schema.org. Line breaks and HTML entities
   show correctly, and indented text no longer appears as code.
 

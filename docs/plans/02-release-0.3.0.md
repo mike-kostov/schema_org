@@ -86,7 +86,7 @@ Tasks separated by commas are independent of each other.
 
 ## Phase 3: Nodes and serialiser
 
-- [ ] **Task 8: Fix the serialiser gaps.** *Scope: S*
+- [x] **Task 8: Fix the serialiser gaps.** *Scope: S*
   - Spec section 5: structs inside plain maps, `URI`, `Duration`, `nil` in lists, and the
     clear error.
   - *Files:* `lib/schema_org.ex`, `test/schema_org_test.exs`

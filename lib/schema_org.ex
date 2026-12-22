@@ -60,6 +60,9 @@ defmodule SchemaOrg do
   Adds the top-level `@context`, recurses into nested structs, drops unset
   (`nil`) properties, and re-keys each field to its Schema.org camelCase name.
   A list of structs is wrapped in a top-level `@graph` array.
+
+  A property value can be a struct, a plain map, a string, a number, a boolean, a date or
+  time, a `URI`, a `Duration`, or a list of these. `nil` items in lists are dropped.
   """
   @spec to_json_ld(struct() | [struct()]) :: String.t()
   def to_json_ld(thing) do
@@ -100,29 +103,36 @@ defmodule SchemaOrg do
   """
   @spec to_map(struct() | [struct()]) :: map()
   def to_map(nodes) when is_list(nodes) do
-    %{"@graph" => Enum.map(nodes, &to_map/1)}
+    %{"@graph" => for(node <- nodes, node != nil, do: to_map(node))}
   end
 
+  # No clause for other values: without one, the compiler warns about calls such as
+  # `to_map(nil)`.
   def to_map(%mod{} = thing) do
-    meta = mod.__schema_org__()
+    if not schema_struct?(mod) do
+      raise ArgumentError,
+            "expected a SchemaOrg type such as %SchemaOrg.Product{}, got: #{inspect(thing)}"
+    end
 
-    thing
-    |> Map.from_struct()
-    |> Enum.reduce(%{"@type" => meta.type}, fn
-      {_field, nil}, acc ->
-        acc
+    %{type: type, json_keys: json_keys} = mod.__schema_org__()
 
-      {field, value}, acc ->
-        Map.put(acc, Map.fetch!(meta.json_keys, field), encode_value(value))
-    end)
+    for {field, value} <- Map.from_struct(thing),
+        value != nil,
+        into: %{"@type" => type},
+        do: {Map.fetch!(json_keys, field), encode_value(value)}
   end
 
-  # Recurse into nested SchemaOrg structs and lists; pass scalars through.
-  defp encode_value(list) when is_list(list), do: Enum.map(list, &encode_value/1)
+  defp encode_value(list) when is_list(list),
+    do: for(value <- list, value != nil, do: encode_value(value))
 
-  defp encode_value(%mod{} = value) do
-    if schema_struct?(mod), do: to_map(value), else: value
-  end
+  defp encode_value(%URI{} = uri), do: URI.to_string(uri)
+  defp encode_value(%Duration{} = duration), do: Duration.to_iso8601(duration)
+
+  # Other structs, such as dates, are left to Jason.
+  defp encode_value(%mod{} = value), do: if(schema_struct?(mod), do: to_map(value), else: value)
+
+  defp encode_value(%{} = map),
+    do: Map.new(map, fn {key, value} -> {key, encode_value(value)} end)
 
   defp encode_value(value), do: value
 

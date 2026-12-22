@@ -115,4 +115,57 @@ defmodule SchemaOrgTest do
     # ... yet the value still round-trips when parsed as JSON
     assert Jason.decode!(inner)["name"] == "</script><script>alert(1)</script>"
   end
+
+  describe "to_map/1 values" do
+    test "converts structs inside plain maps, at any depth" do
+      product = %Product{
+        offers: %{"@type" => "Offer", "seller" => %{"brand" => [%Brand{name: "Acme"}]}}
+      }
+
+      assert SchemaOrg.to_map(product)["offers"] == %{
+               "@type" => "Offer",
+               "seller" => %{"brand" => [%{"@type" => "Brand", "name" => "Acme"}]}
+             }
+    end
+
+    test "encodes URI and Duration as strings" do
+      video = %SchemaOrg.VideoObject{
+        url: URI.parse("https://example.com/v?t=1"),
+        duration: Duration.new!(minute: 1, second: 30)
+      }
+
+      assert SchemaOrg.to_map(video) == %{
+               "@type" => "VideoObject",
+               "url" => "https://example.com/v?t=1",
+               "duration" => "PT1M30S"
+             }
+    end
+
+    test "leaves dates to Jason" do
+      article = %SchemaOrg.Article{
+        date_published: ~D[2026-12-22],
+        date_modified: ~U[2026-12-22 10:00:00Z]
+      }
+
+      assert %{"datePublished" => "2026-12-22", "dateModified" => "2026-12-22T10:00:00Z"} =
+               article |> SchemaOrg.to_json_ld() |> Jason.decode!()
+    end
+
+    test "drops nil from lists but keeps false" do
+      assert SchemaOrg.to_map(%Product{offers: [nil, %Offer{price: 1}, nil]})["offers"] ==
+               [%{"@type" => "Offer", "price" => 1}]
+
+      assert SchemaOrg.to_map(%Product{name: [false, nil]})["name"] == [false]
+      assert SchemaOrg.to_map([nil, %Brand{name: "Acme"}])["@graph"] |> length() == 1
+    end
+
+    test "raises a clear error for a struct that is not a SchemaOrg type" do
+      for call <- [&SchemaOrg.to_map/1, &SchemaOrg.to_json_ld/1, &SchemaOrg.to_script_tag/1],
+          value <- [~D[2026-12-22], [~D[2026-12-22]]] do
+        assert_raise ArgumentError,
+                     "expected a SchemaOrg type such as %SchemaOrg.Product{}, got: ~D[2026-12-22]",
+                     fn -> call.(value) end
+      end
+    end
+  end
 end
