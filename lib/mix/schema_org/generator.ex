@@ -11,11 +11,17 @@ defmodule Mix.SchemaOrg.Generator do
   # Elixir keywords that cannot be used as bare function/field names.
   @reserved ~w(after and catch cond do else end false fn import in nil not or rescue true when with)
 
+  # Hand-written modules in the `SchemaOrg` namespace, which no class may replace.
+  @hand_written ~w(Checker HTML MultiType)
+
   # ── Graph → list of module specs (pure) ────────────────────────────────────
 
   @doc """
   Turns a decoded JSON-LD graph into a sorted list of module specs, each ready to
   render: `%{module_name, schema_type, moduledoc, filename, properties}`.
+
+  Skips classes of other vocabularies, which the graph lists only as equivalents, and data
+  types without properties (`Text`, `Date`, ...), whose values are plain Elixir terms.
   """
   def build_modules(graph) do
     {classes, properties} = partition_graph(graph)
@@ -23,11 +29,14 @@ defmodule Mix.SchemaOrg.Generator do
     parents = parent_map(classes)
     prop_index = Map.new(properties, &{&1["@id"], &1})
 
+    data_types = data_type_ids(classes, parents)
+
     classes
+    |> Enum.filter(&String.starts_with?(&1["@id"], "schema:"))
     |> Enum.sort_by(& &1["@id"])
     |> Enum.map(fn class ->
       local = local_name(class["@id"])
-      mod = module_name(local)
+      mod = local |> module_name() |> check_available!()
 
       props =
         class["@id"]
@@ -45,6 +54,30 @@ defmodule Mix.SchemaOrg.Generator do
         properties: props
       }
     end)
+    |> Enum.reject(&(&1.properties == [] and "schema:#{&1.schema_type}" in data_types))
+  end
+
+  # A data type is an instance of `schema:DataType`, or a descendant of one.
+  defp data_type_ids(classes, parents) do
+    roots =
+      for class <- classes,
+          "schema:DataType" in [class["@id"] | normalize_list(class["@type"])],
+          into: MapSet.new(),
+          do: class["@id"]
+
+    for class <- classes,
+        id = class["@id"],
+        id in roots or not MapSet.disjoint?(ancestors(id, parents), roots),
+        into: MapSet.new(),
+        do: id
+  end
+
+  defp check_available!(module_name) do
+    if module_name in @hand_written do
+      raise "the class #{module_name} would replace the hand-written module SchemaOrg.#{module_name}"
+    end
+
+    module_name
   end
 
   # ── Graph partitioning + polymorphic normalisation (pure) ───────────────────

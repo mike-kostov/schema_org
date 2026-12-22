@@ -62,7 +62,7 @@ Tasks separated by commas are independent of each other.
     file is deleted and a hand-written file is left alone.
   - *Files:* template, Mix task, tests
 
-- [ ] **Task 5: Generate only real Schema.org types.** *Scope: S, plus output*
+- [x] **Task 5: Generate only real Schema.org types.** *Scope: S, plus output*
   - Drop foreign classes and empty data types (keep `PronounceableText`); raise on name clashes.
   - *Accept:* 94 files are deleted and the remaining types are otherwise unchanged. No
     `@type` contains a colon.

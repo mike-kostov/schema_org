@@ -75,6 +75,55 @@ defmodule Mix.SchemaOrg.GeneratorTest do
     end
   end
 
+  describe "build_modules/1 — which classes become modules" do
+    defp class(id, attrs \\ %{}), do: Map.merge(%{"@id" => id, "@type" => "rdfs:Class"}, attrs)
+
+    defp property(id, domain),
+      do: %{
+        "@id" => id,
+        "@type" => "rdf:Property",
+        "schema:domainIncludes" => %{"@id" => domain}
+      }
+
+    defp module_names(nodes),
+      do: Enum.map(Generator.build_modules(%{"@graph" => nodes}), & &1.module_name)
+
+    test "classes of other vocabularies are skipped" do
+      assert module_names([class("schema:Offer"), class("unece:Offer")]) == ["Offer"]
+    end
+
+    test "data types without properties are skipped, including subclasses" do
+      nodes = [
+        class("schema:DataType"),
+        class("schema:Text", %{"@type" => ["schema:DataType", "rdfs:Class"]}),
+        class("schema:URL", %{"rdfs:subClassOf" => %{"@id" => "schema:Text"}}),
+        class("schema:Thing")
+      ]
+
+      assert module_names(nodes) == ["Thing"]
+    end
+
+    test "a data type with properties is kept" do
+      nodes = [
+        class("schema:Text", %{"@type" => ["schema:DataType", "rdfs:Class"]}),
+        class("schema:PronounceableText", %{"rdfs:subClassOf" => %{"@id" => "schema:Text"}}),
+        property("schema:phoneticText", "schema:PronounceableText")
+      ]
+
+      assert module_names(nodes) == ["PronounceableText"]
+    end
+
+    test "a class without properties that is not a data type is kept" do
+      assert module_names([class("schema:Thing")]) == ["Thing"]
+    end
+
+    test "raises when a class would replace a hand-written module" do
+      assert_raise RuntimeError, ~r/SchemaOrg.HTML/, fn ->
+        module_names([class("schema:HTML")])
+      end
+    end
+  end
+
   describe "property → class mapping" do
     setup do
       {classes, properties} = Generator.partition_graph(@graph)
