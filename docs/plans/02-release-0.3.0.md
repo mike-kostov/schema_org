@@ -102,7 +102,7 @@ Tasks separated by commas are independent of each other.
     the documented JSON; an unknown key raises.
   - *Files:* template, `lib/schema_org.ex`, tests
 
-- [ ] **Task 11: Add `multi_type/1`.** *Scope: S*
+- [x] **Task 11: Add `multi_type/1`.** *Scope: S*
   - *Accept:* the spec example and `["Car", "Product"]` serialise correctly; it works
     nested and in lists; conflicting values raise.
   - *Files:* `lib/schema_org/multi_type.ex`, `lib/schema_org.ex`, tests

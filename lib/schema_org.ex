@@ -43,6 +43,11 @@ defmodule SchemaOrg do
 
       SchemaOrg.to_json_ld([org, site])
 
+  ## Nodes with several types
+
+  `multi_type/1` combines structs into one node, for example a hotel room that is also a
+  product: `"@type": ["HotelRoom", "Product"]`.
+
   ## Action inputs and outputs
 
   The `:inputs` and `:outputs` fields of every type hold Schema.org's
@@ -62,6 +67,8 @@ defmodule SchemaOrg do
   tag. In Phoenix, `SchemaOrg.HTML.json_ld/1` is a function component wrapping it
   (compiled only when `:phoenix_live_view` is available).
   """
+
+  alias SchemaOrg.MultiType
 
   @context "https://schema.org"
 
@@ -129,6 +136,18 @@ defmodule SchemaOrg do
     %{"@graph" => for(node <- nodes, node != nil, do: to_map(node))}
   end
 
+  def to_map(%MultiType{parts: []}),
+    do: raise(ArgumentError, "a multi-type node needs at least one part")
+
+  def to_map(%MultiType{parts: parts}) do
+    parts
+    |> Enum.map(fn part ->
+      check_schema_struct!(part)
+      Map.update!(to_map(part), "@type", &[&1])
+    end)
+    |> Enum.reduce(fn node, merged -> Map.merge(merged, node, &merge_values/3) end)
+  end
+
   # No clause for other values: without one, the compiler warns about calls such as
   # `to_map(nil)`.
   def to_map(%mod{} = thing) do
@@ -170,6 +189,8 @@ defmodule SchemaOrg do
   defp encode_value(%URI{} = uri), do: URI.to_string(uri)
   defp encode_value(%Duration{} = duration), do: Duration.to_iso8601(duration)
 
+  defp encode_value(%MultiType{} = multi_type), do: to_map(multi_type)
+
   # Other structs, such as dates, are left to Jason.
   defp encode_value(%mod{} = value), do: if(schema_struct?(mod), do: to_map(value), else: value)
 
@@ -177,6 +198,40 @@ defmodule SchemaOrg do
     do: Map.new(map, fn {key, value} -> {key, encode_value(value)} end)
 
   defp encode_value(value), do: value
+
+  defp merge_values("@type", types, more), do: Enum.uniq(types ++ more)
+  defp merge_values(_key, value, other) when value == other, do: value
+
+  defp merge_values(key, value, other) do
+    raise ArgumentError,
+          "the parts of a multi-type node disagree on #{inspect(key)}: " <>
+            "#{inspect(value)} and #{inspect(other)}"
+  end
+
+  @doc """
+  Combines structs into one node with several types.
+
+  Schema.org has nodes that are two things at once, such as a hotel room that is also a
+  product for sale. Set each property on a part whose type has it:
+
+      iex> room =
+      ...>   SchemaOrg.multi_type([
+      ...>     %SchemaOrg.HotelRoom{name: "Suite"},
+      ...>     %SchemaOrg.Product{sku: "42"}
+      ...>   ])
+      iex> SchemaOrg.to_map(room)
+      %{"@type" => ["HotelRoom", "Product"], "name" => "Suite", "sku" => "42"}
+
+  Use the result anywhere a type struct is accepted. Raises an `ArgumentError` if two parts
+  set the same property to different values.
+  """
+  @spec multi_type([struct(), ...]) :: MultiType.t()
+  def multi_type(parts) when is_list(parts) do
+    multi_type = %MultiType{parts: parts}
+    # Report a mistake here, and not later when the node is serialised.
+    to_map(multi_type)
+    multi_type
+  end
 
   @doc """
   Returns a reference to a node: `%{"@id" => id}`.
@@ -193,6 +248,13 @@ defmodule SchemaOrg do
   @spec ref(String.t() | struct()) :: %{String.t() => String.t()}
   def ref(id) when is_binary(id), do: %{"@id" => id}
 
+  def ref(%MultiType{} = multi_type) do
+    case to_map(multi_type) do
+      %{"@id" => id} -> %{"@id" => id}
+      _ -> raise ArgumentError, "SchemaOrg.MultiType has no :id to refer to"
+    end
+  end
+
   def ref(%mod{} = thing) do
     check_schema_struct!(thing)
 
@@ -202,8 +264,8 @@ defmodule SchemaOrg do
     end
   end
 
-  defp check_schema_struct!(%mod{} = thing) do
-    if not schema_struct?(mod) do
+  defp check_schema_struct!(thing) do
+    if not (is_struct(thing) and schema_struct?(thing.__struct__)) do
       raise ArgumentError,
             "expected a SchemaOrg type such as %SchemaOrg.Product{}, got: #{inspect(thing)}"
     end

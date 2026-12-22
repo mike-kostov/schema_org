@@ -1,6 +1,8 @@
 defmodule SchemaOrgTest do
   use ExUnit.Case, async: true
 
+  doctest SchemaOrg
+
   alias SchemaOrg.{Brand, Offer, Product}
 
   # These tests run against the real generated type modules in
@@ -321,6 +323,89 @@ defmodule SchemaOrgTest do
         assert_raise ArgumentError,
                      "SchemaOrg.SeekToAction has no property #{inspect(key)}, given in :#{field}",
                      fn -> SchemaOrg.to_map(action) end
+      end
+    end
+  end
+
+  describe "multi_type/1" do
+    alias SchemaOrg.{Car, HotelRoom}
+
+    # From https://schema.org/docs/hotels.html
+    test "merges the parts into one node with several types" do
+      room =
+        SchemaOrg.multi_type([
+          %HotelRoom{name: "Suite"},
+          %Product{offers: %Offer{price: 100, price_currency: "USD"}}
+        ])
+
+      assert SchemaOrg.to_map(room) == %{
+               "@type" => ["HotelRoom", "Product"],
+               "name" => "Suite",
+               "offers" => %{"@type" => "Offer", "price" => 100, "priceCurrency" => "USD"}
+             }
+    end
+
+    test "works at the top level, nested, in lists and in plain maps" do
+      car = SchemaOrg.multi_type([%Car{name: "Beetle"}, %Product{sku: "42"}])
+      node = %{"@type" => ["Car", "Product"], "name" => "Beetle", "sku" => "42"}
+
+      assert car |> SchemaOrg.to_json_ld() |> Jason.decode!() ==
+               Map.put(node, "@context", "https://schema.org")
+
+      assert SchemaOrg.to_map([car]) == %{"@graph" => [node]}
+      assert SchemaOrg.to_map(%Offer{item_offered: car})["itemOffered"] == node
+      assert SchemaOrg.to_map(%Offer{item_offered: [car]})["itemOffered"] == [node]
+
+      assert SchemaOrg.to_map(%Offer{item_offered: %{"a" => car}})["itemOffered"] == %{
+               "a" => node
+             }
+    end
+
+    test "keeps ids and annotations, and can be referred to" do
+      car = SchemaOrg.multi_type([%Car{inputs: [name: "required"]}, %Product{id: "#car"}])
+
+      assert SchemaOrg.to_map(car) == %{
+               "@type" => ["Car", "Product"],
+               "@id" => "#car",
+               "name-input" => "required"
+             }
+
+      assert SchemaOrg.ref(car) == %{"@id" => "#car"}
+    end
+
+    test "ref/1 raises when no part has an id" do
+      assert_raise ArgumentError, "SchemaOrg.MultiType has no :id to refer to", fn ->
+        SchemaOrg.ref(SchemaOrg.multi_type([%Car{}, %Product{}]))
+      end
+    end
+
+    test "parts may repeat a value or a type" do
+      parts = [%Car{name: "Beetle"}, %Product{name: "Beetle"}, %Product{sku: "42"}]
+
+      assert SchemaOrg.to_map(SchemaOrg.multi_type(parts)) == %{
+               "@type" => ["Car", "Product"],
+               "name" => "Beetle",
+               "sku" => "42"
+             }
+    end
+
+    test "raises when parts disagree" do
+      message = ~s(the parts of a multi-type node disagree on "name": "Beetle" and "Golf")
+
+      assert_raise ArgumentError, message, fn ->
+        SchemaOrg.multi_type([%Car{name: "Beetle"}, %Product{name: "Golf"}])
+      end
+    end
+
+    test "raises for an empty list and for parts that are not SchemaOrg types" do
+      assert_raise ArgumentError, "a multi-type node needs at least one part", fn ->
+        SchemaOrg.multi_type([])
+      end
+
+      for part <- [nil, "Car", ~D[2026-12-22], %SchemaOrg.MultiType{parts: [%Car{}]}] do
+        assert_raise ArgumentError, ~r/expected a SchemaOrg type/, fn ->
+          SchemaOrg.multi_type([%Car{}, part])
+        end
       end
     end
   end

@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   node from another one.
 - `:inputs` and `:outputs` fields on every type, for Schema.org's action annotations such
   as `query-input` and `startOffset-input`.
+- `SchemaOrg.multi_type/1` combines structs into one node with several types, such as
+  `"@type": ["Car", "Product"]`.
 - Enumeration values as functions, for example `SchemaOrg.ItemAvailability.in_stock()`
   returns `"https://schema.org/InStock"`. All 81 enumerations with values have them.
 - The docs of each type list its properties with the types Schema.org expects, and name the
