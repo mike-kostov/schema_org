@@ -3,7 +3,7 @@ defmodule SchemaOrg.TierBenefitEnumeration do
   @moduledoc ~S"""
   An enumeration of possible benefits as part of a loyalty (members) program.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.TierBenefitEnumeration.tier_benefit_loyalty_points()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.TierBenefitEnumeration.tier_benefit_loyalty_points/0`, which returns the value's URL.
 
   ## Properties
 

@@ -125,7 +125,7 @@ defmodule SchemaOrg.RadioSeries do
   * `:sd_license` - `SchemaOrg.CreativeWork` or URL
   * `:sd_publisher` - `SchemaOrg.Organization` or `SchemaOrg.Person`
   * `:season` - `SchemaOrg.CreativeWorkSeason` or URL. Superseded by `:contains_season`.
-  * `:seasons` - `SchemaOrg.CreativeWorkSeason`. Superseded by `:season`.
+  * `:seasons` - `SchemaOrg.CreativeWorkSeason`. Superseded by `:contains_season`.
   * `:size` - `SchemaOrg.DefinedTerm`, `SchemaOrg.QuantitativeValue`, `SchemaOrg.SizeSpecification` or text
   * `:source_organization` - `SchemaOrg.Organization`
   * `:spatial` - `SchemaOrg.Place`

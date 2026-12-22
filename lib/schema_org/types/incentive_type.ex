@@ -3,7 +3,7 @@ defmodule SchemaOrg.IncentiveType do
   @moduledoc ~S"""
   Enumerates common financial incentives for products, including tax credits, tax deductions, rebates and subsidies, etc.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.IncentiveType.incentive_type_loan()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.IncentiveType.incentive_type_loan/0`, which returns the value's URL.
 
   ## Properties
 

@@ -82,7 +82,7 @@ Tasks separated by commas are independent of each other.
   - *Files:* `generator.ex`, template, tests
 
 **Checkpoint:** regeneration is clean, CI is green, and compiled size is recorded
-(20,327,320 bytes on Elixir 1.20.5 and OTP 29).
+(20,329,032 bytes on Elixir 1.20.5 and OTP 29).
 
 ## Phase 3: Nodes and serialiser
 

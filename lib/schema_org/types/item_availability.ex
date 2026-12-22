@@ -3,7 +3,7 @@ defmodule SchemaOrg.ItemAvailability do
   @moduledoc ~S"""
   A list of possible product availability options.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.ItemAvailability.back_order()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.ItemAvailability.back_order/0`, which returns the value's URL.
 
   ## Properties
 

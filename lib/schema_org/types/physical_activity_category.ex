@@ -3,7 +3,7 @@ defmodule SchemaOrg.PhysicalActivityCategory do
   @moduledoc ~S"""
   Categories of physical activity, organized by physiologic classification.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.PhysicalActivityCategory.aerobic_activity()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.PhysicalActivityCategory.aerobic_activity/0`, which returns the value's URL.
 
   ## Properties
 

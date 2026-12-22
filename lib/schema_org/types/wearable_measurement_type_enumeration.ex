@@ -3,7 +3,7 @@ defmodule SchemaOrg.WearableMeasurementTypeEnumeration do
   @moduledoc ~S"""
   Enumerates common types of measurement for wearables products.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.WearableMeasurementTypeEnumeration.wearable_measurement_back()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.WearableMeasurementTypeEnumeration.wearable_measurement_back/0`, which returns the value's URL.
 
   ## Properties
 

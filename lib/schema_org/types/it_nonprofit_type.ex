@@ -3,7 +3,7 @@ defmodule SchemaOrg.ITNonprofitType do
   @moduledoc ~S"""
   ITNonprofitType: Non-profit organization type originating from Italy. Most categories are drawn from the Italian Third Sector Code (Legislative Decree No. 117 of 3 July 2017), although some Italian non-profit entities, such as amateur sports entities, are primarily governed by other legislation.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.ITNonprofitType.it_amateur_sports_club_charity()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.ITNonprofitType.it_amateur_sports_club_charity/0`, which returns the value's URL.
 
   ## Properties
 

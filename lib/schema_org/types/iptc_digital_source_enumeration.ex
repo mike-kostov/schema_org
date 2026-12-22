@@ -5,7 +5,7 @@ defmodule SchemaOrg.IPTCDigitalSourceEnumeration do
   In general these codes are not declared here to be mutually exclusive, although some combinations would be contradictory if applied simultaneously, or might be considered mutually incompatible by upstream maintainers of the definitions. See the IPTC [documentation](https://www.iptc.org/std/photometadata/documentation/userguide/)
   for [detailed definitions](https://cv.iptc.org/newscodes/digitalsourcetype/) of all terms.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.IPTCDigitalSourceEnumeration.algorithmic_media_digital_source()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.IPTCDigitalSourceEnumeration.algorithmic_media_digital_source/0`, which returns the value's URL.
 
   ## Properties
 

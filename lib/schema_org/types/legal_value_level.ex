@@ -3,7 +3,7 @@ defmodule SchemaOrg.LegalValueLevel do
   @moduledoc ~S"""
   A list of possible levels for the legal validity of a legislation.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.LegalValueLevel.authoritative_legal_value()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.LegalValueLevel.authoritative_legal_value/0`, which returns the value's URL.
 
   ## Properties
 

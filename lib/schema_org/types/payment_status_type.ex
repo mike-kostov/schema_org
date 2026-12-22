@@ -3,7 +3,7 @@ defmodule SchemaOrg.PaymentStatusType do
   @moduledoc ~S"""
   A specific payment status. For example, PaymentDue, PaymentComplete, etc.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.PaymentStatusType.payment_automatically_applied()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.PaymentStatusType.payment_automatically_applied/0`, which returns the value's URL.
 
   ## Properties
 

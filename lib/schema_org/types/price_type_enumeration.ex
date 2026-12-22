@@ -3,7 +3,7 @@ defmodule SchemaOrg.PriceTypeEnumeration do
   @moduledoc ~S"""
   Enumerates different price types, for example list price, invoice price, and sale price.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.PriceTypeEnumeration.invoice_price()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.PriceTypeEnumeration.invoice_price/0`, which returns the value's URL.
 
   ## Properties
 

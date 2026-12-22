@@ -3,7 +3,7 @@ defmodule SchemaOrg.GenderType do
   @moduledoc ~S"""
   An enumeration of genders.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.GenderType.female()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.GenderType.female/0`, which returns the value's URL.
 
   ## Properties
 

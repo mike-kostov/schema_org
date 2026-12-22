@@ -3,7 +3,7 @@ defmodule SchemaOrg.MusicAlbumReleaseType do
   @moduledoc ~S"""
   The kind of release which this album is: single, EP or album.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MusicAlbumReleaseType.album_release()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MusicAlbumReleaseType.album_release/0`, which returns the value's URL.
 
   ## Properties
 

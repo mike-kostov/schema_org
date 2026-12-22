@@ -3,7 +3,7 @@ defmodule SchemaOrg.ItemListOrderType do
   @moduledoc ~S"""
   Enumerated for values for itemListOrder for indicating how an ordered ItemList is organized.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.ItemListOrderType.item_list_order_ascending()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.ItemListOrderType.item_list_order_ascending/0`, which returns the value's URL.
 
   ## Properties
 

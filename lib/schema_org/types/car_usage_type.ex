@@ -3,7 +3,7 @@ defmodule SchemaOrg.CarUsageType do
   @moduledoc ~S"""
   A value indicating a special usage of a car, e.g. commercial rental, driving school, or as a taxi.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.CarUsageType.driving_school_vehicle_usage()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.CarUsageType.driving_school_vehicle_usage/0`, which returns the value's URL.
 
   ## Properties
 

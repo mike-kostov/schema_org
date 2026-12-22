@@ -3,7 +3,7 @@ defmodule SchemaOrg.MedicineSystem do
   @moduledoc ~S"""
   Systems of medical practice.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicineSystem.ayurvedic()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MedicineSystem.ayurvedic/0`, which returns the value's URL.
 
   ## Properties
 

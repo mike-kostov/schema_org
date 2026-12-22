@@ -3,7 +3,7 @@ defmodule SchemaOrg.WearableSizeGroupEnumeration do
   @moduledoc ~S"""
   Enumerates common size groups (also known as "size types") for wearable products.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.WearableSizeGroupEnumeration.wearable_size_group_big()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.WearableSizeGroupEnumeration.wearable_size_group_big/0`, which returns the value's URL.
 
   ## Properties
 

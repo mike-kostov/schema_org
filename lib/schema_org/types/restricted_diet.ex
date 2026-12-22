@@ -3,7 +3,7 @@ defmodule SchemaOrg.RestrictedDiet do
   @moduledoc ~S"""
   A diet restricted to certain foods or preparations for cultural, religious, health or lifestyle reasons.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.RestrictedDiet.diabetic_diet()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.RestrictedDiet.diabetic_diet/0`, which returns the value's URL.
 
   ## Properties
 

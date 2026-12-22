@@ -3,7 +3,7 @@ defmodule SchemaOrg.DENonprofitType do
   @moduledoc ~S"""
   DENonprofitType: Non-profit organization type originating from Germany in accordance with article 52 of the German fiscal code (Abgabenverordnung or AO).
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.DENonprofitType.de_cooperative_charity()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.DENonprofitType.de_cooperative_charity/0`, which returns the value's URL.
 
   ## Properties
 

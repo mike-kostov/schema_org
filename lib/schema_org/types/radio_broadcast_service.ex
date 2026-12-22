@@ -8,7 +8,7 @@ defmodule SchemaOrg.RadioBroadcastService do
   * `:additional_type` - text or URL
   * `:aggregate_rating` - `SchemaOrg.AggregateRating`
   * `:alternate_name` - text
-  * `:area` - `SchemaOrg.Place`. Superseded by `:service_area`.
+  * `:area` - `SchemaOrg.Place`. Superseded by `:area_served`.
   * `:area_served` - `SchemaOrg.AdministrativeArea`, `SchemaOrg.GeoShape`, `SchemaOrg.Place` or text
   * `:audience` - `SchemaOrg.Audience`
   * `:available_channel` - `SchemaOrg.ServiceChannel`

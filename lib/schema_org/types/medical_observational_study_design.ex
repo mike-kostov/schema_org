@@ -3,7 +3,7 @@ defmodule SchemaOrg.MedicalObservationalStudyDesign do
   @moduledoc ~S"""
   Design models for observational medical studies. Enumerated type.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalObservationalStudyDesign.case_series()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MedicalObservationalStudyDesign.case_series/0`, which returns the value's URL.
 
   ## Properties
 

@@ -3,7 +3,7 @@ defmodule SchemaOrg.IncentiveStatus do
   @moduledoc ~S"""
   Enumerates a status for an incentive, such as whether it is active.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.IncentiveStatus.incentive_status_active()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.IncentiveStatus.incentive_status_active/0`, which returns the value's URL.
 
   ## Properties
 

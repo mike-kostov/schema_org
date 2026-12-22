@@ -3,7 +3,7 @@ defmodule SchemaOrg.PaymentMethodType do
   @moduledoc ~S"""
   The type of payment method, only for generic payment types, specific forms of payments, like card payment should be expressed using subclasses of PaymentMethod.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.PaymentMethodType.by_bank_transfer_in_advance()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.PaymentMethodType.by_bank_transfer_in_advance/0`, which returns the value's URL.
 
   ## Properties
 

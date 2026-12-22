@@ -3,7 +3,7 @@ defmodule SchemaOrg.DrugPregnancyCategory do
   @moduledoc ~S"""
   Categories that represent an assessment of the risk of fetal injury due to a drug or pharmaceutical used as directed by the mother during pregnancy.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.DrugPregnancyCategory.fda_category_a()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.DrugPregnancyCategory.fda_category_a/0`, which returns the value's URL.
 
   ## Properties
 

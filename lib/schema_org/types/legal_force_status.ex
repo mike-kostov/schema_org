@@ -3,7 +3,7 @@ defmodule SchemaOrg.LegalForceStatus do
   @moduledoc ~S"""
   A list of possible statuses for the legal force of a legislation.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.LegalForceStatus.in_force()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.LegalForceStatus.in_force/0`, which returns the value's URL.
 
   ## Properties
 

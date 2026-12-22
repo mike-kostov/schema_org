@@ -3,7 +3,7 @@ defmodule SchemaOrg.EventAttendanceModeEnumeration do
   @moduledoc ~S"""
   An EventAttendanceModeEnumeration value is one of potentially several modes of organising an event, relating to whether it is online or offline.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.EventAttendanceModeEnumeration.mixed_event_attendance_mode()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.EventAttendanceModeEnumeration.mixed_event_attendance_mode/0`, which returns the value's URL.
 
   ## Properties
 

@@ -3,7 +3,7 @@ defmodule SchemaOrg.AdultOrientedEnumeration do
   @moduledoc ~S"""
   Enumeration of considerations that make a product relevant or potentially restricted for adults only.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.AdultOrientedEnumeration.alcohol_consideration()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.AdultOrientedEnumeration.alcohol_consideration/0`, which returns the value's URL.
 
   ## Properties
 

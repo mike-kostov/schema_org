@@ -3,7 +3,7 @@ defmodule SchemaOrg.NLNonprofitType do
   @moduledoc ~S"""
   NLNonprofitType: Non-profit organization type originating from the Netherlands.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.NLNonprofitType.nonprofit_anbi()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.NLNonprofitType.nonprofit_anbi/0`, which returns the value's URL.
 
   ## Properties
 

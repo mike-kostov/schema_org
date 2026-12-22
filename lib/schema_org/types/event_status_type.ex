@@ -3,7 +3,7 @@ defmodule SchemaOrg.EventStatusType do
   @moduledoc ~S"""
   EventStatusType is an enumeration type whose instances represent several states that an Event may be in.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.EventStatusType.event_cancelled()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.EventStatusType.event_cancelled/0`, which returns the value's URL.
 
   ## Properties
 

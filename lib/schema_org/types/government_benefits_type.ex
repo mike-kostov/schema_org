@@ -3,7 +3,7 @@ defmodule SchemaOrg.GovernmentBenefitsType do
   @moduledoc ~S"""
   GovernmentBenefitsType enumerates several kinds of government benefits to support the COVID-19 situation. Note that this structure may not capture all benefits offered.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.GovernmentBenefitsType.basic_income()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.GovernmentBenefitsType.basic_income/0`, which returns the value's URL.
 
   ## Properties
 

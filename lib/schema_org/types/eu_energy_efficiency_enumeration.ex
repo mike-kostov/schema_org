@@ -3,7 +3,7 @@ defmodule SchemaOrg.EUEnergyEfficiencyEnumeration do
   @moduledoc ~S"""
   Enumerates the EU energy efficiency classes A-G as well as A+, A++, and A+++ as defined in EU directive 2017/1369.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.EUEnergyEfficiencyEnumeration.eu_energy_efficiency_category_a()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.EUEnergyEfficiencyEnumeration.eu_energy_efficiency_category_a/0`, which returns the value's URL.
 
   ## Properties
 

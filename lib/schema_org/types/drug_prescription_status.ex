@@ -3,7 +3,7 @@ defmodule SchemaOrg.DrugPrescriptionStatus do
   @moduledoc ~S"""
   Indicates whether this drug is available by prescription or over-the-counter.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.DrugPrescriptionStatus.otc()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.DrugPrescriptionStatus.otc/0`, which returns the value's URL.
 
   ## Properties
 

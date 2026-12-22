@@ -3,7 +3,7 @@ defmodule SchemaOrg.MedicalProcedureType do
   @moduledoc ~S"""
   An enumeration that describes different types of medical procedures.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalProcedureType.noninvasive_procedure()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MedicalProcedureType.noninvasive_procedure/0`, which returns the value's URL.
 
   ## Properties
 

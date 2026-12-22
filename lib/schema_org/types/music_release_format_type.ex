@@ -3,7 +3,7 @@ defmodule SchemaOrg.MusicReleaseFormatType do
   @moduledoc ~S"""
   Format of this release (the type of recording media used, i.e. compact disc, digital media, LP, etc.).
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MusicReleaseFormatType.cd_format()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MusicReleaseFormatType.cd_format/0`, which returns the value's URL.
 
   ## Properties
 

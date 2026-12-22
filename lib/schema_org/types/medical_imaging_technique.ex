@@ -3,7 +3,7 @@ defmodule SchemaOrg.MedicalImagingTechnique do
   @moduledoc ~S"""
   Any medical imaging modality typically used for diagnostic purposes. Enumerated type.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalImagingTechnique.ct()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MedicalImagingTechnique.ct/0`, which returns the value's URL.
 
   ## Properties
 

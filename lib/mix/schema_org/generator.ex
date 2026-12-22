@@ -50,6 +50,13 @@ defmodule Mix.SchemaOrg.Generator do
     # What the docs need to turn an id into a reference to a module, field or function.
     refs = %{
       modules: MapSet.new(kept, fn {class, _} -> class["@id"] end),
+      superseded_by:
+        for(
+          node <- Map.get(graph, "@graph", []),
+          [id | _] <- [normalize_list(node["schema:supersededBy"])],
+          into: %{},
+          do: {node["@id"], id}
+        ),
       domains: Map.new(properties, &{&1["@id"], normalize_list(&1["schema:domainIncludes"])}),
       enumerations:
         for({class, nodes} <- values, node <- nodes, into: %{}, do: {node["@id"], class})
@@ -68,8 +75,9 @@ defmodule Mix.SchemaOrg.Generator do
     props =
       props
       |> Enum.map(&{descriptor(&1), &1})
-      |> Enum.uniq_by(fn {descriptor, _} -> descriptor.field end)
       |> Enum.sort_by(fn {descriptor, _} -> descriptor.func end)
+
+    check_unique!(Enum.map(props, fn {descriptor, _} -> descriptor.func end), "SchemaOrg.#{mod}.")
 
     values = values |> Map.get(class["@id"], []) |> Enum.map(&value_spec(&1, refs))
     check_unique!(["new" | Enum.map(values, & &1.name)], "SchemaOrg.#{mod}.")
@@ -261,14 +269,12 @@ defmodule Mix.SchemaOrg.Generator do
     ])
   end
 
-  defp value_docs(_mod, []), do: nil
-
+  # Nil if the class has no values, or only superseded ones.
   defp value_docs(mod, values) do
-    # Prefer a value that is still current as the example.
-    example = Enum.find(values, hd(values), &(not (&1.doc =~ "Superseded by")))
-
-    "To use a value of this enumeration, call its function, for example " <>
-      "`SchemaOrg.#{mod}.#{example.name}()`, instead of building the struct."
+    if example = Enum.find(values, &(not (&1.doc =~ "Superseded by"))) do
+      "To use one of the predefined values, call its function, for example " <>
+        "`SchemaOrg.#{mod}.#{example.name}/0`, which returns the value's URL."
+    end
   end
 
   defp property_docs([], _refs), do: nil
@@ -314,10 +320,18 @@ defmodule Mix.SchemaOrg.Generator do
   # "Superseded by ...", or nil if the term is current. `own` holds the properties of the
   # type being documented: a replacement can belong to another type only.
   defp superseded(node, refs, own \\ MapSet.new()) do
-    with [id | _] <- normalize_list(node["schema:supersededBy"]) do
-      "Superseded by #{replacement(id, refs, own)}."
-    else
-      [] -> nil
+    id = current_id(node["@id"], refs.superseded_by, [])
+    if id != node["@id"], do: "Superseded by #{replacement(id, refs, own)}."
+  end
+
+  # Follows a chain of replacements to its end, stopping if it loops.
+  defp current_id(id, superseded_by, seen) do
+    case superseded_by do
+      %{^id => next} ->
+        if next in seen, do: id, else: current_id(next, superseded_by, [id | seen])
+
+      _ ->
+        id
     end
   end
 

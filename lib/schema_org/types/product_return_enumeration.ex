@@ -5,8 +5,6 @@ defmodule SchemaOrg.ProductReturnEnumeration do
 
   **Superseded** by `SchemaOrg.MerchantReturnEnumeration`.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.ProductReturnEnumeration.product_return_finite_return_window()`, instead of building the struct.
-
   ## Properties
 
   * `:additional_type` - text or URL

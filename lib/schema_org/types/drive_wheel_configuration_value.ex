@@ -3,7 +3,7 @@ defmodule SchemaOrg.DriveWheelConfigurationValue do
   @moduledoc ~S"""
   A value indicating which roadwheels will receive torque.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.DriveWheelConfigurationValue.all_wheel_drive_configuration()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.DriveWheelConfigurationValue.all_wheel_drive_configuration/0`, which returns the value's URL.
 
   ## Properties
 

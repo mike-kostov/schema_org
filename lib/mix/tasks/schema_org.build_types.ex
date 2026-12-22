@@ -37,7 +37,9 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypes do
 
   @impl Mix.Task
   def run(argv) do
-    {opts, _} = OptionParser.parse!(argv, strict: [file: :string, out: :string])
+    {opts, rest} = OptionParser.parse!(argv, strict: [file: :string, out: :string])
+    if rest != [], do: Mix.raise("Unexpected arguments: #{Enum.join(rest, " ")}")
+
     file = opts[:file] || @default_file
     out = opts[:out] || @default_out
 

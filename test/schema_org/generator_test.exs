@@ -125,6 +125,16 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       end
     end
 
+    test "raises when two properties of a class would share a field" do
+      nodes = [
+        class("schema:Thing"),
+        property("schema:GTIN", "schema:Thing"),
+        property("schema:gtin", "schema:Thing")
+      ]
+
+      assert_raise RuntimeError, ~r/SchemaOrg.Thing.gtin/, fn -> module_names(nodes) end
+    end
+
     test "raises when two classes would share a file" do
       assert_raise RuntimeError, ~r/web_api\.ex/, fn ->
         module_names([class("schema:WebAPI"), class("schema:WebApi")])
@@ -291,9 +301,23 @@ defmodule Mix.SchemaOrg.GeneratorTest do
       assert specs["Thing"].values == []
     end
 
-    test "are explained in the moduledoc", %{specs: specs} do
-      assert specs["ItemAvailability"].moduledoc =~ "`SchemaOrg.ItemAvailability.in_stock()`"
-      refute specs["Thing"].moduledoc =~ "()"
+    test "are explained in the moduledoc with a current value", %{specs: specs} do
+      assert specs["ItemAvailability"].moduledoc =~ "`SchemaOrg.ItemAvailability.in_stock/0`"
+      refute specs["Thing"].moduledoc =~ "/0"
+    end
+
+    test "are not recommended when all of them are superseded" do
+      nodes = [
+        class("schema:Size", %{"rdfs:subClassOf" => %{"@id" => "schema:Enumeration"}}),
+        %{
+          "@id" => "schema:Big",
+          "@type" => "schema:Size",
+          "schema:supersededBy" => %{"@id" => "schema:Large"}
+        }
+      ]
+
+      assert [%{moduledoc: "", values: [%{name: "big"}]}] =
+               Generator.build_modules(%{"@graph" => nodes})
     end
 
     test "raise when they would define the same function twice" do
@@ -365,6 +389,24 @@ defmodule Mix.SchemaOrg.GeneratorTest do
 
     test "names the replacement of a superseded type", %{docs: docs} do
       assert docs["Season"] =~ "Old.\n\n**Superseded** by `SchemaOrg.Thing`."
+    end
+
+    test "names the last replacement when that one is superseded too" do
+      superseded = fn id, by ->
+        id |> property("schema:Thing") |> Map.put("schema:supersededBy", %{"@id" => by})
+      end
+
+      nodes = [
+        class("schema:Thing"),
+        superseded.("schema:area", "schema:serviceArea"),
+        superseded.("schema:serviceArea", "schema:areaServed"),
+        property("schema:areaServed", "schema:Thing"),
+        superseded.("schema:loopA", "schema:loopB"),
+        superseded.("schema:loopB", "schema:loopA")
+      ]
+
+      [%{moduledoc: doc}] = Generator.build_modules(%{"@graph" => nodes})
+      assert doc =~ "`:area` - not specified. Superseded by `:area_served`."
     end
 
     test "names the type of a replacement that the type itself does not have", %{docs: docs} do

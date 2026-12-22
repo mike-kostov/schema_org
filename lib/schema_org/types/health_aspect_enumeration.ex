@@ -3,7 +3,7 @@ defmodule SchemaOrg.HealthAspectEnumeration do
   @moduledoc ~S"""
   HealthAspectEnumeration enumerates several aspects of health content online, each of which might be described using `hasHealthAspect` and `HealthTopicContent`.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.HealthAspectEnumeration.allergies_health_aspect()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.HealthAspectEnumeration.allergies_health_aspect/0`, which returns the value's URL.
 
   ## Properties
 

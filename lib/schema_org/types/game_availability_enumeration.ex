@@ -3,7 +3,7 @@ defmodule SchemaOrg.GameAvailabilityEnumeration do
   @moduledoc ~S"""
   For a `VideoGame`, such as used with a `PlayGameAction`, an enumeration of the kind of game availability offered.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.GameAvailabilityEnumeration.demo_game_availability()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.GameAvailabilityEnumeration.demo_game_availability/0`, which returns the value's URL.
 
   ## Properties
 

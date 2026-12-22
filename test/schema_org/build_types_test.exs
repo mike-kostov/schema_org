@@ -57,7 +57,12 @@ defmodule Mix.Tasks.SchemaOrg.BuildTypesTest do
     assert File.ls!(out) == ["thing.ex"]
   end
 
-  test "refuses unknown options" do
-    assert_raise OptionParser.ParseError, fn -> BuildTypes.run(["--output", "elsewhere"]) end
+  test "refuses unknown options and arguments", %{tmp_dir: tmp_dir} do
+    build(tmp_dir, ["Thing"])
+    # Complete, valid paths, so that a regression cannot rewrite the real files.
+    valid = ["--file", Path.join(tmp_dir, "graph.jsonld"), "--out", Path.join(tmp_dir, "types")]
+
+    assert_raise OptionParser.ParseError, fn -> BuildTypes.run(valid ++ ["--output", "x"]) end
+    assert_raise Mix.Error, ~r/elsewhere/, fn -> BuildTypes.run(valid ++ ["elsewhere"]) end
   end
 end

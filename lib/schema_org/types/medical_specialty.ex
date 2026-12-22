@@ -3,7 +3,7 @@ defmodule SchemaOrg.MedicalSpecialty do
   @moduledoc ~S"""
   Any specific branch of medical science or practice. Medical specialities include clinical specialties that pertain to particular organ systems and their respective disease states, as well as allied health specialties. Enumerated type.
 
-  To use a value of this enumeration, call its function, for example `SchemaOrg.MedicalSpecialty.anesthesia()`, instead of building the struct.
+  To use one of the predefined values, call its function, for example `SchemaOrg.MedicalSpecialty.anesthesia/0`, which returns the value's URL.
 
   ## Properties
 
