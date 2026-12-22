@@ -301,6 +301,53 @@ defmodule SchemaOrg do
     end
   end
 
+  @doc """
+  Builds a `SchemaOrg.BreadcrumbList` from the entries of a breadcrumb trail.
+
+  Each entry is a `{name, url}` tuple, starting with the top page. The last entry, the
+  current page, can be just a name: Google then uses the URL of the page itself.
+
+      SchemaOrg.breadcrumbs([
+        {"Home", "https://example.com"},
+        {"Books", "https://example.com/books"},
+        "Ann Leckie"
+      ])
+
+  The positions are filled in. Google shows breadcrumbs only for
+  [at least two entries](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb).
+  Raises an `ArgumentError` if any other entry has no URL.
+  """
+  @spec breadcrumbs([{String.t(), String.t() | URI.t() | nil} | String.t()]) :: struct()
+  def breadcrumbs(entries) when is_list(entries) do
+    last = length(entries)
+
+    items =
+      for {entry, position} <- Enum.with_index(entries, 1) do
+        {name, url} = breadcrumb(entry)
+
+        if url == nil and position != last do
+          raise ArgumentError,
+                "only the last breadcrumb may omit its URL, got: #{inspect(entry)}"
+        end
+
+        SchemaOrg.ListItem.new(position: position, name: name, item: url)
+      end
+
+    SchemaOrg.BreadcrumbList.new(item_list_element: items)
+  end
+
+  defp breadcrumb(name) when is_binary(name), do: {name, nil}
+
+  defp breadcrumb({name, url})
+       when is_binary(name) and (is_binary(url) or is_struct(url, URI) or is_nil(url)),
+       do: {name, url}
+
+  defp breadcrumb(entry) do
+    raise ArgumentError,
+          ~s(expected a breadcrumb such as {"Home", "https://example.com"}, got: ) <>
+            inspect(entry)
+  end
+
   defp check_schema_struct!(thing) do
     if not (is_struct(thing) and schema_struct?(thing.__struct__)) do
       raise ArgumentError,

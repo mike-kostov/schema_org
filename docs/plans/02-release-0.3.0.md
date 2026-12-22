@@ -129,7 +129,7 @@ Tasks separated by commas are independent of each other.
 
 ## Phase 5: Helpers
 
-- [ ] **Task 14: Add `breadcrumbs/1`.** *Scope: S*
+- [x] **Task 14: Add `breadcrumbs/1`.** *Scope: S*
   - *Accept:* positions start at 1; the last entry may omit its URL, any other raises.
   - *Files:* `lib/schema_org.ex`, tests
 

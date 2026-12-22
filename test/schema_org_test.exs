@@ -482,4 +482,75 @@ defmodule SchemaOrgTest do
       end
     end
   end
+
+  describe "breadcrumbs/1" do
+    # From https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+    test "numbers the entries from 1, as Google documents it" do
+      breadcrumbs =
+        SchemaOrg.breadcrumbs([
+          {"Books", "https://example.com/books"},
+          {"Authors", "https://example.com/books/authors"},
+          {"Ann Leckie", "https://example.com/books/authors/annleckie"}
+        ])
+
+      assert SchemaOrg.to_map(breadcrumbs) == %{
+               "@type" => "BreadcrumbList",
+               "itemListElement" => [
+                 %{
+                   "@type" => "ListItem",
+                   "position" => 1,
+                   "name" => "Books",
+                   "item" => "https://example.com/books"
+                 },
+                 %{
+                   "@type" => "ListItem",
+                   "position" => 2,
+                   "name" => "Authors",
+                   "item" => "https://example.com/books/authors"
+                 },
+                 %{
+                   "@type" => "ListItem",
+                   "position" => 3,
+                   "name" => "Ann Leckie",
+                   "item" => "https://example.com/books/authors/annleckie"
+                 }
+               ]
+             }
+    end
+
+    test "the last entry may omit its URL" do
+      for last <- ["Pricing", {"Pricing", nil}] do
+        breadcrumbs = SchemaOrg.breadcrumbs([{"Home", "https://example.com"}, last])
+
+        assert List.last(SchemaOrg.to_map(breadcrumbs)["itemListElement"]) ==
+                 %{"@type" => "ListItem", "position" => 2, "name" => "Pricing"}
+      end
+    end
+
+    test "a URL can be a URI" do
+      breadcrumbs = SchemaOrg.breadcrumbs([{"Home", URI.parse("https://example.com/")}])
+
+      assert [%{"item" => "https://example.com/"}] =
+               SchemaOrg.to_map(breadcrumbs)["itemListElement"]
+    end
+
+    test "any other entry without a URL raises" do
+      for entry <- ["Books", {"Books", nil}] do
+        message = "only the last breadcrumb may omit its URL, got: #{inspect(entry)}"
+
+        assert_raise ArgumentError, message, fn ->
+          SchemaOrg.breadcrumbs([{"Home", "https://example.com"}, entry, "Ann Leckie"])
+        end
+      end
+    end
+
+    test "an entry of another shape raises" do
+      for entry <- [nil, :home, {"Home", :url}, {nil, "https://example.com"}, {"a", "b", "c"}] do
+        message =
+          ~s(expected a breadcrumb such as {"Home", "https://example.com"}, got: #{inspect(entry)})
+
+        assert_raise ArgumentError, message, fn -> SchemaOrg.breadcrumbs([entry]) end
+      end
+    end
+  end
 end
