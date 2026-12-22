@@ -133,10 +133,10 @@ Tasks separated by commas are independent of each other.
   - *Accept:* positions start at 1; the last entry may omit its URL, any other raises.
   - *Files:* `lib/schema_org.ex`, tests
 
-- [ ] **Task 15: Add nonce support.** *Scope: S*
-  - *Accept:* the function and the component both emit an escaped `nonce`; output without
-    one is unchanged.
-  - *Files:* `lib/schema_org.ex`, `lib/schema_org/html.ex`, tests
+- [x] **Task 15: Document that no nonce is needed.** *Scope: XS*
+  - Replaces "Add nonce support"; spec section 6 says why.
+  - *Accept:* the docs of `to_script_tag/1` and the component say so.
+  - *Files:* `lib/schema_org.ex`, `lib/schema_org/html.ex`
 
 ## Phase 6: Guides
 

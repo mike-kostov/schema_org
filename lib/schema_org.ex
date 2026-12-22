@@ -124,6 +124,9 @@ defmodule SchemaOrg do
   `</script>` (or `<!--`) cannot break out of the tag — the `<` is emitted as a
   `<` escape, which a JSON-LD parser reads back as `<`.
 
+  The tag needs no nonce: a Content Security Policy applies only to scripts that run, and
+  browsers treat JSON-LD as data.
+
   Returns a plain string. In a Phoenix/HEEx template wrap it with
   `Phoenix.HTML.raw/1`, or use the `SchemaOrg.HTML.json_ld/1` component:
 

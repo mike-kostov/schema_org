@@ -199,8 +199,11 @@ if Elixir adds them.
 
 - `SchemaOrg.breadcrumbs/1` builds a `BreadcrumbList` from `[{"Home", url}, "Pricing"]`.
   Positions are filled in. The last entry may omit its URL, as Google allows.
-- `to_script_tag/2` and the `json_ld` component accept `nonce:` for a Content Security
-  Policy. The value is HTML-escaped.
+- No `nonce` option (dropped on 2026-12-22). A Content Security Policy applies only to
+  scripts that run, and the
+  [HTML standard](https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element)
+  stops processing JSON-LD before that check. Chrome does not block it either. The docs
+  say so.
 
 ---
 

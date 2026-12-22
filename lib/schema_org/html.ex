@@ -20,7 +20,8 @@ if Code.ensure_loaded?(Phoenix.Component) do
         <SchemaOrg.HTML.json_ld data={[@organization, @website]} />
 
     The output is HTML-safe: a value containing `</script>` cannot break out of
-    the tag (see `SchemaOrg.to_script_tag/1`).
+    the tag. It needs no nonce under a Content Security Policy (see
+    `SchemaOrg.to_script_tag/1`).
     """
     attr :data, :any, required: true, doc: "a SchemaOrg struct or a list of them"
 
