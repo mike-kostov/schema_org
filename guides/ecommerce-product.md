@@ -19,6 +19,7 @@ product = %SchemaOrg.Product{
     url: "https://example.com/chair",
     price: 249.99,
     price_currency: "USD",
+    valid_from: ~D[2026-12-01],
     price_valid_until: ~D[2027-12-31],
     availability: SchemaOrg.ItemAvailability.in_stock(),
     item_condition: SchemaOrg.OfferItemCondition.new_condition(),
@@ -71,6 +72,7 @@ produces:
     "url": "https://example.com/chair",
     "price": 249.99,
     "priceCurrency": "USD",
+    "validFrom": "2026-12-01",
     "priceValidUntil": "2027-12-31",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
@@ -130,6 +132,8 @@ Google has two kinds of product results, with different rules (checked on 2026-1
 The example above has everything a merchant listing needs. Also:
 
 - `gtin` is the number under the barcode. It holds digits only.
+- `valid_from` is the first day of the price. It is optional, but the Rich Results Test
+  reports a missing one as a non-critical issue.
 - Google may hide the listing once `price_valid_until` has passed. Leave the field out if the
   price has no end date.
 - Mark up ratings and reviews only if visitors can see them on the page.
