@@ -46,8 +46,9 @@ produces:
 - **Recommended:** `operating_system` and `application_category`. The category must be one
   from Google's list, such as `BusinessApplication`, `DeveloperApplication` or
   `GameApplication`.
-- [Ratings must come from your users](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
-  and be visible on the page. Don't copy them from other sites.
+- [Ratings must come from your users](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+  and be visible on the page.
+  [Don't copy them from other sites.](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
 
 ## Games
 
@@ -88,7 +89,7 @@ produces:
 
 ## Embed it in a page
 
-Use `SchemaOrg.to_script_tag(app)`, or in a Phoenix HEEx template:
+Use `SchemaOrg.to_script_tag(app)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@app} />

@@ -64,6 +64,7 @@ produces:
 - `main_entity` is required: a `Person` or an `Organization` with a `name`. Put a social media
   handle in `alternate_name`, unless it is the only name you have.
 - `interaction_statistic` counts what others do, such as the followers of this person.
+  Count only what happens on your own site, not followers on a social network.
   `agent_interaction_statistic` counts what the person does, such as the posts they wrote.
 - Don't use it for the home page of a shop.
 
@@ -72,7 +73,7 @@ Point to the page from your articles with the `url` of the author, as in
 
 ## Embed it in a page
 
-Use `SchemaOrg.to_script_tag(page)`, or in a Phoenix HEEx template:
+Use `SchemaOrg.to_script_tag(page)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@page} />

@@ -111,7 +111,8 @@ produces:
 - Use the most specific type: `Restaurant`, `DaySpa` or `HealthClub` instead of
   `LocalBusiness`.
 - Describe each location as its own business, ideally on its own page.
-- `latitude` and `longitude` need at least five decimal places.
+- `latitude` and `longitude` need at least five decimal places. If the last one is a zero, use a
+  string such as `"40.76130"`, because Elixir drops the zero from a number.
 - **Opening hours:** to close after midnight, use the closing time of the next day, as on
   Saturday above. `00:00` to `00:00` means closed all day, and `00:00` to `23:59` means open
   all day. Use `valid_from` and `valid_through` for holidays and seasons.
@@ -127,7 +128,13 @@ business =
   SchemaOrg.multi_type([
     %SchemaOrg.Electrician{
       name: "Acme Home Services",
-      address: %SchemaOrg.PostalAddress{address_locality: "New York", address_country: "US"}
+      address: %SchemaOrg.PostalAddress{
+        street_address: "148 W 51st St",
+        address_locality: "New York",
+        address_region: "NY",
+        postal_code: "10019",
+        address_country: "US"
+      }
     },
     %SchemaOrg.Plumber{}
   ])
@@ -144,7 +151,10 @@ produces:
   "name": "Acme Home Services",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "148 W 51st St",
     "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10019",
     "addressCountry": "US"
   }
 }
@@ -152,7 +162,7 @@ produces:
 
 ## Embed it in a page
 
-Use `SchemaOrg.to_script_tag(restaurant)`, or in a Phoenix HEEx template:
+Use `SchemaOrg.to_script_tag(restaurant)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@restaurant} />

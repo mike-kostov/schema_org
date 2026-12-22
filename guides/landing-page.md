@@ -10,8 +10,9 @@ thing is described once:
 ```elixir
 organization = %SchemaOrg.Organization{
   id: "https://example.com/#organization",
-  name: "Acme Inc.",
-  url: "https://example.com",
+  name: "Acme",
+  legal_name: "Acme Inc.",
+  url: "https://example.com/",
   logo: "https://example.com/logo.png",
   same_as: ["https://social.example/@acme", "https://video.example/@acme"],
   contact_point: %SchemaOrg.ContactPoint{
@@ -23,12 +24,12 @@ organization = %SchemaOrg.Organization{
 site = %SchemaOrg.WebSite{
   id: "https://example.com/#website",
   name: "Acme",
-  url: "https://example.com",
+  url: "https://example.com/",
   publisher: SchemaOrg.ref(organization)
 }
 
 breadcrumbs = %{
-  SchemaOrg.breadcrumbs([{"Home", "https://example.com"}, "Pricing"])
+  SchemaOrg.breadcrumbs([{"Home", "https://example.com/"}, "Pricing"])
   | id: "https://example.com/pricing#breadcrumbs"
 }
 
@@ -63,8 +64,9 @@ produces:
     {
       "@type": "Organization",
       "@id": "https://example.com/#organization",
-      "name": "Acme Inc.",
-      "url": "https://example.com",
+      "name": "Acme",
+      "legalName": "Acme Inc.",
+      "url": "https://example.com/",
       "logo": "https://example.com/logo.png",
       "sameAs": ["https://social.example/@acme", "https://video.example/@acme"],
       "contactPoint": {
@@ -77,7 +79,7 @@ produces:
       "@type": "WebSite",
       "@id": "https://example.com/#website",
       "name": "Acme",
-      "url": "https://example.com",
+      "url": "https://example.com/",
       "publisher": { "@id": "https://example.com/#organization" }
     },
     {
@@ -91,7 +93,7 @@ produces:
       "@type": "BreadcrumbList",
       "@id": "https://example.com/pricing#breadcrumbs",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com" },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
         { "@type": "ListItem", "position": 2, "name": "Pricing" }
       ]
     },
@@ -116,18 +118,12 @@ An `id` must be the same wherever you use it. A common choice is the URL of the 
 > **Google no longer shows FAQ rich results** (since May 2026). `FAQPage` is still valid
 > Schema.org and other consumers may read it, but don't expect a visual result in Google
 > Search. See
-> [Google's changelog](https://developers.google.com/search/updates#removing-faq-rich-result)
+> [Google's changelog](https://developers.google.com/search/updates#deprecating-the-faq-rich-result-feature)
 > (checked on 2026-12-22).
 
 ## Embed it in a page
 
-One `<script>` tag carries the whole graph:
-
-```elixir
-SchemaOrg.to_script_tag(nodes)   # HTML-safe <script type="application/ld+json"> string
-```
-
-In a Phoenix HEEx template (needs `:phoenix_live_view`):
+Use `SchemaOrg.to_script_tag(nodes)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@nodes} />

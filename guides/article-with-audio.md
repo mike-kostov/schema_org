@@ -48,11 +48,7 @@ Schema.org's [`PodcastEpisode`](https://schema.org/PodcastEpisode) and
 
 ## Embed it in a page
 
-```elixir
-SchemaOrg.to_script_tag(article)   # HTML-safe <script type="application/ld+json"> string
-```
-
-In a Phoenix HEEx template (needs `:phoenix_live_view`):
+Use `SchemaOrg.to_script_tag(article)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@article} />

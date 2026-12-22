@@ -16,11 +16,11 @@ article = %SchemaOrg.BlogPosting{
   date_modified: ~U[2026-07-02 09:30:00Z],
   author: [
     %SchemaOrg.Person{name: "Mike Kostov", url: "https://example.com/authors/mike"},
-    %SchemaOrg.Person{name: "Jane Doe", same_as: "https://social.example/@jane"}
+    %SchemaOrg.Person{name: "Jane Doe", url: "https://example.com/authors/jane"}
   ],
   publisher: %SchemaOrg.Organization{
-    name: "Acme Inc.",
-    url: "https://example.com",
+    name: "Acme",
+    url: "https://example.com/",
     logo: "https://example.com/logo.png"
   }
 }
@@ -52,13 +52,13 @@ produces:
     {
       "@type": "Person",
       "name": "Jane Doe",
-      "sameAs": "https://social.example/@jane"
+      "url": "https://example.com/authors/jane"
     }
   ],
   "publisher": {
     "@type": "Organization",
-    "name": "Acme Inc.",
-    "url": "https://example.com",
+    "name": "Acme",
+    "url": "https://example.com/",
     "logo": "https://example.com/logo.png"
   }
 }
@@ -69,6 +69,7 @@ produces:
 [Google requires no property](https://developers.google.com/search/docs/appearance/structured-data/article)
 for articles, but recommends these (checked on 2026-12-22):
 
+- **Headline:** keep it short, because Google may cut a long one.
 - **Authors:** one node per author, not `"Mike Kostov and Jane Doe"` in one name. Keep job
   titles out of `name`, and add a `url` or `same_as` that identifies the person. A good `url`
   is a [profile page](profile-page.md).
@@ -82,11 +83,7 @@ To attach media to the article, see [Article with a video clip](article-with-vid
 
 ## Embed it in a page
 
-```elixir
-SchemaOrg.to_script_tag(article)   # HTML-safe <script type="application/ld+json"> string
-```
-
-In a Phoenix HEEx template (needs `:phoenix_live_view`):
+Use `SchemaOrg.to_script_tag(article)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@article} />

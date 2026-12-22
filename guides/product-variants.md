@@ -165,7 +165,7 @@ page, leave out the `url` of the group. Google's page shows an example.
 
 ## Embed it in a page
 
-Use `SchemaOrg.to_script_tag([group, shipping, returns])`, or in a Phoenix HEEx template:
+Use `SchemaOrg.to_script_tag([group, shipping, returns])`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={[@group, @shipping, @returns]} />

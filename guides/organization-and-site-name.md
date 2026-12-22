@@ -134,8 +134,10 @@ Google's rules below were checked on 2026-12-22.
 
 ## Site name
 
-[Google reads the site name](https://developers.google.com/search/docs/appearance/site-names)
-from the `WebSite` node on the home page only:
+A `WebSite` node on the home page tells Google
+[which site name you prefer](https://developers.google.com/search/docs/appearance/site-names).
+Google also looks at the title, headings and `og:site_name` of that page, so use the same name
+everywhere. It may still choose another one.
 
 - `name` and `url` are required. The URL is that of the home page, such as
   `https://example.com/`.
@@ -148,7 +150,7 @@ from the `WebSite` node on the home page only:
 
 - [Google requires no property](https://developers.google.com/search/docs/appearance/structured-data/organization),
   so add those that apply to you. Use the most specific type, such as `OnlineStore` for a
-  web shop.
+  web shop, and the same `name` as for the site.
 - Put the node on the home page or on one page about the organization, not on every page.
 - The logo must be at least 112 × 112 pixels.
 
@@ -165,7 +167,7 @@ from the `WebSite` node on the home page only:
 
 ## Embed it in a page
 
-Use `SchemaOrg.to_script_tag([site, shop])`, or in a Phoenix HEEx template:
+Use `SchemaOrg.to_script_tag([site, shop])`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={[@site, @shop]} />

@@ -11,7 +11,8 @@ and were checked on 2026-12-22.
 2. **Describe what the page is about.** Use the most specific type: `Restaurant`, not
    `LocalBusiness`.
 3. **Include every required property.** If one is missing, there is no rich result. The library
-   doesn't check this, because Google changes its rules often. Each guide lists the current ones.
+   doesn't check this, because Google changes its rules often. The guides list the
+   current ones, with links.
 4. **Prefer a few complete properties** to many incomplete ones, as
    [Google advises](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data).
 5. **Keep it current.** Update prices, availability and dates together with the page.
@@ -35,7 +36,8 @@ Even correct markup doesn't guarantee a rich result: Google decides for each sea
 | Author or user | [Profile page](profile-page.md) |
 | Page with several of these | [Complex landing page](landing-page.md) |
 
-Most pages also benefit from a breadcrumb trail, which `SchemaOrg.breadcrumbs/1` builds:
+Most pages also benefit from a breadcrumb trail, which `SchemaOrg.breadcrumbs/1` builds.
+[Google needs at least two entries](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb):
 
 ```elixir
 trail =
@@ -93,11 +95,9 @@ longer shows it:
 
 | Feature | Since |
 |---|---|
-| FAQ (`FAQPage`) | [May 2026](https://developers.google.com/search/updates#removing-faq-rich-result) |
-| Practice problems (`Quiz`) | [January 2026](https://developers.google.com/search/updates#removing-practice-problems) |
-| Course info, estimated salary, learning video, special announcement, vehicle listing | [September 2025](https://developers.google.com/search/blog/2025/06/simplifying-search-results) |
+| FAQ (`FAQPage`) | [May 2026](https://developers.google.com/search/updates#deprecating-the-faq-rich-result-feature) |
+| Practice problems | [January 2026](https://developers.google.com/search/updates#removing-practice-problems) |
+| `Dataset`, now used only by [Dataset Search](https://datasetsearch.research.google.com) | [November 2025](https://developers.google.com/search/updates#simplification-nov) |
+| Course info, estimated salary, fact check (`ClaimReview`), learning video, special announcement, vehicle listing | [September 2025](https://developers.google.com/search/blog/2025/06/simplifying-search-results) |
 | Sitelinks search box (`SearchAction` in a `WebSite`) | [November 2024](https://developers.google.com/search/blog/2024/10/sitelinks-search-box) |
 | How-to (`HowTo`) | [September 2023](https://developers.google.com/search/updates#how-to-deprecation) |
-
-Google is also [phasing out fact checks](https://developers.google.com/search/docs/appearance/structured-data/factcheck)
-(`ClaimReview`) in Search. Its Fact Check Explorer still uses them.

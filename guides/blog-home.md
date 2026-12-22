@@ -10,7 +10,7 @@ blog = %SchemaOrg.Blog{
   url: "https://example.com/blog",
   description: "Engineering notes from the Acme team.",
   publisher: %SchemaOrg.Organization{
-    name: "Acme Inc.",
+    name: "Acme",
     logo: %SchemaOrg.ImageObject{url: "https://example.com/logo.png"}
   }
 }
@@ -29,7 +29,7 @@ produces:
   "description": "Engineering notes from the Acme team.",
   "publisher": {
     "@type": "Organization",
-    "name": "Acme Inc.",
+    "name": "Acme",
     "logo": { "@type": "ImageObject", "url": "https://example.com/logo.png" }
   }
 }
@@ -50,7 +50,7 @@ A `WebSite` with a `SearchAction` describes the search page of your site.
 ```elixir
 site = %SchemaOrg.WebSite{
   name: "Acme",
-  url: "https://example.com",
+  url: "https://example.com/",
   potential_action: %SchemaOrg.SearchAction{
     target: "https://example.com/search?q={search_term_string}",
     inputs: [query: "required name=search_term_string"]
@@ -67,7 +67,7 @@ produces:
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Acme",
-  "url": "https://example.com",
+  "url": "https://example.com/",
   "potentialAction": {
     "@type": "SearchAction",
     "target": "https://example.com/search?q={search_term_string}",
@@ -81,11 +81,7 @@ Google still uses `WebSite` to find the name of your site: see
 
 ## Embed it in a page
 
-```elixir
-SchemaOrg.to_script_tag(blog)   # HTML-safe <script type="application/ld+json"> string
-```
-
-In a Phoenix HEEx template (needs `:phoenix_live_view`):
+Use `SchemaOrg.to_script_tag(blog)`, or in a Phoenix HEEx template (needs `:phoenix_live_view`):
 
 ```heex
 <SchemaOrg.HTML.json_ld data={@blog} />

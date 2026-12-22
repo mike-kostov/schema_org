@@ -58,8 +58,8 @@ both.
 
 ## Guides
 
-Examples to copy, with Google's current rules. `test/examples_test.exs` checks the output of
-each one:
+Examples to copy, with Google's current rules. `test/examples_test.exs` checks the JSON
+of each one:
 
 - [SEO checklist](https://github.com/mike-kostov/schema_org/blob/main/guides/seo-checklist.md)
 - [Organization and site name](https://github.com/mike-kostov/schema_org/blob/main/guides/organization-and-site-name.md)

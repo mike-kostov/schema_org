@@ -12,7 +12,7 @@ defmodule SchemaOrg.ExamplesTest do
   for path <- @guides do
     test "#{path} shows the exact output of its code" do
       path = unquote(path)
-      {outputs, binding} = run(path)
+      {outputs, variables} = run(path)
 
       assert outputs != [], "#{path} has no example with its JSON output"
 
@@ -23,7 +23,7 @@ defmodule SchemaOrg.ExamplesTest do
 
       # The guides use struct literals, which accept any value. The checked constructors
       # show whether the nested types are what Schema.org expects.
-      for {_name, value} <- binding, node <- List.wrap(value), checkable?(node) do
+      for node <- nodes(variables) do
         fields = node |> Map.from_struct() |> Map.reject(fn {_field, value} -> value == nil end)
         assert node.__struct__.new(fields) == node
       end
@@ -64,39 +64,52 @@ defmodule SchemaOrg.ExamplesTest do
            }
   end
 
-  # Returns `{line, json, value}` for each `json` block, and the guide's variables.
+  # Returns `{line, json, value}` for each `json` block, and the values of the variables
+  # after each `elixir` block.
   defp run(path) do
-    {outputs, _value, binding} =
+    {outputs, value, _binding, variables} =
       path
       |> blocks()
-      |> Enum.reduce({[], nil, []}, fn
-        {"elixir", line, code}, {outputs, _value, binding} ->
+      |> Enum.reduce({[], nil, [], []}, fn
+        {"elixir", line, code}, {outputs, value, binding, variables} ->
+          refute json?(value), "#{path}:#{line} follows an example without its JSON output"
           {value, binding} = Code.eval_string(code, binding, file: path, line: line)
-          {outputs, value, binding}
+          {outputs, value, binding, Keyword.values(binding) ++ variables}
 
-        {"json", line, json}, {outputs, value, binding} ->
-          {[{line, json, value} | outputs], nil, binding}
+        {"json", line, json}, {outputs, value, binding, variables} ->
+          {[{line, json, value} | outputs], nil, binding, variables}
 
         {_language, _line, _code}, acc ->
           acc
       end)
 
-    {outputs, binding}
+    refute json?(value), "the last example of #{path} has no JSON output"
+    {outputs, Enum.uniq(variables)}
   end
 
   # The fenced blocks as `{language, first line number, code}`.
   defp blocks(path) do
     text = File.read!(path)
+    blocks = Regex.scan(~r/^```(\w+)\n(.*?)^```$/ms, text, return: :index)
 
-    for [{start, _}, {lang_at, lang_length}, {code_at, code_length}] <-
-          Regex.scan(~r/^```(\w+)\n(.*?)^```$/ms, text, return: :index) do
+    assert length(String.split(text, "```")) - 1 == 2 * length(blocks),
+           "#{path} has a code block without a language, or with indentation"
+
+    for [{start, _}, {lang_at, lang_length}, {code_at, code_length}] <- blocks do
       line = text |> binary_part(0, start) |> String.split("\n") |> length()
       {binary_part(text, lang_at, lang_length), line + 1, binary_part(text, code_at, code_length)}
     end
   end
 
-  defp checkable?(%module{}),
-    do: Code.ensure_loaded?(module) and function_exported?(module, :new, 1)
+  defp json?(value), do: is_binary(value) and String.starts_with?(value, "{")
 
-  defp checkable?(_value), do: false
+  # The Schema.org structs in a variable of a guide.
+  defp nodes(values) when is_list(values), do: Enum.flat_map(values, &nodes/1)
+  defp nodes(%SchemaOrg.MultiType{parts: parts}), do: parts
+
+  defp nodes(%module{} = node) do
+    if function_exported?(module, :__schema_org__, 0), do: [node], else: []
+  end
+
+  defp nodes(_value), do: []
 end

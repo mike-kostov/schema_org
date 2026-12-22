@@ -139,9 +139,9 @@ If a product comes in several sizes or colours, see [Product variants](product-v
 
 ## Policies for the whole shop
 
-If all products ship and return the same way, describe the policies once, as shown in
-[Organization and site name](organization-and-site-name.md). An offer can then point to them
-by `id`:
+If all products ship and return the same way, Google recommends that you describe the policies
+once, as shown in [Organization and site name](organization-and-site-name.md), and put them in
+an offer only when a product differs. An offer can point to the shop-wide policies by `id`:
 
 ```elixir
 offer = %SchemaOrg.Offer{
