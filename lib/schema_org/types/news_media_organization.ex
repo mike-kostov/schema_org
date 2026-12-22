@@ -100,10 +100,14 @@ defmodule SchemaOrg.NewsMediaOrganization do
   * `:url` - URL
   * `:vat_id` - text
   * `:verification_fact_checking_policy` - `SchemaOrg.CreativeWork` or URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_type,

@@ -20,10 +20,14 @@ defmodule SchemaOrg.WarrantyPromise do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
   * `:warranty_scope` - `SchemaOrg.WarrantyScope`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :description,

@@ -91,10 +91,14 @@ defmodule SchemaOrg.ProductGroup do
   * `:varies_by` - `SchemaOrg.DefinedTerm`, `SchemaOrg.PropertyValue` or text
   * `:weight` - `SchemaOrg.QuantitativeValue` or mass
   * `:width` - `SchemaOrg.QuantitativeValue` or distance
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :aggregate_rating,

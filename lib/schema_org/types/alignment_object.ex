@@ -24,10 +24,14 @@ defmodule SchemaOrg.AlignmentObject do
   * `:target_name` - text
   * `:target_url` - URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alignment_type,
     :alternate_name,

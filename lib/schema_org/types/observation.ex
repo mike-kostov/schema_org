@@ -39,10 +39,14 @@ defmodule SchemaOrg.Observation do
   * `:value` - `SchemaOrg.QualitativeValue`, `SchemaOrg.StructuredValue`, boolean, number or text
   * `:value_reference` - `SchemaOrg.DefinedTerm`, `SchemaOrg.Enumeration`, `SchemaOrg.MeasurementTypeEnumeration`, `SchemaOrg.PropertyValue`, `SchemaOrg.QualitativeValue`, `SchemaOrg.QuantitativeValue`, `SchemaOrg.StructuredValue` or text
   * `:variable_measured` - `SchemaOrg.Property`, `SchemaOrg.PropertyValue`, `SchemaOrg.StatisticalVariable` or text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :alternate_name,

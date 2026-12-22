@@ -40,10 +40,14 @@ defmodule SchemaOrg.MerchantReturnPolicy do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
   * `:valid_for_member_tier` - `SchemaOrg.MemberProgramTier`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :alternate_name,

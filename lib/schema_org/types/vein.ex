@@ -37,10 +37,14 @@ defmodule SchemaOrg.Vein do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:tributary` - `SchemaOrg.AnatomicalStructure`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :associated_pathophysiology,

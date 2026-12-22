@@ -24,10 +24,14 @@ defmodule SchemaOrg.DeliveryTimeSettings do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:transit_time_label` - text
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :delivery_time,

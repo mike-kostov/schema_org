@@ -143,10 +143,14 @@ defmodule SchemaOrg.IndividualPhysician do
   * `:url` - URL
   * `:us_npi` - text
   * `:vat_id` - text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_property,

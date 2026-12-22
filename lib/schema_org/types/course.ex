@@ -145,10 +145,14 @@ defmodule SchemaOrg.Course do
   * `:word_count` - integer
   * `:work_example` - `SchemaOrg.CreativeWork`
   * `:work_translation` - `SchemaOrg.CreativeWork`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :abstract,
     :access_mode,

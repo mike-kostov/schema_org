@@ -22,10 +22,14 @@ defmodule SchemaOrg.OwnershipInfo do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:type_of_good` - `SchemaOrg.Product` or `SchemaOrg.Service`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :acquired_from,
     :additional_type,
     :alternate_name,

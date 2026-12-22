@@ -40,10 +40,14 @@ defmodule SchemaOrg.ReceiveAction do
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:to_location` - `SchemaOrg.Place`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_process,
     :action_status,
     :additional_type,

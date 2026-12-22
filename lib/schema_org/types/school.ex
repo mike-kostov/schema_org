@@ -129,10 +129,14 @@ defmodule SchemaOrg.School do
   * `:unnamed_sources_policy` - `SchemaOrg.CreativeWork` or URL
   * `:url` - URL
   * `:vat_id` - text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_payment_method,
     :actionable_feedback_policy,
     :additional_property,

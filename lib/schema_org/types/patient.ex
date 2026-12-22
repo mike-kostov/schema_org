@@ -99,10 +99,14 @@ defmodule SchemaOrg.Patient do
   * `:weight` - `SchemaOrg.QuantitativeValue` or mass
   * `:work_location` - `SchemaOrg.ContactPoint` or `SchemaOrg.Place`
   * `:works_for` - `SchemaOrg.Organization`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_name,
     :additional_type,
     :address,

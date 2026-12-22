@@ -20,10 +20,14 @@ defmodule SchemaOrg.BedDetails do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:type_of_bed` - `SchemaOrg.BedType` or text
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :description,

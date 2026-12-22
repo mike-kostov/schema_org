@@ -36,10 +36,14 @@ defmodule SchemaOrg.TaxiReservation do
   * `:total_price` - `SchemaOrg.PriceSpecification`, number or text
   * `:under_name` - `SchemaOrg.Organization` or `SchemaOrg.Person`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :booking_agent,

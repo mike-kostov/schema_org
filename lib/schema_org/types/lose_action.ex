@@ -32,10 +32,14 @@ defmodule SchemaOrg.LoseAction do
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:url` - URL
   * `:winner` - `SchemaOrg.Person`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_process,
     :action_status,
     :additional_type,

@@ -22,10 +22,14 @@ defmodule SchemaOrg.Taxon do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:taxon_rank` - `SchemaOrg.PropertyValue`, text or URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :child_taxon,

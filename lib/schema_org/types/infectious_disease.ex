@@ -46,10 +46,14 @@ defmodule SchemaOrg.InfectiousDisease do
   * `:transmission_method` - text
   * `:typical_test` - `SchemaOrg.MedicalTest`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :associated_anatomy,

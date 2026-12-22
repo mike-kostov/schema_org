@@ -35,10 +35,14 @@ defmodule SchemaOrg.ReplaceAction do
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:target_collection` - `SchemaOrg.Thing`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_process,
     :action_status,
     :additional_type,

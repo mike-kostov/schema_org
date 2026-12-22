@@ -41,10 +41,14 @@ defmodule SchemaOrg.Flight do
   * `:trip_origin` - `SchemaOrg.Place`
   * `:url` - URL
   * `:web_checkin_time` - date and time
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :aircraft,
     :alternate_name,

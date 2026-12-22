@@ -23,10 +23,14 @@ defmodule SchemaOrg.TypeAndQuantityNode do
   * `:unit_code` - text or URL
   * `:unit_text` - text
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :amount_of_this_good,

@@ -37,10 +37,14 @@ defmodule SchemaOrg.BuyAction do
   * `:url` - URL
   * `:vendor` - `SchemaOrg.Organization` or `SchemaOrg.Person`. Superseded by `:seller`.
   * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty` of `SchemaOrg.Demand` or `SchemaOrg.Offer`.
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_process,
     :action_status,
     :additional_type,

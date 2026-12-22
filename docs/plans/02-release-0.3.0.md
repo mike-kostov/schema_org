@@ -97,7 +97,7 @@ Tasks separated by commas are independent of each other.
     `id` raises; the generator raises if a property would take a reserved name.
   - *Files:* template, `generator.ex`, `lib/schema_org.ex`, tests, ADR-006
 
-- [ ] **Task 10: Add `inputs` and `outputs`.** *Scope: S, plus output*
+- [x] **Task 10: Add `inputs` and `outputs`.** *Scope: S, plus output*
   - *Accept:* `startOffset-input`, `query-input` and an `Order` with `url-output` match
     the documented JSON; an unknown key raises.
   - *Files:* template, `lib/schema_org.ex`, tests

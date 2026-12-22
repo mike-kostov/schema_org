@@ -123,10 +123,14 @@ defmodule SchemaOrg.Vehicle do
   * `:weight_total` - `SchemaOrg.QuantitativeValue`
   * `:wheelbase` - `SchemaOrg.QuantitativeValue`
   * `:width` - `SchemaOrg.QuantitativeValue` or distance
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :acceleration_time,
     :additional_property,
     :additional_type,

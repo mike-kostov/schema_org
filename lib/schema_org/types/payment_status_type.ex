@@ -21,10 +21,14 @@ defmodule SchemaOrg.PaymentStatusType do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:superseded_by` - `SchemaOrg.Class`, `SchemaOrg.Enumeration` or `SchemaOrg.Property`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :description,

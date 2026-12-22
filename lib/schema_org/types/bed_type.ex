@@ -27,10 +27,14 @@ defmodule SchemaOrg.BedType do
   * `:superseded_by` - `SchemaOrg.Class`, `SchemaOrg.Enumeration` or `SchemaOrg.Property`
   * `:url` - URL
   * `:value_reference` - `SchemaOrg.DefinedTerm`, `SchemaOrg.Enumeration`, `SchemaOrg.MeasurementTypeEnumeration`, `SchemaOrg.PropertyValue`, `SchemaOrg.QualitativeValue`, `SchemaOrg.QuantitativeValue`, `SchemaOrg.StructuredValue` or text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :alternate_name,

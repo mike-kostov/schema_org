@@ -36,10 +36,14 @@ defmodule SchemaOrg.SellAction do
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:url` - URL
   * `:warranty_promise` - `SchemaOrg.WarrantyPromise`. Superseded by `:warranty` of `SchemaOrg.Demand` or `SchemaOrg.Offer`.
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_process,
     :action_status,
     :additional_type,

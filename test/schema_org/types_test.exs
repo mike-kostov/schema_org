@@ -24,7 +24,8 @@ defmodule SchemaOrg.TypesTest do
 
   test "every type has the fields that are not Schema.org properties" do
     for module <- @modules do
-      assert %{id: nil} = struct(module), "#{inspect(module)} lacks a field"
+      assert %{id: nil, inputs: nil, outputs: nil} = struct(module),
+             "#{inspect(module)} lacks a field"
     end
   end
 

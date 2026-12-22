@@ -30,10 +30,14 @@ defmodule SchemaOrg.PropertyValue do
   * `:value` - `SchemaOrg.QualitativeValue`, `SchemaOrg.StructuredValue`, boolean, number or text
   * `:value_group` - text
   * `:value_reference` - `SchemaOrg.DefinedTerm`, `SchemaOrg.Enumeration`, `SchemaOrg.MeasurementTypeEnumeration`, `SchemaOrg.PropertyValue`, `SchemaOrg.QualitativeValue`, `SchemaOrg.QuantitativeValue`, `SchemaOrg.StructuredValue` or text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :description,

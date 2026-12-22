@@ -30,10 +30,14 @@ defmodule SchemaOrg.ParcelDelivery do
   * `:tracking_number` - text
   * `:tracking_url` - URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :carrier,

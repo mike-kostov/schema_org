@@ -32,10 +32,14 @@ defmodule SchemaOrg.MedicalTestPanel do
   * `:url` - URL
   * `:used_to_diagnose` - `SchemaOrg.MedicalCondition`
   * `:uses_device` - `SchemaOrg.MedicalDevice`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :affected_by,
     :alternate_name,

@@ -42,10 +42,14 @@ defmodule SchemaOrg.EducationalOccupationalProgram do
   * `:training_salary` - `SchemaOrg.MonetaryAmountDistribution`
   * `:typical_credits_per_term` - `SchemaOrg.StructuredValue` or integer
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :application_deadline,

@@ -36,10 +36,14 @@ defmodule SchemaOrg.CommentAction do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:target` - `SchemaOrg.EntryPoint` or URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :action_process,
     :action_status,

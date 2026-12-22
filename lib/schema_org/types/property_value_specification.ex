@@ -29,10 +29,14 @@ defmodule SchemaOrg.PropertyValueSpecification do
   * `:value_name` - text
   * `:value_pattern` - text
   * `:value_required` - boolean
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :default_value,

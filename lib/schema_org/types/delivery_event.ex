@@ -65,10 +65,14 @@ defmodule SchemaOrg.DeliveryEvent do
   * `:url` - URL
   * `:work_featured` - `SchemaOrg.CreativeWork`
   * `:work_performed` - `SchemaOrg.CreativeWork`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :access_code,
     :actor,

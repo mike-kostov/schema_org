@@ -40,10 +40,14 @@ defmodule SchemaOrg.Order do
   * `:seller` - `SchemaOrg.Organization` or `SchemaOrg.Person`
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_offer,
     :additional_type,
     :alternate_name,

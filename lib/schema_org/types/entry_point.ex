@@ -25,10 +25,14 @@ defmodule SchemaOrg.EntryPoint do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
   * `:url_template` - text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :action_application,
     :action_platform,
     :additional_type,

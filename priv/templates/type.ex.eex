@@ -1,9 +1,11 @@
 defmodule SchemaOrg.<%= module_name %> do
   @moduledoc ~S"""
 <%= moduledoc %>
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
-  defstruct <%= inspect([:id | Enum.map(properties, & &1.field)], limit: :infinity) %>
+  defstruct <%= inspect([:id, :inputs, :outputs | Enum.map(properties, & &1.field)], limit: :infinity) %>
 
   @json_keys %{<%= Enum.map_join(properties, ", ", fn p -> "#{p.func}: #{inspect(p.json_key)}" end) %>}
 

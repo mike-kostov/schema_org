@@ -78,10 +78,14 @@ defmodule SchemaOrg.Offer do
   * `:valid_from` - date or date and time
   * `:valid_through` - date or date and time
   * `:warranty` - `SchemaOrg.WarrantyPromise`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_payment_method,
     :add_on,
     :additional_property,

@@ -69,10 +69,14 @@ defmodule SchemaOrg.CreditCard do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:terms_of_service` - text or URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :aggregate_rating,
     :alternate_name,

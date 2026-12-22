@@ -27,10 +27,14 @@ defmodule SchemaOrg.StatisticalVariable do
   * `:stat_type` - `SchemaOrg.Property`, text or URL
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :constraint_property,

@@ -217,4 +217,111 @@ defmodule SchemaOrgTest do
       end
     end
   end
+
+  # The expected JSON comes from https://schema.org/docs/actions.html and Google's docs.
+  describe "inputs and outputs" do
+    test "a seek action, as Google documents it" do
+      action = %SchemaOrg.SeekToAction{
+        target: "https://video.example.com/watch/videoID?t={seek_to_second_number}",
+        inputs: [start_offset: "required name=seek_to_second_number"]
+      }
+
+      assert SchemaOrg.to_map(action) == %{
+               "@type" => "SeekToAction",
+               "target" => "https://video.example.com/watch/videoID?t={seek_to_second_number}",
+               "startOffset-input" => "required name=seek_to_second_number"
+             }
+    end
+
+    test "a search action, as Schema.org documents it" do
+      action = %SchemaOrg.SearchAction{
+        target: "http://example.com/search?q={q}",
+        inputs: [query: "required maxlength=100 name=q"]
+      }
+
+      assert SchemaOrg.to_map(action) == %{
+               "@type" => "SearchAction",
+               "target" => "http://example.com/search?q={q}",
+               "query-input" => "required maxlength=100 name=q"
+             }
+    end
+
+    test "outputs on the result of an action, as Schema.org documents it" do
+      action = %SchemaOrg.BuyAction{
+        target: %SchemaOrg.EntryPoint{
+          url_template: "https://example.com/products/ipod/buy",
+          encoding_type: "application/ld+json",
+          content_type: "application/ld+json"
+        },
+        result: %SchemaOrg.Order{
+          outputs: [
+            url: "required",
+            confirmation_number: "required",
+            order_number: "required",
+            order_status: "required"
+          ]
+        }
+      }
+
+      assert SchemaOrg.to_map(action) == %{
+               "@type" => "BuyAction",
+               "target" => %{
+                 "@type" => "EntryPoint",
+                 "urlTemplate" => "https://example.com/products/ipod/buy",
+                 "encodingType" => "application/ld+json",
+                 "contentType" => "application/ld+json"
+               },
+               "result" => %{
+                 "@type" => "Order",
+                 "url-output" => "required",
+                 "confirmationNumber-output" => "required",
+                 "orderNumber-output" => "required",
+                 "orderStatus-output" => "required"
+               }
+             }
+    end
+
+    test "a property can have a value, an input and an output, and maps work too" do
+      review = %SchemaOrg.Review{
+        url: "https://example.com/r/1",
+        inputs: %{url: "required"},
+        outputs: %{url: "required"}
+      }
+
+      assert SchemaOrg.to_map(review) == %{
+               "@type" => "Review",
+               "url" => "https://example.com/r/1",
+               "url-input" => "required",
+               "url-output" => "required"
+             }
+    end
+
+    test "a value can be a PropertyValueSpecification, and nil is dropped" do
+      action = %SchemaOrg.SearchAction{
+        inputs: [
+          query: %SchemaOrg.PropertyValueSpecification{value_required: true, value_name: "q"},
+          url: nil
+        ]
+      }
+
+      assert SchemaOrg.to_map(action) == %{
+               "@type" => "SearchAction",
+               "query-input" => %{
+                 "@type" => "PropertyValueSpecification",
+                 "valueRequired" => true,
+                 "valueName" => "q"
+               }
+             }
+    end
+
+    test "a key that is not a property of the type raises" do
+      for {field, key} <- [inputs: :start_ofset, outputs: :id] do
+        action = struct!(SchemaOrg.SeekToAction, [{field, [{key, "required"}]}])
+
+        assert_raise ArgumentError,
+                     "SchemaOrg.SeekToAction has no property #{inspect(key)}, given in :#{field}",
+                     fn -> SchemaOrg.to_map(action) end
+      end
+    end
+  end
 end

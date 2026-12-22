@@ -65,10 +65,14 @@ defmodule SchemaOrg.CourseInstance do
   * `:url` - URL
   * `:work_featured` - `SchemaOrg.CreativeWork`
   * `:work_performed` - `SchemaOrg.CreativeWork`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :actor,
     :additional_type,

@@ -31,10 +31,14 @@ defmodule SchemaOrg.ParentAudience do
   * `:suggested_measurement` - `SchemaOrg.QuantitativeValue`
   * `:suggested_min_age` - number
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :audience_type,

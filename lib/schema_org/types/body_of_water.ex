@@ -65,10 +65,14 @@ defmodule SchemaOrg.BodyOfWater do
   * `:telephone` - text
   * `:tour_booking_page` - URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :address,

@@ -43,6 +43,19 @@ defmodule SchemaOrg do
 
       SchemaOrg.to_json_ld([org, site])
 
+  ## Action inputs and outputs
+
+  The `:inputs` and `:outputs` fields of every type hold Schema.org's
+  [action annotations](https://schema.org/docs/actions.html#part-4), which are keys such as
+  `startOffset-input`. Name the property by its field:
+
+      %SchemaOrg.SeekToAction{
+        target: "https://example.com/watch?t={seek_to_second_number}",
+        inputs: [start_offset: "required name=seek_to_second_number"]
+      }
+
+  A value is a string or a `SchemaOrg.PropertyValueSpecification`.
+
   ## Embedding in a page
 
   `to_script_tag/1` returns an HTML-safe `<script type="application/ld+json">`
@@ -124,12 +137,32 @@ defmodule SchemaOrg do
 
     for {field, value} <- Map.from_struct(thing),
         value != nil,
+        entry <- entries(field, value, mod, json_keys),
         into: %{"@type" => type},
-        do: {json_key(field, json_keys), encode_value(value)}
+        do: entry
   end
 
-  defp json_key(:id, _json_keys), do: "@id"
-  defp json_key(field, json_keys), do: Map.fetch!(json_keys, field)
+  defp entries(:id, id, _mod, _json_keys), do: [{"@id", encode_value(id)}]
+  defp entries(:inputs, inputs, mod, keys), do: annotations(:inputs, inputs, "-input", mod, keys)
+
+  defp entries(:outputs, outputs, mod, keys),
+    do: annotations(:outputs, outputs, "-output", mod, keys)
+
+  defp entries(field, value, _mod, json_keys),
+    do: [{Map.fetch!(json_keys, field), encode_value(value)}]
+
+  defp annotations(field, annotations, suffix, mod, json_keys) do
+    for {property, value} <- annotations, value != nil do
+      case json_keys do
+        %{^property => json_key} ->
+          {json_key <> suffix, encode_value(value)}
+
+        _ ->
+          raise ArgumentError,
+                "#{inspect(mod)} has no property #{inspect(property)}, given in :#{field}"
+      end
+    end
+  end
 
   defp encode_value(list) when is_list(list),
     do: for(value <- list, value != nil, do: encode_value(value))

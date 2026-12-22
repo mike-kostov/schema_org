@@ -24,10 +24,14 @@ defmodule SchemaOrg.MonetaryAmount do
   * `:valid_from` - date or date and time
   * `:valid_through` - date or date and time
   * `:value` - `SchemaOrg.QualitativeValue`, `SchemaOrg.StructuredValue`, boolean, number or text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :currency,

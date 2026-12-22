@@ -31,10 +31,14 @@ defmodule SchemaOrg.BioChemEntity do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:taxonomic_range` - `SchemaOrg.DefinedTerm`, `SchemaOrg.Taxon`, text or URL
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :associated_disease,

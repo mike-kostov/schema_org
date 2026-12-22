@@ -52,10 +52,14 @@ defmodule SchemaOrg.Demand do
   * `:valid_from` - date or date and time
   * `:valid_through` - date or date and time
   * `:warranty` - `SchemaOrg.WarrantyPromise`
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accepted_payment_method,
     :additional_type,
     :advance_booking_requirement,

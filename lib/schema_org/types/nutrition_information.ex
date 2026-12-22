@@ -30,10 +30,14 @@ defmodule SchemaOrg.NutritionInformation do
   * `:trans_fat_content` - mass
   * `:unsaturated_fat_content` - mass
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :calories,

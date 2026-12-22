@@ -83,10 +83,14 @@ defmodule SchemaOrg.Accommodation do
   * `:tour_booking_page` - URL
   * `:url` - URL
   * `:year_built` - number
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :accommodation_category,
     :accommodation_floor_plan,
     :additional_property,

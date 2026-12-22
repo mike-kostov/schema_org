@@ -435,6 +435,7 @@ defmodule Mix.SchemaOrg.GeneratorTest do
 
       assert source =~ "defmodule SchemaOrg.Product do"
       assert source =~ "def new, do: %__MODULE__{}"
+      assert source =~ "Every type also has the fields `:id`, `:inputs` and `:outputs`"
       assert source =~ ":name"
       assert source =~ ":offers"
       assert source =~ ~s(def __schema_org__, do: %{type: "Product")

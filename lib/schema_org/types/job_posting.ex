@@ -56,10 +56,14 @@ defmodule SchemaOrg.JobPosting do
   * `:url` - URL
   * `:valid_through` - date or date and time
   * `:work_hours` - text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :applicant_location_requirements,

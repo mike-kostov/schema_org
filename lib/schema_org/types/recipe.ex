@@ -153,10 +153,14 @@ defmodule SchemaOrg.Recipe do
   * `:work_example` - `SchemaOrg.CreativeWork`
   * `:work_translation` - `SchemaOrg.CreativeWork`
   * `:yield` - `SchemaOrg.QuantitativeValue` or text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :abstract,
     :access_mode,

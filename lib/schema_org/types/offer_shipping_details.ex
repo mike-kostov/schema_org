@@ -44,10 +44,14 @@ defmodule SchemaOrg.OfferShippingDetails do
   * `:valid_for_member_tier` - `SchemaOrg.MemberProgramTier`
   * `:weight` - `SchemaOrg.QuantitativeValue` or mass
   * `:width` - `SchemaOrg.QuantitativeValue` or distance
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :delivery_time,

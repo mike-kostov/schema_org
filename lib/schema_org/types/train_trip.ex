@@ -32,10 +32,14 @@ defmodule SchemaOrg.TrainTrip do
   * `:train_number` - text
   * `:trip_origin` - `SchemaOrg.Place`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :arrival_platform,

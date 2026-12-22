@@ -67,10 +67,14 @@ defmodule SchemaOrg.TouristAttraction do
   * `:tour_booking_page` - URL
   * `:tourist_type` - `SchemaOrg.Audience` or text
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_property,
     :additional_type,
     :address,

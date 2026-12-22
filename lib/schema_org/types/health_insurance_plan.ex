@@ -27,10 +27,14 @@ defmodule SchemaOrg.HealthInsurancePlan do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:url` - URL
   * `:uses_health_plan_id_standard` - text or URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :additional_type,
     :alternate_name,
     :benefits_summary_url,

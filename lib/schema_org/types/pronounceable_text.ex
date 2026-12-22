@@ -9,9 +9,19 @@ defmodule SchemaOrg.PronounceableText do
   * `:phonetic_text` - text
   * `:speech_to_text_markup` - text
   * `:text_value` - text
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
-  defstruct [:id, :in_language, :phonetic_text, :speech_to_text_markup, :text_value]
+  defstruct [
+    :id,
+    :inputs,
+    :outputs,
+    :in_language,
+    :phonetic_text,
+    :speech_to_text_markup,
+    :text_value
+  ]
 
   @json_keys %{
     in_language: "inLanguage",

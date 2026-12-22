@@ -136,10 +136,14 @@ defmodule SchemaOrg.SiteNavigationElement do
   * `:work_example` - `SchemaOrg.CreativeWork`
   * `:work_translation` - `SchemaOrg.CreativeWork`
   * `:xpath` - XPath
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :about,
     :abstract,
     :access_mode,

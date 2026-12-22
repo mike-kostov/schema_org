@@ -34,10 +34,14 @@ defmodule SchemaOrg.Invoice do
   * `:subject_of` - `SchemaOrg.CreativeWork` or `SchemaOrg.Event`
   * `:total_payment_due` - `SchemaOrg.MonetaryAmount` or `SchemaOrg.PriceSpecification`
   * `:url` - URL
+
+  Every type also has the fields `:id`, `:inputs` and `:outputs`; see `SchemaOrg`.
   """
 
   defstruct [
     :id,
+    :inputs,
+    :outputs,
     :account_id,
     :additional_type,
     :alternate_name,

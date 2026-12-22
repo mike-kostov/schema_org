@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SchemaOrg.vocabulary_version/0` returns the Schema.org release the types come from.
 - An `:id` field on every type, serialised as `@id`, and `SchemaOrg.ref/1` to point to a
   node from another one.
+- `:inputs` and `:outputs` fields on every type, for Schema.org's action annotations such
+  as `query-input` and `startOffset-input`.
 - Enumeration values as functions, for example `SchemaOrg.ItemAvailability.in_stock()`
   returns `"https://schema.org/InStock"`. All 81 enumerations with values have them.
 - The docs of each type list its properties with the types Schema.org expects, and name the
