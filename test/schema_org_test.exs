@@ -545,7 +545,15 @@ defmodule SchemaOrgTest do
     end
 
     test "an entry of another shape raises" do
-      for entry <- [nil, :home, {"Home", :url}, {nil, "https://example.com"}, {"a", "b", "c"}] do
+      for entry <- [
+            nil,
+            :home,
+            {"Home", :url},
+            {"Home", ""},
+            {"Home", ~D[2026-12-22]},
+            {nil, "https://example.com"},
+            {"a", "b", "c"}
+          ] do
         message =
           ~s(expected a breadcrumb such as {"Home", "https://example.com"}, got: #{inspect(entry)})
 

@@ -307,8 +307,9 @@ defmodule SchemaOrg do
   @doc """
   Builds a `SchemaOrg.BreadcrumbList` from the entries of a breadcrumb trail.
 
-  Each entry is a `{name, url}` tuple, starting with the top page. The last entry, the
-  current page, can be just a name: Google then uses the URL of the page itself.
+  Each entry is a `{name, url}` tuple, starting with the top page. Use absolute URLs. The
+  last entry, the current page, can be just a name: Google then uses the URL of the page
+  itself.
 
       SchemaOrg.breadcrumbs([
         {"Home", "https://example.com"},
@@ -318,7 +319,7 @@ defmodule SchemaOrg do
 
   The positions are filled in. Google shows breadcrumbs only for
   [at least two entries](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb).
-  Raises an `ArgumentError` if any other entry has no URL.
+  Raises an `ArgumentError` if an entry before the last has no URL.
   """
   @spec breadcrumbs([{String.t(), String.t() | URI.t() | nil} | String.t()]) :: struct()
   def breadcrumbs(entries) when is_list(entries) do
@@ -342,7 +343,8 @@ defmodule SchemaOrg do
   defp breadcrumb(name) when is_binary(name), do: {name, nil}
 
   defp breadcrumb({name, url})
-       when is_binary(name) and (is_binary(url) or is_struct(url, URI) or is_nil(url)),
+       when is_binary(name) and url != "" and
+              (is_binary(url) or is_struct(url, URI) or is_nil(url)),
        do: {name, url}
 
   defp breadcrumb(entry) do
